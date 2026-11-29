@@ -4,8 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hello, Other Korea</title>
+<meta name="description" content="Hello, Other Korea — a six-language guide to the small cities and hidden charms beyond Seoul and Busan. Routes, taxi cards, voice phrases and KTX info.">
+<link rel="canonical" href="https://hellootherkorea.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hello, Other Korea">
+<meta property="og:url" content="https://hellootherkorea.com/">
+<meta property="og:title" content="Hello, Other Korea — Beyond the Korea You Know">
+<meta property="og:description" content="A six-language travel guide to Korea's small cities and hidden charms. 1-day to 3-day routes, taxi cards, voice phrases and KTX info. Free.">
+<meta property="og:image" content="https://hellootherkorea.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hello, Other Korea — Beyond the Korea You Know">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hello, Other Korea — Beyond the Korea You Know">
+<meta name="twitter:description" content="A six-language travel guide to Korea's small cities and hidden charms. Free.">
+<meta name="twitter:image" content="https://hellootherkorea.com/og-image.jpg">
+
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0a2f3d">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Other Korea">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 /* Layout: one-column phone app. Cover image -> language -> schematic map -> city course pages, with a fixed Quick Connect bar. Dark single look taken from the passport cover. */
 :root{
@@ -177,6 +199,9 @@ html[lang="ko"] .story p{word-break:keep-all}
 .abt ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:10px}
 .abt li strong{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
 .abt li span{display:block;font-size:14px;line-height:1.55;color:var(--muted)}
+.abt .abh{margin:18px 0 8px;font:700 13px var(--body);letter-spacing:.06em;color:var(--gold)}
+.abt .shr{display:block;margin:6px 0 4px}.abt .qrcard{display:block;width:100%;max-width:340px;margin:0 auto 12px;padding:0;border:0;background:none;cursor:zoom-in}.abt .qrcard img{display:block;width:100%;height:auto;border-radius:16px}.abt .shrp{margin:0 0 10px;font-size:14px;color:var(--muted);text-align:center}.abt .shr .acts{justify-content:center}.qrz{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.92);padding:12px;cursor:zoom-out}.qrz img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.abt .topshare{margin:2px 0 4px}.abt details.abmore{margin:14px 0 6px;border:1px solid rgba(214,181,108,.25);border-radius:12px;padding:0 14px}.abt details.abmore summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:600;color:var(--ink)}.abt details.abmore summary::-webkit-details-marker{display:none}.abt details.abmore summary::after{content:'▾';float:right;color:var(--gold)}.abt details.abmore[open] summary::after{content:'▴'}.abt .abfoot{margin-top:16px;padding-top:12px;border-top:1px solid rgba(214,181,108,.2);text-align:center;font-size:12.5px;color:var(--muted)}.abt .abfoot p{margin:6px 0 0}.abt .abfoot a{color:var(--muted);text-decoration:underline}.abt .abfoot a.fb{display:inline-block;margin-bottom:4px;font-size:14px;color:var(--ink)}
 .abt .end{color:var(--ink);font-weight:600}
 #bgmtoast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:600 13px var(--body);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 #bgmtoast.show{opacity:1}
@@ -212,6 +237,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .rmtl li.done{opacity:.55}.rmtl li.done .rmn{background:#5b7f8f;color:#fff}
 .rmtl li.cur .rmn{background:var(--gold);box-shadow:0 0 0 4px rgba(214,181,108,.3)}
 .rmbody{font-weight:700;font-size:14.5px}.rmbody>*{font-weight:400}
+.rmbody>.nm{font-weight:700;font-size:inherit}
 .rmtl .rmleg{display:block;width:fit-content;margin:8px 0 0;padding:4px 12px;border-radius:99px;background:rgba(214,181,108,.12);border:1px solid var(--line);color:var(--ink);font-size:12.5px}
 .rmhere{font:600 11.5px var(--body);color:#0a2f3d;background:var(--gold);border:0;border-radius:99px;padding:3px 10px;margin-left:8px;cursor:pointer;opacity:.8}.rmhere[aria-pressed="true"]{outline:2px solid #fff;opacity:1}
 .rmnow{margin:12px 0 6px;padding:12px 14px;border:1px solid var(--gold);border-radius:14px;background:rgba(214,181,108,.1)}
@@ -431,6 +457,32 @@ var UI={
   abB2:["대한민국 구석구석을 잇는 KTX와 대중교통 안내, 렌터카 검색 링크와 함께 낯선 소도시도 누구나 쉽고 안전하게 여행할 수 있도록 1일·1박 2일·2박 3일 코스를 제안합니다.", "With KTX and public-transport guidance and rental-car search links that reach every corner of Korea, we suggest 1-day, 2-day and 3-day courses so anyone can visit unfamiliar small cities easily and safely.", "韓国の隅々を結ぶKTXと公共交通の案内、レンタカー検索リンクとともに、見知らぬ小都市でも誰もが気軽に安全に旅できるよう、日帰り・1泊2日・2泊3日のコースをご提案します。", "Avec des informations sur le KTX et les transports en commun et des liens de recherche de voiture de location pour tout le pays, nous proposons des parcours d’1 jour, 2 jours et 3 jours pour que chacun visite facilement et en sécurité des petites villes méconnues.", "借助连接韩国各地的KTX与公共交通指引、租车搜索链接，我们推荐1日、两天一夜、三天两夜的路线，让任何人都能轻松安全地游览陌生的小城市。", "Con información sobre el KTX y el transporte público y enlaces de búsqueda de coches de alquiler por todo el país, proponemos rutas de 1 día, 2 días y 3 días para que cualquiera visite con facilidad y seguridad ciudades pequeñas poco conocidas."],
   abH3:["장벽 없는 스마트 가이드", "A smart guide without barriers", "壁のないスマートガイド", "Un guide intelligent sans barrières", "无障碍智能指南", "Una guía inteligente sin barreras"],
   abB3:["6개국 언어 지원, 번역 앱(파파고·구글 번역) 바로가기, 지도 앱 연결로 언어와 길 찾기의 부담 없이 오직 여행의 즐거움에만 집중할 수 있습니다.", "With six-language support, quick links to translation apps (Papago, Google Translate) and map apps, you can focus purely on the joy of travel without worrying about language or finding your way.", "6言語対応、翻訳アプリ(パパゴ・Google翻訳)や地図アプリへのショートカットで、言葉や道探しの不安なく、旅の楽しさだけに集中できます。", "Avec six langues, des raccourcis vers des applications de traduction (Papago, Google Traduction) et de cartes, vous pouvez vous concentrer sur le plaisir du voyage sans souci de langue ni d’itinéraire.", "凭借六种语言支持，以及翻译应用（Papago、谷歌翻译）和地图应用的快捷入口，您无需为语言和找路烦恼，只需专注享受旅行。", "Con seis idiomas, accesos directos a apps de traducción (Papago, Google Traductor) y de mapas, puedes centrarte en disfrutar del viaje sin preocuparte por el idioma ni por orientarte."],
+  abUse:["이렇게 쓰세요", "How to use", "使い方", "Mode d’emploi", "使用方法", "Cómo usarla"],
+  abU1:["📍 지도(Map)", "📍 Map", "📍 地図(Map)", "📍 Carte (Map)", "📍 地图(Map)", "📍 Mapa (Map)"],
+  abV1:["한국에서 잘 되는 지도 앱(네이버 지도·카카오맵)으로 길을 찾아요.", "Find your way with map apps that work well in Korea (Naver Map, KakaoMap).", "韓国で使いやすい地図アプリ（NAVERマップ・カカオマップ）で道を調べます。", "Trouvez votre chemin avec les applis qui fonctionnent bien en Corée (Naver Map, KakaoMap).", "用在韩国好用的地图应用（Naver地图、KakaoMap）查路线。", "Encuentra tu ruta con las apps de mapas que mejor funcionan en Corea (Naver Map, KakaoMap)."],
+  abU2:["🚕 택시", "🚕 Taxi", "🚕 タクシー", "🚕 Taxi", "🚕 出租车", "🚕 Taxi"],
+  abV2:["택시를 부르고, 장소 카드의 ‘길찾기·택시 카드’로 목적지를 기사님께 보여 드려요.", "Book a taxi, and show the driver your destination with the ‘Directions · Taxi card’ on each place.", "タクシーを呼び、各スポットの「道案内・タクシーカード」で行き先を運転手さんに見せます。", "Appelez un taxi et montrez votre destination au chauffeur avec la « carte Itinéraire · Taxi » de chaque lieu.", "可叫车，并用每个景点的“路线·出租车卡片”向司机出示目的地。", "Pide un taxi y enseña el destino al conductor con la «tarjeta Cómo llegar · Taxi» de cada lugar."],
+  abU3:["🚆 대중교통", "🚆 Transit", "🚆 公共交通", "🚆 Transports", "🚆 公共交通", "🚆 Transporte"],
+  abV3:["KTX 예매, 고속버스, 지하철 길찾기, 렌터카 정보를 한곳에서 열어요.", "Open KTX booking, express buses, subway directions and car rental in one place.", "KTX予約、高速バス、地下鉄の経路、レンタカー情報をまとめて開けます。", "KTX, bus express, itinéraires de métro et location de voiture au même endroit.", "在一处打开KTX订票、高速巴士、地铁路线和租车信息。", "KTX, autobuses, rutas de metro y alquiler de coche, todo en un mismo lugar."],
+  abU4:["🎧 통역 1330", "🎧 Help 1330", "🎧 通訳 1330", "🎧 Aide 1330", "🎧 翻译 1330", "🎧 Ayuda 1330"],
+  abV4:["한국관광공사 여행 통역 전화예요. 한·영·일·중은 24시간, 프랑스어·스페인어는 지원되지 않아요.", "The Korea Tourism Organization help line. Korean, English, Japanese and Chinese run 24 hours; French and Spanish are not supported.", "韓国観光公社の旅行通訳電話です。韓・英・日・中は24時間対応、フランス語・スペイン語は非対応です。", "La ligne d’aide de l’Organisation du tourisme coréen. Coréen, anglais, japonais et chinois 24 h/24 ; français et espagnol non pris en charge.", "韩国观光公社的旅游翻译热线。韩、英、日、中语24小时服务，不支持法语和西班牙语。", "La línea de ayuda de la Organización de Turismo de Corea. Coreano, inglés, japonés y chino 24 horas; francés y español no disponibles."],
+  abU5:["🔤 번역 & 도움", "🔤 Translate & Help", "🔤 翻訳＆サポート", "🔤 Traduire & aide", "🔤 翻译与帮助", "🔤 Traducir y ayuda"],
+  abV5:["자주 쓰는 한국어 문장을 보여 주고, 번역기(파파고·구글 번역)를 바로 열 수 있어요.", "Shows handy Korean phrases and opens a translator (Papago, Google Translate).", "よく使う韓国語の文を表示し、翻訳アプリ（Papago・Google翻訳）をすぐ開けます。", "Affiche des phrases coréennes utiles et ouvre un traducteur (Papago, Google Traduction).", "展示常用韩语句子，并可直接打开翻译工具（Papago、谷歌翻译）。", "Muestra frases útiles en coreano y abre un traductor (Papago, Google Traductor)."],
+  abU6:["▶ 듣기", "▶ Listen", "▶ 聞く", "▶ Écouter", "▶ 收听", "▶ Escuchar"],
+  abV6:["설명과 문장을 소리로 들려줘요. 속도는 도시 화면의 버튼으로 바꿀 수 있어요.", "Reads text aloud. Change the speed with the buttons on a city screen.", "説明や文章を音声で聞けます。速度は都市画面のボタンで変えられます。", "Lit les textes à voix haute. Réglez la vitesse avec les boutons de l’écran d’une ville.", "朗读说明和句子。语速可在城市页面的按钮中调整。", "Lee los textos en voz alta. Cambia la velocidad con los botones de la pantalla de cada ciudad."],
+  abU7:["📌 내 코스에 담기", "📌 Add to my course", "📌 マイコースに追加", "📌 Ajouter à mon parcours", "📌 加入我的路线", "📌 Añadir a mi ruta"],
+  abV7:["가고 싶은 곳을 담으면 지도에 핀이 표시돼 나만의 코스를 만들 수 있어요.", "Add the places you want and pins appear on the map, so you can build your own course.", "行きたい場所を追加すると地図にピンが立ち、自分だけのコースを作れます。", "Ajoutez les lieux voulus : des repères apparaissent sur la carte pour créer votre propre parcours.", "加入想去的地方，地图上会出现图钉，帮你规划专属路线。", "Añade los lugares que quieras y aparecerán marcadores en el mapa para crear tu propia ruta."],
+  abInst:["앱처럼 설치하기", "Install it like an app", "アプリのようにインストール", "L’installer comme une app", "像应用一样安装", "Instálala como una app"],
+  abIA:["Android: Chrome으로 열면 ‘앱 바로 설치하기’ 버튼이 떠요. 안 보이면 ⋮ 메뉴 → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.", "Android: open in Chrome and tap the ‘Install the app’ button. If it doesn’t show, use the ⋮ menu → ‘Install app’ or ‘Add to Home screen’.", "Android：Chromeで開くと「アプリをインストール」ボタンが出ます。出ない場合は⋮メニュー→「アプリをインストール」または「ホーム画面に追加」。", "Android : ouvrez dans Chrome et touchez « Installer l’application ». Sinon, menu ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ».", "Android：用Chrome打开，点“立即安装应用”按钮。若未出现，请点⋮菜单→“安装应用”或“添加到主屏幕”。", "Android: ábrela en Chrome y toca «Instalar la app». Si no aparece, menú ⋮ → «Instalar app» o «Añadir a pantalla de inicio»."],
+  abII:["iPhone: Safari로 열고 공유 버튼(□↑) → ‘홈 화면에 추가’를 누르세요. 카카오톡·인스타그램 안에서 열었다면 먼저 Safari로 열어 주세요.", "iPhone: open in Safari, tap Share (□↑) → ‘Add to Home Screen’. If you opened it inside KakaoTalk or Instagram, open it in Safari first.", "iPhone：Safariで開き、共有ボタン（□↑）→「ホーム画面に追加」。カカオトークやInstagram内で開いた場合は、先にSafariで開いてください。", "iPhone : ouvrez dans Safari, touchez Partager (□↑) → « Sur l’écran d’accueil ». Si vous êtes dans KakaoTalk ou Instagram, ouvrez d’abord dans Safari.", "iPhone：用Safari打开，点分享按钮（□↑）→“添加到主屏幕”。若在KakaoTalk或Instagram内打开，请先改用Safari。", "iPhone: ábrela en Safari, toca Compartir (□↑) → «Añadir a pantalla de inicio». Si la abriste dentro de KakaoTalk o Instagram, ábrela primero en Safari."],
+  abShare:["친구에게 공유하기", "Share with friends", "友だちに共有", "Partager avec des amis", "分享给朋友", "Compartir con amigos"],
+  abShareSub:["QR을 보여 주거나 링크를 보내 주세요. 주소: hellootherkorea.com", "Show the QR or send the link. Address: hellootherkorea.com", "QRを見せるか、リンクを送ってください。アドレス：hellootherkorea.com", "Montrez le QR ou envoyez le lien. Adresse : hellootherkorea.com", "出示二维码或发送链接。网址：hellootherkorea.com", "Muestra el QR o envía el enlace. Dirección: hellootherkorea.com"],
+  abShareBtn:["공유하기", "Share", "共有する", "Partager", "分享", "Compartir"],
+  abShareMsg:["Hello, Other Korea — 유명한 곳 너머의 한국 여행 안내", "Hello, Other Korea — a guide to the Korea beyond the famous spots", "Hello, Other Korea — 有名な場所の先にある韓国の旅行ガイド", "Hello, Other Korea — un guide de la Corée au-delà des lieux célèbres", "Hello, Other Korea — 带你走进知名景点之外的韩国", "Hello, Other Korea — una guía de la Corea más allá de los lugares famosos"],
+  abMore:["앱 소개 보기", "About this app", "アプリの紹介を見る", "À propos de l’app", "查看应用介绍", "Sobre esta app"],
+  abPolicy:["개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "Politique de confidentialité", "隐私政策", "Política de privacidad"],
+  abContact:["문의", "Contact", "お問い合わせ", "Contact", "联系我们", "Contacto"],
+  abFeedback:["💬 의견 보내기 · 정보 수정 제보", "💬 Send feedback · Report a correction", "💬 ご意見・情報修正の連絡", "💬 Envoyer un avis · Signaler une erreur", "💬 反馈意见 · 纠错报告", "💬 Enviar comentarios · Informar de un error"],
   abEnd:["지금 여권을 열고, 당신이 아직 만나지 못한 또 다른 한국을 여행해 보세요.", "Open your passport now and travel to the other Korea you have yet to meet.", "今すぐパスポートを開き、まだ出会っていないもうひとつの韓国を旅しましょう。", "Ouvrez dès maintenant votre passeport et partez à la découverte de cette autre Corée que vous n'avez pas encore rencontrée.", "现在就翻开护照，去旅行那个你尚未遇见的另一个韩国吧。", "Abre ahora tu pasaporte y viaja a esa otra Corea que aún no conoces."],
   bgmL0:["음악 꺼짐", "Music off", "音楽オフ", "Musique coupée", "音乐已关闭", "Música apagada"],
   bgmL1:["음악 · 기본음", "Music · low", "音楽・小", "Musique · faible", "音乐 · 小声", "Música · bajo"],
@@ -511,7 +563,7 @@ var UI={
   reportBtn:["정보가 달라요 · 신고하기","Wrong info? Report it","情報が違う・報告する","Info erronée ? Signaler","信息有误 · 反馈","¿Dato incorrecto? Avisar"],
   reportSub:["운영시간·요금·휴무일이 현장과 다르면 알려 주세요.","Tell us if hours, fares or closing days differ from what you see.","営業時間・料金・休業日が現地と違う場合はお知らせください。","Dites-nous si les horaires, tarifs ou jours de fermeture diffèrent.","若营业时间、费用或休息日与现场不符，请告知。","Avísanos si el horario, el precio o los días de cierre no coinciden."],
   rmZoomHint:["확대 중 · 한 손가락으로 지도를 움직여요. 양쪽 가장자리를 밀면 화면이 스크롤돼요.","Zoomed in: drag to move the map. Swipe along either edge to scroll the page.","拡大中：1本指で地図を動かせます。左右の端をなぞると画面がスクロールします。","Zoom actif : faites glisser pour déplacer la carte. Balayez sur un bord pour faire défiler la page.","已放大：单指拖动地图；沿左右边缘滑动可滚动页面。","Con zoom: arrastra para mover el mapa. Desliza por un borde para desplazar la página."],
-  reportCopied:["신고 내용을 복사했어요. cjplmojh@gmail.com 으로 메일을 보내 주세요.", "Report copied. Please email it to cjplmojh@gmail.com.", "報告内容をコピーしました。cjplmojh@gmail.com までメールでお送りください。", "Signalement copié. Envoyez-le par e-mail à cjplmojh@gmail.com.", "已复制反馈内容，请通过邮件发送至 cjplmojh@gmail.com。", "Informe copiado. Envíalo por correo a cjplmojh@gmail.com."],
+  reportCopied:["신고 내용을 복사했어요. hellootherkorea@gmail.com 으로 메일을 보내 주세요.", "Report copied. Please email it to hellootherkorea@gmail.com.", "報告内容をコピーしました。hellootherkorea@gmail.com までメールでお送りください。", "Signalement copié. Envoyez-le par e-mail à hellootherkorea@gmail.com.", "已复制反馈内容，请通过邮件发送至 hellootherkorea@gmail.com。", "Informe copiado. Envíalo por correo a hellootherkorea@gmail.com."],
   legTr:["버스·지하철","Transit","公共交通","Transports","公交·地铁","Transporte"],
   legBus:["버스","Bus","バス","Bus","公交","Bus"],
   legNote2:["버스 번호·환승·정류장 수는 지도 앱에서 확인해요. Uber는 출발·도착지가 채워진 채 앱이 열리고, 호출은 앱에서 직접 눌러요.","Bus numbers, transfers and stops are shown in the map app. Uber opens with pickup and drop-off filled in; you confirm the ride in the app.","バス番号・乗り換え・停留所数は地図アプリで確認できます。Uberは出発地と目的地が入力された状態で開き、呼び出しはアプリ内で行います。","Numéros de bus, correspondances et arrêts s’affichent dans l’appli de cartes. Uber s’ouvre avec départ et arrivée remplis ; vous confirmez la course dans l’appli.","公交车号、换乘和站数请在地图应用中查看。Uber 会带着起点和终点打开，需在应用内确认叫车。","Los números de bus, transbordos y paradas se ven en la app de mapas. Uber se abre con origen y destino rellenados; confirmas el viaje en la app."],
@@ -665,7 +717,14 @@ function coverScreen(){
   return '<div class="screen"><button class="cover" data-action="go" data-to="map" aria-label="Hello, Other Korea — Tap the passport to begin"><img src="cover.jpg" alt="Hello, Other Korea Travel Passport"><span class="hint"><i></i>Tap the passport to begin</span></button></div>';
 }
 function header(backTo,title){
-  return '<div class="bar"><button class="ibtn" data-action="go" data-to="'+backTo+'" aria-label="'+u('back')+'">'+svg('back')+'</button><div class="t">'+title+'</div><button class="ibtn sm bgmbtn" data-action="bgm" aria-pressed="'+(bgm.on?'true':'false')+'" aria-label="'+u('bgm')+': '+u(bgm.on?'bgmOn':'bgmOff')+'">'+bgmIcon()+'</button><button class="ibtn sm" data-action="sheet" data-type="about" aria-label="'+u('about')+'">'+svg('inf')+'</button><button class="chip" data-action="changeLang" aria-label="'+u('langLabel')+'">'+NATIVE[state.li]+'</button></div>';
+  return '<div class="bar"><button class="ibtn" data-action="go" data-to="'+backTo+'" aria-label="'+u('back')+'">'+svg('back')+'</button><div class="t">'+title+'</div><button class="chip" data-action="sheet" data-type="about" aria-label="'+u('about')+'">'+u('about')+'</button><button class="chip" data-action="changeLang" aria-label="'+u('langLabel')+'">'+NATIVE[state.li]+'</button></div>';
+}
+function aboutFooter(){
+  var h='<div class="abfoot">';
+  if(FEEDBACK_URL)h+='<a class="fb" href="'+FEEDBACK_URL+'" target="_blank" rel="noopener">'+u('abFeedback')+'</a>';
+  h+='<p><a href="'+PRIVACY_URL+'" target="_blank" rel="noopener">'+u('abPolicy')+'</a>';
+  if(CONTACT_EMAIL)h+=' · <a href="mailto:'+CONTACT_EMAIL+'">'+u('abContact')+': '+CONTACT_EMAIL+'</a>';
+  return h+'</p></div>';
 }
 function quickBar(){
   var items=[['gmap','pin','q_gmap'],['taxi','taxi','q_taxi'],['transit','train','q_transit'],['sos','sos','q_sos'],['translate','tr','q_translate']];
@@ -761,7 +820,7 @@ function dayBlock(n,ids,cityId,key,note){
 }
 function speedRow(){
   if(!TTS)return '';
-  return '<p class="note" id="ttsdiag" style="display:none"></p><div class="speedrow"><span>'+u('speed')+'</span><div class="chips">'+[0.5,1,1.5,2].map(function(v){return '<button class="chip" data-action="speed" data-speed="'+v+'" aria-pressed="'+(state.speed===v)+'">'+v+'×</button>';}).join('')+'</div></div>';
+  return '<p class="note" id="ttsdiag" style="display:none"></p><div class="speedrow"><span>'+u('speed')+'</span><div class="chips">'+[0.75,1,1.25,1.5].map(function(v){return '<button class="chip" data-action="speed" data-speed="'+v+'" aria-pressed="'+(state.speed===v)+'">'+v+'×</button>';}).join('')+'</div></div>';
 }
 var HERO={
   dmz:['dmz.jpg','PAJU DMZ — Beyond the Korea You Know'],
@@ -907,7 +966,7 @@ function routeCard(id,fo){
   if(picks.length>1){if(hi>=0){var nx=show[hi+1],mi=mode==='car'?'🚗':mode==='tr'?'🚌':mode==='mt'?'🚇':'🚕';now='<div class="rmnow"><div class="rmnowt">📍 '+u('rmNow')+' · <b>'+rmName(show[hi])+'</b></div>'+(nx?'<div class="rmnext">'+u('rmNext')+' ▶ <b>'+rmName(nx)+'</b><span>'+mi+' '+rmFmt(u('rmLeg'),{min:legs[hi].min,km:Math.round(legs[hi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[hi].won)}):'')+'</span></div>':'<div class="rmnext">'+u('rmDone')+'</div>')+'</div>';}else now='<p class="note" style="margin:10px 0 0">'+u('rmHint')+'</p>';}
   var mchips='<div class="chips" style="margin:6px 0 6px"><button class="chip" data-action="rmmode" data-id="'+id+'" data-m="car" aria-pressed="'+(mode==='car')+'">'+u('rmCar')+'</button><button class="chip" data-action="rmmode" data-id="'+id+'" data-m="tr" aria-pressed="'+(mode==='tr')+'">'+u('rmTr')+'</button>'+(METRO[id]?'<button class="chip" data-action="rmmode" data-id="'+id+'" data-m="mt" aria-pressed="'+(mode==='mt')+'">'+u('rmMt')+'</button>':'')+(TAXI[id]?'<button class="chip" data-action="rmmode" data-id="'+id+'" data-m="tx" aria-pressed="'+(mode==='tx')+'">'+u('rmTx')+'</button>':'')+'</div>';
   var stat=picks.length<2?'':'<p class="note" style="margin:10px 0 0">'+(mode==='tx'?rmFmt(u('rmTxTot'),{won:rmWon(won),min:mn}):rmFmt(u(mode==='car'?'rmTot':mode==='mt'?'rmTotMt':'rmTotTr'),{km:km,min:mn}))+'</p>'+(mode==='tx'&&!TAXIV[id]?'<p class="note" style="margin:6px 0 0">'+u('rmTxApprox')+'</p>':'')+(mode==='tr'?'<p class="note" style="margin:6px 0 0">'+(METRO[id]?'':u('rmNoMetro')+' ')+u('rmBusNote')+'</p>':'')+(mode==='mt'?'<p class="note" style="margin:6px 0 0">'+u('rmMtNote')+'</p>':'')+(picks.length<2?'':'<p class="note" style="margin:6px 0 0">'+(same?u('rmSame'):optLen<curLen*0.97?rmFmt(u('rmGain'),{pct:Math.round((1-optLen/curLen)*100),km:Math.round(optLen)}):rmFmt(u('rmZone'),{km:Math.round(optLen)}))+'</p>');
-  var list='<ol class="rmlist rmtl">'+pts.map(function(p,pi){var sp=SPOTS[p.id],q=encodeURIComponent(CITIES[id].n[0]+' '+sp.n[0]),g='https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;var hb='<button class="rmhere" data-action="here" data-id="'+id+'" data-s="'+p.id+'" aria-pressed="'+(pi===hi)+'">'+u('rmHere')+'</button>',dk=SPOTDIST[p.id],sb=SUBW[p.id],mtx='';if(mode==='mt'){mtx=sb?'<div class="rmst">🚇 '+u('rmNear')+': '+stName(sb)+' · '+stLines(sb)+(sb[3]?' <em>('+u('rmFar')+')</em>':'')+'</div>':'<div class="rmst">🚇 '+u('rmNoSt')+'</div>';}return '<li class="'+(pi<hi?'done':pi===hi?'cur':'')+'"><span class="rmn">'+(pi<hi?'✓':p.n)+'</span><div class="rmbody">'+p.name+(dk?' <span class="rmdist">'+DISTN[dk][state.li]+'</span>':'')+' '+hb+mtx+' <span class="rmlk"><button class="rmroute" data-action="route" data-id="'+p.id+'">'+ph('routeBtn')+'</button></span>'+(legs[pi]?'<div class="rmleg">↓ '+(legs[pi].km>70?'⚠️ ':'')+(mode==='car'?'🚗 ':mode==='tr'?'🚌 ':mode==='mt'?'🚇 ':'🚕 ')+rmFmt(u('rmLeg'),{min:legs[pi].min,km:Math.round(legs[pi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[pi].won)}):'')+(mode==='mt'&&pts[pi+1]?mtLeg(p.id,pts[pi+1].id):'')+'</div>'+(pts[pi+1]?legGo(p,pts[pi+1],pi===0):''):'')+'</div></li>';}).join('')+'</ol>';
+  var list='<ol class="rmlist rmtl">'+pts.map(function(p,pi){var sp=SPOTS[p.id],q=encodeURIComponent(CITIES[id].n[0]+' '+sp.n[0]),g='https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;var hb='<button class="rmhere" data-action="here" data-id="'+id+'" data-s="'+p.id+'" aria-pressed="'+(pi===hi)+'">'+u('rmHere')+'</button>',dk=SPOTDIST[p.id],sb=SUBW[p.id],mtx='';if(mode==='mt'){mtx=sb?'<div class="rmst">🚇 '+u('rmNear')+': '+stName(sb)+' · '+stLines(sb)+(sb[3]?' <em>('+u('rmFar')+')</em>':'')+'</div>':'<div class="rmst">🚇 '+u('rmNoSt')+'</div>';}return '<li class="'+(pi<hi?'done':pi===hi?'cur':'')+'"><span class="rmn">'+(pi<hi?'✓':p.n)+'</span><div class="rmbody"><button class="nm" data-action="info" data-id="'+p.id+'">'+p.name+' <span aria-hidden="true">ⓘ</span></button>'+(dk?' <span class="rmdist">'+DISTN[dk][state.li]+'</span>':'')+' '+hb+mtx+' <span class="rmlk"><button class="rmroute" data-action="route" data-id="'+p.id+'">'+ph('routeBtn')+'</button></span>'+(legs[pi]?'<div class="rmleg">↓ '+(legs[pi].km>70?'⚠️ ':'')+(mode==='car'?'🚗 ':mode==='tr'?'🚌 ':mode==='mt'?'🚇 ':'🚕 ')+rmFmt(u('rmLeg'),{min:legs[pi].min,km:Math.round(legs[pi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[pi].won)}):'')+(mode==='mt'&&pts[pi+1]?mtLeg(p.id,pts[pi+1].id):'')+'</div>'+(pts[pi+1]?legGo(p,pts[pi+1],pi===0):''):'')+'</div></li>';}).join('')+'</ol>';
   return '<section class="mcard" id="rmcard">'+head+mchips+tog+(warn?'<span class="rmbadge" role="status">⚠️ '+u('rmLong')+'</span>':'')+now+'<div id="rmmap" class="rmmap" role="img" aria-label="'+u('pkT')+'"></div>'+stat+'<p class="note" style="margin:12px 0 0;font-weight:600">'+u('rmStops')+'</p>'+list+'<p class="note" style="margin:8px 0 0">'+u('rmWhy')+'</p><div class="links" style="margin-top:10px"><button class="btn" data-action="pkclear" data-city="'+id+'">'+u('pkClear')+'</button></div><p class="note" style="margin:10px 0 0">'+u('rmNote')+'</p></section>';
 }
 function rmSvg(el,pts,msg,cid){
@@ -1056,11 +1115,31 @@ function render(){
 }
 
 /* ---------- Speech ---------- */
+var SHARE_URL='https://hellootherkorea.com';
+var CONTACT_EMAIL='hellootherkorea@gmail.com';
+var FEEDBACK_URL='';/* 구글 폼 주소를 넣으면 '의견 보내기' 버튼이 나타납니다 */
+var PRIVACY_URL='privacy.html';
 var token=0,queue=[];
+var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function pickVoice(code){
   var vs=[];try{vs=speechSynthesis.getVoices();}catch(e){}
   var lc=code.toLowerCase(),p=lc.slice(0,2);
-  return vs.filter(function(v){return v.lang.replace('_','-').toLowerCase()===lc;})[0]||vs.filter(function(v){return v.lang.toLowerCase().indexOf(p)===0;})[0];
+  var cand=vs.filter(function(v){return v.lang.replace('_','-').toLowerCase()===lc;});
+  if(!cand.length)cand=vs.filter(function(v){return v.lang.toLowerCase().indexOf(p)===0;});
+  if(!cand.length)return undefined;
+  /* prefer natural-sounding voices: Google / network / enhanced first, plain offline voices last */
+  function score(v){var n=(v.name||'').toLowerCase(),sc=0;
+    if(n.indexOf('google')>-1)sc+=4;
+    if(/network|neural|enhanced|premium|wavenet/.test(n))sc+=3;
+    if(v.localService===false)sc+=2;
+    if(v.lang.replace('_','-').toLowerCase()===lc)sc+=1;
+    if(/compact|espeak|legacy/.test(n))sc-=3;
+    if(/^(albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|fred|junior|kathy|ralph)\b/.test(n))sc-=6;
+    if(v['default'])sc+=0.5;
+    return sc;}
+  var best=cand[0],bs=score(best);
+  for(var i=1;i<cand.length;i++){var sc=score(cand[i]);if(sc>bs){best=cand[i];bs=sc;}}
+  return best;
 }
 
 /* ---------- Background music: Arirang for solo grand piano (steady 9/8), synthesized in the browser (no audio file) ---------- */
@@ -1216,6 +1295,7 @@ function bgmRow(){
   return '<div class="bgm"><button class="chip bgmbtn" data-action="bgm" aria-pressed="'+(bgm.on?'true':'false')+'">♪ '+u('bgm')+': <b>'+(bgm.on?u('bgmOn'):u('bgmOff'))+'</b></button><label class="bgmvol"><span>'+u('bgmVol')+'</span><input type="range" min="0" max="100" value="'+Math.round(bgm.vol*100)+'" data-bgmvol aria-label="'+u('bgmVol')+'"></label></div><p class="note bgmc">'+u('bgmCredit')+'</p>';
 }
 document.addEventListener('click',function first(){document.removeEventListener('click',first,true);bgmPlay();},true);
+if(IOS&&TTS){document.addEventListener('touchend',function prime(){document.removeEventListener('touchend',prime,true);try{var z=new SpeechSynthesisUtterance(' ');z.volume=0;speechSynthesis.speak(z);}catch(e){}},true);}
 document.addEventListener('input',function(e){
   var t=e.target;if(!t||!t.hasAttribute||!t.hasAttribute('data-bgmvol'))return;
   bgm.vol=Math.max(0,Math.min(1,parseInt(t.value,10)/100));
@@ -1262,7 +1342,7 @@ function speak(texts,key){
     }
     setTimeout(function(){if(my===token&&!started)toast(u('ttsFail')+' [no start, voices '+nVoices()+']',6000);},6000);
   }
-  if(busy)setTimeout(run,120);else run();
+  if(busy)setTimeout(run,IOS?280:120);else run();
 }
 function refreshSpeakUI(){
   showDiag();
@@ -1316,9 +1396,9 @@ function mapLinks(q,label){
     '<a class="btn" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+e+'" target="_blank" rel="noopener"><span>Google Maps</span><span>↗</span></a></div></details>';
 }
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
-var REPORT_TO='cjplmojh@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
+var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v228 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v239 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1341,7 +1421,7 @@ function sheetHtml(type){
   if(type==='lock')return lockSheet(state.lockId);
   if(type==='info')return infoSheet(state.infoId);
   if(type==='translate')return phraseSheet();
-  if(type==='about')return '<div class="sback" data-action="close"></div><div class="panel abt"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>Hello, Other Korea</h2><p class="tag">Beyond the Korea You Know</p><p class="sub">'+u('abSub')+'</p><p>'+u('abIntro')+'</p><ul>'+[1,2,3].map(function(k){return '<li><strong>'+u('abH'+k)+'</strong><span>'+u('abB'+k)+'</span></li>';}).join('')+'</ul><p class="end">'+u('abEnd')+'</p></div>';
+  if(type==='about')return '<div class="sback" data-action="close"></div><div class="panel abt"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>Hello, Other Korea</h2><p class="tag">Beyond the Korea You Know</p><p class="sub">'+u('abSub')+'</p><details class="abmore"><summary>'+u('abMore')+'</summary><p>'+u('abIntro')+'</p><ul>'+[1,2,3].map(function(k){return '<li><strong>'+u('abH'+k)+'</strong><span>'+u('abB'+k)+'</span></li>';}).join('')+'</ul><p class="end">'+u('abEnd')+'</p></details><div class="acts topshare"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div><h3 class="abh">'+u('abUse')+'</h3><ul>'+[1,2,3,4,5,6,7].map(function(k){return '<li><strong>'+u('abU'+k)+'</strong><span>'+u('abV'+k)+'</span></li>';}).join('')+'</ul><h3 class="abh">'+u('abInst')+'</h3><ul><li><span>'+u('abIA')+'</span></li><li><span>'+u('abII')+'</span></li></ul><h3 class="abh">'+u('abShare')+'</h3><div class="shr"><button class="qrcard" data-action="zoomqr" aria-label="QR"><img src="share-card.png" alt="Hello, Other Korea QR hellootherkorea.com" loading="lazy" width="405" height="665"></button><p class="shrp">'+u('abShareSub')+'</p><div class="acts"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div></div>'+aboutFooter()+'</div>';
   var r=route(),title,body,links='';
   if(type==='map'){
     title=u('q_map');body=u('b_map');
@@ -1528,6 +1608,8 @@ function act(el){
   else if(a==='mz'){var d=parseInt(el.getAttribute('data-d'),10);MZ.z=Math.max(1,Math.min(3.2,MZ.z*(d>0?1.6:1/1.6)));if(MZ.z<1.05)MZ.z=1;mapApply();}
   else if(a==='close'){closeSheet();}
   else if(a==='copy'){copyText(el.getAttribute('data-text'));}
+  else if(a==='zoomqr'){var z=document.createElement('div');z.className='qrz';z.innerHTML='<img src="share-card.png" alt="QR">';z.addEventListener('click',function(){z.remove();});document.body.appendChild(z);}
+  else if(a==='sharelink'){var sd={title:'Hello, Other Korea',text:u('abShareMsg'),url:SHARE_URL};if(navigator.share){navigator.share(sd).catch(function(){});}else{copyText(SHARE_URL);}}
 }
 document.addEventListener('click',function(e){
   var cp=e.target.closest?e.target.closest('a[data-copy]'):null;
@@ -1589,6 +1671,122 @@ render();
     var p0=toSvg(sv,e.clientX,e.clientY);zoomAt(sv,MZ.z*Math.exp(-e.deltaY*0.01),p0,e.clientX,e.clientY);
     if(MZ.z<1.05){MZ.z=1;mapApply();}
   },{passive:false,capture:true});
+})();
+</script>
+
+<script>
+/* Install & in-app-browser helper (v239). Self-contained; runs even if the main app fails. */
+(function(){
+  var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
+  function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
+    if(i<0){var n=(navigator.language||'en').slice(0,2).toLowerCase();i=LANGS.indexOf(n);}return i<0?1:i;}
+  var T={
+    install:['앱 바로 설치하기','Install the app','アプリをインストール','Installer l’application','立即安装应用','Instalar la app'],
+    installSub:['홈 화면에 추가하면 앱처럼 빠르게 열려요.','Add it to your home screen to open it like an app.','ホーム画面に追加するとアプリのように開けます。','Ajoutez-la à l’écran d’accueil pour l’ouvrir comme une app.','添加到主屏幕，像应用一样快速打开。','Añádela a la pantalla de inicio para abrirla como una app.'],
+    later:['닫기','Close','閉じる','Fermer','关闭','Cerrar'],
+    iosT:['홈 화면에 추가하세요','Add to your Home Screen','ホーム画面に追加','Ajouter à l’écran d’accueil','添加到主屏幕','Añadir a la pantalla de inicio'],
+    iosS:['① 아래 공유 버튼(□↑)을 누르고 ② “홈 화면에 추가”를 선택하세요.','① Tap the Share button (□↑) below, then ② choose “Add to Home Screen”.','① 下の共有ボタン（□↑）をタップし、②「ホーム画面に追加」を選びます。','① Touchez le bouton Partager (□↑) en bas, puis ② « Sur l’écran d’accueil ».','① 点击下方的分享按钮（□↑），② 选择“添加到主屏幕”。','① Toca el botón Compartir (□↑) de abajo y ② elige “Añadir a pantalla de inicio”.'],
+    iosPad:['오른쪽 위 공유 버튼(□↑)을 누르고 “홈 화면에 추가”를 선택하세요.','Tap the Share button (□↑) at the top right, then “Add to Home Screen”.','右上の共有ボタン（□↑）→「ホーム画面に追加」を選びます。','Touchez Partager (□↑) en haut à droite, puis « Sur l’écran d’accueil ».','点击右上角分享按钮（□↑），选择“添加到主屏幕”。','Toca Compartir (□↑) arriba a la derecha y elige “Añadir a pantalla de inicio”.'],
+    iosHint:['공유 버튼이 안 보이면 주소창 옆 ⋯ 메뉴를 열어 보세요.','If you can’t see Share, open the ⋯ menu next to the address bar.','共有ボタンが見えない場合はアドレスバー横の⋯メニューを開いてください。','Si Partager n’apparaît pas, ouvrez le menu ⋯ près de la barre d’adresse.','看不到分享按钮时，请打开地址栏旁的⋯菜单。','Si no ves Compartir, abre el menú ⋯ junto a la barra de direcciones.'],
+    exT:['Safari(사파리)에서 열어 주세요','Please open this in Safari','Safariで開いてください','Ouvrez ce lien dans Safari','请用 Safari 打开','Abre este enlace en Safari'],
+    exS:['이 앱 안의 브라우저에서는 설치와 음성이 작동하지 않아요. 오른쪽 아래(또는 위) ⋯ 메뉴 → “Safari로 열기”를 눌러 주세요.','Installing and voice do not work inside this in-app browser. Tap the ⋯ menu at the bottom (or top) right → “Open in Safari”.','このアプリ内ブラウザではインストールと音声が使えません。右下（または右上）の⋯メニュー→「Safariで開く」を押してください。','L’installation et la voix ne fonctionnent pas dans ce navigateur intégré. Touchez le menu ⋯ en bas (ou en haut) à droite → « Ouvrir dans Safari ».','在此应用内置浏览器中无法安装和发声。请点右下角（或右上角）⋯菜单→“在 Safari 中打开”。','La instalación y la voz no funcionan en este navegador integrado. Toca el menú ⋯ abajo (o arriba) a la derecha → “Abrir en Safari”.'],
+    exA:['링크를 복사해 Chrome 같은 기본 브라우저에서 열어 주세요. 이 앱 안의 브라우저에서는 설치와 음성이 작동하지 않아요.','Copy the link and open it in your default browser (e.g. Chrome). Installing and voice do not work in this in-app browser.','リンクをコピーして、Chromeなどの標準ブラウザで開いてください。このアプリ内ブラウザではインストールと音声が使えません。','Copiez le lien et ouvrez-le dans votre navigateur par d\u00e9faut (ex. Chrome). L\u2019installation et la voix ne fonctionnent pas ici.','请复制链接，用 Chrome 等默认浏览器打开。此内置浏览器无法安装和发声。','Copia el enlace y \u00e1brelo en tu navegador predeterminado (p. ej. Chrome). La instalaci\u00f3n y la voz no funcionan aqu\u00ed.'],
+    copy:['링크 복사','Copy link','リンクをコピー','Copier le lien','复制链接','Copiar enlace'],
+    copied:['링크를 복사했어요. Safari 주소창에 붙여넣으세요.','Link copied. Paste it in Safari’s address bar.','リンクをコピーしました。Safariのアドレス欄に貼り付けてください。','Lien copié. Collez-le dans la barre d’adresse de Safari.','链接已复制，请粘贴到 Safari 地址栏。','Enlace copiado. Pégalo en la barra de direcciones de Safari.'],
+    openB:['브라우저에서 열기','Open in browser','ブラウザで開く','Ouvrir dans le navigateur','在浏览器中打开','Abrir en el navegador']
+  };
+  function t(k){return T[k][li()];}
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isPad=/iPad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var isAndroid=/Android/i.test(ua);
+  var standalone=false;
+  try{standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||(document.referrer||'').indexOf('android-app://')===0;}catch(e){}
+  if(standalone)return;
+  var inAppUA=/KAKAOTALK|DaumApps|NAVER\(inapp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|Twitter|; wv\)/i.test(ua);
+  var iosSafari=isIOS&&/Safari\//.test(ua)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|DuckDuckGo|KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\/|Snapchat|Twitter/i.test(ua);
+  function snoozed(k,days){try{var v=parseInt(localStorage.getItem(k)||'0',10);return v&&Date.now()-v<days*864e5;}catch(e){return false;}}
+  function snooze(k){try{localStorage.setItem(k,String(Date.now()));}catch(e){}}
+  var css=document.createElement('style');
+  css.textContent='.pwab{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:55;max-width:520px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#164a5f;border:1.5px solid #d6b56c;color:#f2eee6;box-shadow:0 10px 28px rgba(0,0,0,.4);font:500 14px/1.45 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}'
+   +'.pwab b{display:block;font-size:15px;margin-bottom:2px}.pwab p{margin:0;color:#a8bccb;font-size:13px}.pwab .row{display:flex;gap:8px;margin-top:10px}'
+   +'.pwab button{min-height:42px;padding:0 14px;border-radius:10px;border:1px solid #2c5b6f;background:transparent;color:#f2eee6;font:500 14px inherit;font-family:inherit;cursor:pointer}'
+   +'.pwab button.go{flex:1;background:#d6b56c;border-color:#d6b56c;color:#0a2f3d;font-weight:700}'
+   +'.pwab.ios{bottom:calc(14px + env(safe-area-inset-bottom,0px))}.pwab.ios.pad{bottom:auto;top:calc(12px + env(safe-area-inset-top,0px))}'
+   +'.pwab.ios::after{content:"";position:absolute;left:50%;bottom:-11px;width:20px;height:20px;margin-left:-10px;background:#164a5f;border-right:1.5px solid #d6b56c;border-bottom:1.5px solid #d6b56c;transform:rotate(45deg)}'
+   +'.pwab.ios.pad::after{bottom:auto;top:-11px;left:auto;right:36px;margin:0;transform:rotate(225deg)}'
+   +'.pwov{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,25,33,.94);color:#f2eee6;font:500 15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;text-align:center}'
+   +'.pwov div{max-width:420px}.pwov h2{margin:0 0 10px;font-size:20px;color:#d6b56c}.pwov p{margin:0 0 18px;color:#cfdbe3}.pwov button{min-height:46px;padding:0 20px;margin:4px;border-radius:12px;border:1px solid #2c5b6f;background:transparent;color:#f2eee6;font:600 15px inherit;font-family:inherit}.pwov button.go{background:#d6b56c;border-color:#d6b56c;color:#0a2f3d}';
+  function ready(fn){if(document.body)fn();else document.addEventListener('DOMContentLoaded',fn);}
+  ready(function(){document.head.appendChild(css);});
+  var banner=null;
+  function removeBanner(){if(banner&&banner.parentNode)banner.parentNode.removeChild(banner);banner=null;}
+  function copy(href){
+    function ok(){alert(t('copied'));}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(href).then(ok,function(){prompt('',href);});return;}}catch(e){}
+    try{prompt('',href);}catch(e){}
+  }
+
+  /* 1) in-app browsers: leave them */
+  if(inAppUA&&!(isAndroid&&/; wv\)/.test(ua)&&!/KAKAOTALK|DaumApps|NAVER|FBAN|FBAV|Instagram|Line\/|Snapchat|Twitter|MicroMessenger/i.test(ua))){
+    var href=location.href;
+    if(/KAKAOTALK/i.test(ua)){
+      if(!sessionStorage.getItem('hok.exit')){try{sessionStorage.setItem('hok.exit','1');}catch(e){}location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(href);}
+    }else if(/Line\//i.test(ua)){
+      if(href.indexOf('openExternalBrowser=1')<0){location.replace(href+(href.indexOf('?')<0?'?':'&')+'openExternalBrowser=1');return;}
+    }else if(isAndroid){
+      if(!sessionStorage.getItem('hok.exit')){try{sessionStorage.setItem('hok.exit','1');}catch(e){}
+        location.href='intent://'+href.replace(/^https?:\/\//,'').replace(/#.*$/,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(href)+';end';}
+    }
+    /* still here (iOS, or the redirect was refused): explain how to open the default browser */
+    ready(function(){
+      var ov=document.createElement('div');ov.className='pwov';
+      ov.innerHTML='<div><h2></h2><p></p><button class="go" data-a="copy"></button><button data-a="skip"></button></div>';
+      ov.querySelector('h2').textContent=isIOS?t('exT'):t('openB');
+      ov.querySelector('p').textContent=isIOS?t('exS'):t('exA');
+      ov.querySelector('[data-a=copy]').textContent=t('copy');
+      ov.querySelector('[data-a=skip]').textContent=t('later');
+      ov.addEventListener('click',function(e){var a=e.target&&e.target.getAttribute&&e.target.getAttribute('data-a');
+        if(a==='copy')copy(location.href.replace(/[?&]openExternalBrowser=1/,''));
+        if(a==='skip'&&ov.parentNode)ov.parentNode.removeChild(ov);});
+      document.body.appendChild(ov);
+    });
+    return;
+  }
+
+  /* 2) Android Chrome: one-tap install */
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(snoozed('hok.pwa.snooze',7))return;
+    ready(function(){setTimeout(showAndroid,2500);});
+  });
+  window.addEventListener('appinstalled',function(){deferred=null;removeBanner();});
+  function showAndroid(){
+    if(!deferred||banner)return;
+    banner=document.createElement('div');banner.className='pwab';banner.setAttribute('role','dialog');
+    banner.innerHTML='<b></b><p></p><div class="row"><button class="go" data-a="go"></button><button data-a="x"></button></div>';
+    banner.querySelector('b').textContent=t('install');banner.querySelector('p').textContent=t('installSub');
+    banner.querySelector('[data-a=go]').textContent=t('install');banner.querySelector('[data-a=x]').textContent=t('later');
+    banner.addEventListener('click',function(e){var a=e.target&&e.target.getAttribute&&e.target.getAttribute('data-a');
+      if(a==='go'&&deferred){var d=deferred;deferred=null;removeBanner();try{d.prompt();d.userChoice.then(function(){});}catch(x){}}
+      else if(a==='x'){snooze('hok.pwa.snooze');removeBanner();}});
+    document.body.appendChild(banner);
+  }
+
+  /* 3) iPhone/iPad Safari: show how to Add to Home Screen */
+  if(iosSafari&&!snoozed('hok.ios.snooze',14)){
+    ready(function(){setTimeout(function(){
+      if(banner)return;
+      banner=document.createElement('div');banner.className='pwab ios'+(isPad?' pad':'');banner.setAttribute('role','dialog');
+      banner.innerHTML='<b></b><p class="s"></p><p class="h" style="margin-top:6px;font-size:12px"></p><div class="row"><button class="go" data-a="x"></button></div>';
+      banner.querySelector('b').textContent=t('iosT');
+      banner.querySelector('.s').textContent=isPad?t('iosPad'):t('iosS');
+      banner.querySelector('.h').textContent=t('iosHint');
+      banner.querySelector('[data-a=x]').textContent=t('later');
+      banner.addEventListener('click',function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-a')==='x'){snooze('hok.ios.snooze');removeBanner();}});
+      document.body.appendChild(banner);
+    },3500);});
+  }
 })();
 </script>
 </body>
