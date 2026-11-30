@@ -140,6 +140,7 @@ details.coast .crl{list-style:none;margin:0;padding:0}details.coast .cr{padding:
 .tags .tspill{margin-left:0}
 .tips{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
 .tips h2{margin:0 0 8px;font:700 16px var(--display)}
+.tips details.tipfold{padding:0}.tips details.tipfold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px;font:700 16px var(--display)}.tips details.tipfold>summary::-webkit-details-marker{display:none}.tips details.tipfold>summary::after{content:'▾';opacity:.6}.tips details.tipfold[open]>summary::after{content:'▴'}.tips details.tipfold>ul{margin-top:8px}
 .tips ul{margin:0;padding-left:18px}.tips li{margin:6px 0;font-size:14px;line-height:1.55;color:var(--muted)}
 .citycard.east{border-color:var(--gold);background:var(--bg3)}
 .citycard.east em{color:var(--gold)}
@@ -327,7 +328,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .citycard{border:1.5px solid rgba(214,181,108,.72);box-shadow:inset 0 0 0 1px rgba(214,181,108,.14),0 4px 14px rgba(0,0,0,.22)}
 .citycard:hover,.citycard:focus-visible{border-color:#D6B56C}
 .citycard.east{border-color:#D6B56C}
-.sumbar,.mcard,.pvbox{border:1.5px solid rgba(214,181,108,.55)}
+.sumbar,.mcard,.tips,.pvbox{border:1.5px solid rgba(214,181,108,.55)}
 .spot{border:1.5px solid rgba(214,181,108,.5);box-shadow:inset 0 0 0 1px rgba(214,181,108,.08),0 6px 14px rgba(0,0,0,.16)}
 .dnote{border-left:4px solid #D6B56C;border-radius:0 8px 8px 0}
 .seg{border:1.5px solid rgba(214,181,108,.55)}
@@ -523,6 +524,10 @@ var UI={
   tip4:["한국에는 팁 문화가 없어요. 식당, 택시, 숙소에서 따로 팁을 주지 않아도 됩니다.", "There is no tipping culture in Korea. You do not need to tip at restaurants, in taxis or at accommodations.", "韓国にはチップの習慣がありません。食堂、タクシー、宿泊施設でチップを渡す必要はありません。", "Il n’y a pas de culture du pourboire en Corée. Inutile d’en laisser au restaurant, en taxi ou à l’hôtel.", "韩国没有给小费的习惯。在餐厅、出租车和住宿处都不需要另付小费。", "En Corea no hay cultura de la propina. No hace falta dejarla en restaurantes, taxis ni alojamientos."],
   tip5:["전압은 220V이고 둥근 두 핀 플러그(C·F형)를 씁니다. 다른 규격의 기기는 멀티 어댑터를 챙기세요.", "Korea uses 220 V with two-round-pin plugs (types C and F). Bring a travel adapter if your devices use another plug.", "電圧は220Vで、丸ピン2本のプラグ(C・F型)を使います。形が違う機器にはトラベルアダプターを持参しましょう。", "La Corée utilise du 220 V avec des prises à deux broches rondes (types C et F). Prévoyez un adaptateur de voyage si votre appareil a une autre fiche.", "韩国电压为220V，使用两脚圆头插头（C型、F型）。如设备插头不同，请携带转换插头。", "Corea usa 220 V con enchufes de dos clavijas redondas (tipos C y F). Lleva un adaptador de viaje si tus aparatos usan otro enchufe."],
   tip6:["이마트·롯데마트·하나로마트(농협)·코스트코 같은 대형마트는 도시에 많고, 소도시와 농촌에서는 하나로마트에서 지역 특산물을 사기 좋습니다. 코스트코는 회원증이 필요하니 가입 조건은 미리 확인하세요. 대형마트는 보통 매월 둘째·넷째 일요일에 쉬지만 지역마다 다르니, 아래 검색으로 가까운 마트의 휴무일을 확인하세요. 마트가 닫은 날이나 늦은 밤에는 편의점(CU·GS25·세븐일레븐)이 가장 가깝고 편합니다.","Large chains such as E-Mart, Lotte Mart, Hanaro Mart (run by the NH farmers' cooperative) and Costco are common in cities; in smaller towns and the countryside, Hanaro Mart is a good place to buy local produce. Costco requires a membership card, so check its sign-up terms before you go. Large marts usually close on the 2nd and 4th Sunday of each month, but this varies by area, so use the search below to check the closing days of a mart near you. When marts are closed or late at night, convenience stores (CU, GS25, 7-Eleven) are the closest and easiest option.","イーマート、ロッテマート、ハナロマート(農協)、コストコなどの大型マートは都市部に多く、小さな町や農村ではハナロマートが地元の特産品を買うのに向いています。コストコは会員証が必要なので、加入条件は事前に確認してください。大型マートは通常、毎月第2・第4日曜日が休業日ですが、地域によって異なるため、下の検索で近くのマートの休業日を確認してください。マートが閉まっている日や深夜は、コンビニ(CU・GS25・セブンイレブン)が一番近くて便利です。","Les grandes enseignes comme E-Mart, Lotte Mart, Hanaro Mart (de la coopérative agricole NH) et Costco sont nombreuses en ville ; dans les petites villes et à la campagne, Hanaro Mart est idéal pour les produits locaux. Costco exige une carte de membre : vérifiez les conditions d'adhésion avant d'y aller. Les grands magasins ferment en général les 2e et 4e dimanches du mois, mais cela varie selon la zone : utilisez la recherche ci-dessous pour connaître les jours de fermeture d'un magasin proche. Quand les magasins sont fermés ou tard le soir, les supérettes (CU, GS25, 7-Eleven) sont les plus proches et les plus pratiques.","E-Mart、乐天玛特、Hanaro Mart(农协)和Costco等大型超市在城市里很常见;在小城市和农村,Hanaro Mart很适合购买当地特产。Costco需要会员卡,出发前请确认入会条件。大型超市通常在每月第二个和第四个星期日休息,但各地不同,请用下方搜索查询附近超市的休息日。超市休息或深夜时,便利店(CU、GS25、7-Eleven)最近也最方便。","Cadenas grandes como E-Mart, Lotte Mart, Hanaro Mart (de la cooperativa agrícola NH) y Costco abundan en las ciudades; en pueblos y zonas rurales, Hanaro Mart es buena opción para productos locales. Costco exige tarjeta de socio, así que consulta las condiciones de afiliación antes de ir. Los grandes supermercados suelen cerrar el segundo y cuarto domingo de cada mes, pero varía según la zona; usa la búsqueda de abajo para ver los días de cierre de uno cercano. Cuando están cerrados o de madrugada, las tiendas de conveniencia (CU, GS25, 7-Eleven) son lo más cercano y cómodo."],
+  martT:["대형마트·편의점", "Marts & convenience stores", "大型マート・コンビニ", "Supermarchés et supérettes", "大型超市与便利店", "Supermercados y tiendas 24h"],
+  restT:["화장실", "Restrooms", "トイレ", "Toilettes", "厕所", "Baños"],
+  tip7:["급할 땐 주변 매장이나 역을 찾으세요. 지하철역, 백화점, 대형마트, 주유소, 스타벅스·맥도날드 같은 프랜차이즈 화장실은 대부분 무료로 이용할 수 있어요. 직원에게 \"화장실 어디예요? (Hwajangsil eodiyeyo?)\"라고 묻거나 '화장실' 표지판을 따라가세요.|문에 비밀번호가 있으면 영수증 하단을 보거나 직원에게 물어보세요.|휴지가 없을 수 있으니 작은 티슈를 챙기세요. 문의 '남'은 남자(Men), '여'는 여자(Women)입니다.", "In a hurry, look for a nearby shop or station. Restrooms at subway stations, department stores, large marts, gas stations and franchises like Starbucks and McDonald's are mostly free to use. Ask staff \"화장실 어디예요? (Hwajangsil eodiyeyo?)\" or follow the 화장실 signs.|If the door has a code, check the bottom of your receipt or ask the staff.|Paper may run out, so carry small tissues. On the door, 남 means men and 여 means women.", "急ぐときは、近くの店や駅を探しましょう。地下鉄の駅、百貨店、大型マート、ガソリンスタンド、スターバックスやマクドナルドなどのチェーン店のトイレは、ほとんど無料で使えます。スタッフに「화장실 어디예요?(Hwajangsil eodiyeyo?)」と聞くか、「화장실」の表示に従ってください。|ドアに暗証番号がある場合は、レシートの下部を見るか、スタッフに聞いてください。|紙がないことがあるので、携帯ティッシュを持ち歩きましょう。ドアの「남」は男性、「여」は女性です。", "En cas d'urgence, cherchez un commerce ou une station à proximité. Les toilettes des stations de métro, grands magasins, grandes surfaces, stations-service et enseignes comme Starbucks et McDonald's sont en général gratuites. Demandez au personnel « 화장실 어디예요 ? (Hwajangsil eodiyeyo ?) » ou suivez les panneaux 화장실.|Si la porte a un code, regardez en bas du ticket de caisse ou demandez au personnel.|Il peut manquer du papier : gardez des mouchoirs. Sur la porte, 남 signifie hommes et 여 femmes.", "急用时,请就近找店铺或地铁站。地铁站、百货商店、大型超市、加油站以及星巴克、麦当劳等连锁店的厕所,大多免费使用。可以问店员“화장실 어디예요?(Hwajangsil eodiyeyo?)”,或跟随“화장실”标识。|如果门上有密码,请看小票下方或询问店员。|可能没有卫生纸,请随身带小包纸巾。门上的“남”表示男,“여”表示女。", "En caso de urgencia, busca un comercio o una estación cercana. Los baños de estaciones de metro, grandes almacenes, supermercados grandes, gasolineras y cadenas como Starbucks y McDonald's suelen ser gratuitos. Pregunta al personal «화장실 어디예요? (Hwajangsil eodiyeyo?)» o sigue los carteles 화장실.|Si la puerta tiene código, mira al pie del ticket o pregunta al personal.|Puede faltar papel, así que lleva pañuelos. En la puerta, 남 significa hombres y 여 mujeres."],
+  restSrch:["가까운 공중화장실 찾기", "Find a public restroom nearby", "近くの公衆トイレを探す", "Trouver des toilettes publiques", "查找附近公共厕所", "Buscar baño público cercano"],
   martSrch:["대형마트 휴무일 검색","Search mart closing days","大型マートの休業日を検索","Chercher les jours de fermeture","搜索大型超市休息日","Buscar días de cierre"],
   dzT:["DMZ 투어 안내", "About the DMZ tour", "DMZツアーのご案内", "Infos sur la visite de la DMZ", "DMZ参观指南", "Guía de la visita a la DMZ"],
   dzIntro:["임진각에서 제3땅굴·도라전망대·통일촌을 도는 코스는 이동과 보안 절차를 합쳐 하루를 꽉 채웁니다. 민간인 통제구역이라 개인 차량으로 들어갈 수 없고, 정해진 투어나 셔틀로만 관람할 수 있습니다.", "The route through the Third Tunnel, Dora Observatory and Tongilchon from Imjingak fills a whole day with travel and security checks. It lies inside a civilian-control zone, so you cannot drive in; you can only visit on a set tour or shuttle.", "臨津閣から第3トンネル・都羅展望台・統一村を巡るコースは、移動と保安手続きを含めると丸一日かかります。民間人統制区域のため自家用車では入れず、決められたツアーかシャトルでのみ見学できます。", "Le parcours depuis Imjingak (3e tunnel, observatoire de Dora, village de Tongil) occupe toute la journée avec les trajets et les contrôles. C’est une zone à accès contrôlé : pas de voiture personnelle, uniquement en visite organisée ou en navette.", "从临津阁出发，游览第三地道、都罗展望台和统一村，加上交通与安检，会占满一整天。这里属于民间人员管制区，不能自驾进入，只能参加指定的旅行团或乘坐接驳车。", "El recorrido desde Imjingak por el Tercer Túnel, el mirador de Dora y Tongilchon ocupa todo el día entre traslados y controles. Es una zona de acceso civil restringido: no se entra en coche propio, solo con tour o lanzadera."],
@@ -1382,7 +1387,11 @@ function badgeOld(id){
 function tipsBlock(id){
   var q=encodeURIComponent(((id&&CITIES[id])?CITIES[id].n[0]+' ':'')+'대형마트 휴무일');
   var ms='<div class="links" style="margin-top:10px">'+ext('https://search.naver.com/search.naver?query='+q,u('martSrch')+' · Naver')+'</div>';
-  return '<section class="tips"><h2>'+u('tipsT')+'</h2><ul><li>'+u('tip1')+'</li><li>'+u('tip2')+'</li><li>'+u('tip3')+'</li><li>'+u('tip4')+'</li><li>'+u('tip5')+'</li><li>'+u('tip6')+ms+'</li></ul></section>';
+  var rr='<div class="links" style="margin-top:10px">'+ext('https://www.google.com/maps/search/'+encodeURIComponent('공중화장실')+'/?hl='+(['ko','en','ja','fr','zh-CN','es'][state.li]||'en'),u('restSrch')+' · Google Maps')+'</div>';
+  var t1='<section class="tips"><h2>'+u('tipsT')+'</h2><ul><li>'+u('tip1')+'</li><li>'+u('tip2')+'</li><li>'+u('tip3')+'</li><li>'+u('tip4')+'</li><li>'+u('tip5')+'</li></ul></section>';
+  var t2='<section class="tips"><details class="tipfold"><summary>'+u('martT')+'</summary><ul><li>'+u('tip6')+ms+'</li></ul></details></section>';
+  var t3='<section class="tips"><details class="tipfold"><summary>'+u('restT')+'</summary><ul>'+u('tip7').split('|').map(function(x,i,a){return '<li>'+x+(i===a.length-1?rr:'')+'</li>';}).join('')+'</ul></details></section>';
+  return t1+t2+t3;
 }
 
 /* ---------- Sheet ---------- */
@@ -1398,7 +1407,7 @@ function mapLinks(q,label){
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
 var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v240 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v241 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1675,7 +1684,7 @@ render();
 </script>
 
 <script>
-/* Install & in-app-browser helper (v240). Self-contained; runs even if the main app fails. */
+/* Install & in-app-browser helper (v241). Self-contained; runs even if the main app fails. */
 (function(){
   var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
   function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
