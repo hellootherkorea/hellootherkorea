@@ -208,6 +208,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .abt .end{color:var(--ink);font-weight:600}
 #bgmtoast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);padding:8px 14px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:600 13px var(--body);opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 #bgmtoast.show{opacity:1}
+.festbtn{margin:12px 0 4px}.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.fchip{padding:6px 12px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:13px;cursor:pointer}.fchip.on{background:var(--gold);color:#1a1a1a}.festp{margin:0 0 8px;border:1px solid var(--gold);border-radius:12px;background:var(--bg3)}.festp summary{padding:10px 12px;font-weight:700;cursor:pointer}.festp summary i{font-style:normal;font-weight:500;opacity:.7;margin-left:6px}.fest{list-style:none;margin:0;padding:0 12px 10px;display:grid;gap:12px}.fest li{padding-top:10px;border-top:1px solid rgba(128,128,128,.3)}.fest b{display:block}.fest .ft{display:block;font-size:13px;color:var(--gold);margin:2px 0 4px}.fest p{margin:0 0 8px;font-size:14px}.fest a.btn{width:100%;justify-content:space-between}
 .prepbtn{width:100%;justify-content:space-between;margin:2px 0 10px;border-color:var(--gold)}
 .prep{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.prep li{padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--bg3)}.prep b{display:flex;align-items:center;gap:9px;margin-bottom:4px;font:700 14px var(--display);color:var(--gold)}.prep .pd{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.prep span{display:block;font-size:13px;line-height:1.6;color:var(--muted)}.prep .p4c{margin-top:6px}.pcall{display:flex;gap:8px;margin-top:10px}.pcall .btn{flex:1;border-color:var(--gold);justify-content:space-between;min-height:44px}.glink .btn{border-color:var(--gold)}
 .hotel{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--bg3)}.hotel h3{margin:0 0 8px;font:700 15px var(--display);color:var(--gold)}.hcard{padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}.hcard .hn{font:700 15px var(--body);color:var(--muted);margin-bottom:6px}.hcard .ha{font:700 24px/1.4 var(--body);color:var(--ink);word-break:keep-all}.hcard .hk{margin-top:10px;font:500 16px var(--body);color:var(--gold)}
@@ -635,6 +636,16 @@ var UI={
   note:["코스는 예시입니다. 운영 시간은 현지에서 확인하세요.","Sample itineraries. Check opening hours before you go.","モデルコースです。営業時間は現地でご確認ください。","Circuits donnés à titre d’exemple. Vérifiez les horaires avant d’y aller.","路线仅供参考，营业时间请到现场确认。","Itinerarios de ejemplo. Comprueba los horarios antes de ir."],
   noTTS:["이 화면에서는 음성 안내를 쓸 수 없어요. 크롬이나 삼성 인터넷 같은 폰 브라우저에서 열어 주세요.","Voice guide isn’t available here. Please open this page in a phone browser such as Chrome.","この画面では音声ガイドを使えません。スマホのブラウザ（Chromeなど）で開いてください。","Le guide vocal n’est pas disponible ici. Ouvrez la page dans le navigateur de votre téléphone, comme Chrome.","此页面无法使用语音导览，请在 Chrome 等手机浏览器中打开。","La guía de voz no está disponible aquí. Abre esta página en el navegador del móvil, como Chrome."],
   q_map:["길찾기","Directions","経路","Itinéraire","路线","Cómo llegar"],
+  fest_btn:["지역별 축제", "Festivals by region", "地域別の祭り", "Festivals par région", "分地区节庆", "Festivales por región"],
+  fest_t:["지역별 대표 축제", "Major festivals by region", "地域別の代表的な祭り", "Grands festivals par région", "各地区代表性节庆", "Grandes festivales por región"],
+  fest_sub:["해마다 열리는 대표 축제의 예년 시기입니다. 날짜와 개최 여부는 해마다 바뀌므로, 가기 전에 꼭 올해 정보를 확인하세요.", "Typical timing of major annual festivals. Dates and whether a festival is held change every year, so check this year’s details before you go.", "毎年開かれる代表的な祭りの例年の時期です。日程や開催の有無は年ごとに変わるため、行く前に必ず今年の情報をご確認ください。", "Périodes habituelles des grands festivals annuels. Les dates et la tenue même des festivals changent chaque année : vérifiez les informations de l’année avant de partir.", "这里列出的是每年举行的代表性节庆的往年时间。日期和是否举办每年都可能变化，出发前请务必确认当年信息。", "Épocas habituales de los grandes festivales anuales. Las fechas y que se celebren o no cambian cada año, así que comprueba la información de este año antes de ir."],
+  fest_all:["전체", "All", "すべて", "Tous", "全部", "Todos"],
+  fest_e:["동해안", "East coast", "東海岸", "Côte est", "东海岸", "Costa este"],
+  fest_w:["서해안", "West coast", "西海岸", "Côte ouest", "西海岸", "Costa oeste"],
+  fest_s:["남해안", "South coast", "南海岸", "Côte sud", "南海岸", "Costa sur"],
+  fest_i:["내륙", "Inland", "内陸", "Intérieur", "内陆", "Interior"],
+  fest_j:["제주", "Jeju", "済州", "Jeju", "济州", "Jeju"],
+  fest_chk:["올해 일정 확인", "Check this year’s dates", "今年の日程を確認", "Vérifier les dates de cette année", "查看今年日程", "Ver las fechas de este año"],
   h_t:["내 숙소", "My hotel", "マイ宿泊先", "Mon hébergement", "我的酒店", "Mi alojamiento"],
   h_hint:["한 번만 적어 두면 큰 글씨 카드로 기사님께 바로 보여 드릴 수 있어요. 예약 확인서에서 복사해 붙여 넣으세요. 이 폰에만 저장돼요.", "Enter it once and you can show the driver a large-print card. Copy and paste from your booking confirmation. It’s saved on this phone only.", "一度入力しておくと、大きな文字のカードを運転手さんにすぐ見せられます。予約確認書からコピーして貼り付けてください。このスマホにだけ保存されます。", "Saisissez-le une fois pour montrer ensuite une carte en gros caractères au chauffeur. Copiez-collez depuis votre confirmation de réservation. Enregistré uniquement sur ce téléphone.", "只需填写一次，就能把大字卡片直接给司机看。请从预订确认单里复制粘贴。仅保存在这部手机上。", "Escríbelo una vez y podrás enseñarle al taxista una tarjeta en letra grande. Copia y pega desde tu confirmación de reserva. Se guarda solo en este móvil."],
   h_name:["숙소 이름", "Hotel name", "宿の名前", "Nom de l’hébergement", "酒店名称", "Nombre del alojamiento"],
@@ -802,7 +813,7 @@ function mapScreen(){
     return '<button class="citycard" data-action="go" data-to="'+id+'"><strong>'+c.n[state.li]+badge(id)+'</strong><span>'+c.t[state.li]+'</span><em>'+['d1','n2','n3'].filter(function(k){return COURSES[id][k];}).map(u).join(' · ')+'</em></button>';
   }).join('');
   var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>';
-  return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'</div></div>'+quickBar()+'</div>';
+  return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'<button class="btn prepbtn festbtn" data-action="sheet" data-type="fest"><span>'+u('fest_btn')+'</span><span>▸</span></button>'+'</div></div>'+quickBar()+'</div>';
 }
 function speakBtn(key,kind,ids,label){
   var dis='';
@@ -1448,7 +1459,7 @@ function mapLinks(q,label){
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
 var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v247 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v248 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1477,6 +1488,21 @@ function prepSheet(){
   var links=ext2('https://www.k-eta.go.kr/','K-ETA')+ext2('https://www.e-arrivalcard.go.kr/','e-Arrival Card')+ext2('https://www.customs.go.kr/','Korea Customs')+ext2('https://www.kma.go.kr/eng/','KMA Weather');
   return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+u('p_t')+'</h2><p>'+u('p_sub')+'</p><ol class="prep">'+items+'</ol><div class="links glink">'+links+'</div></div>';
 }
+function festSheet(){
+  var tg=state.festTag||'all',li=state.li;
+  var chips=['all','e','w','s','i'].map(function(k){return '<button class="fchip'+(tg===k?' on':'')+'" data-action="festtag" data-tag="'+k+'">'+u(k==='all'?'fest_all':'fest_'+k)+'</button>';}).join('');
+  var body=Object.keys(FESTP).map(function(pk){
+    var arr=FEST.filter(function(f){return f.p===pk&&(tg==='all'||f.g===tg);});
+    if(!arr.length)return '';
+    var items=arr.map(function(f){
+      var q=encodeURIComponent(f.q+' 일정');
+      var href=(li===1||li===3||li===5)?'https://www.google.com/search?hl='+HL[li]+'&q='+q:'https://search.naver.com/search.naver?query='+q;
+      return '<li><b>'+f.n[li]+'</b><span class="ft">'+f.t[li]+(f.g!=='j'?' · '+u('fest_'+f.g):'')+'</span><p>'+f.d[li]+'</p><a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+u('fest_chk')+'</span><span>↗</span></a></li>';
+    }).join('');
+    return '<details class="festp"'+(tg!=='all'?' open':'')+'><summary>'+FESTP[pk][li]+' <i>'+arr.length+'</i></summary><ul class="fest">'+items+'</ul></details>';
+  }).join('');
+  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+u('fest_t')+'</h2><p>'+u('fest_sub')+'</p><div class="fchips">'+chips+'</div>'+body+'</div>';
+}
 function hotelGet(){try{return JSON.parse(localStorage.getItem('hok.hotel')||'null');}catch(e){return null;}}
 function hotelHtml(){
   var h=hotelGet(),L=function(k){return u(k);};
@@ -1498,6 +1524,7 @@ function hotelHtml(){
 function sheetHtml(type){
   if(type==='lock')return lockSheet(state.lockId);
   if(type==='prep')return prepSheet();
+  if(type==='fest')return festSheet();
   if(type==='info')return infoSheet(state.infoId);
   if(type==='translate')return phraseSheet();
   if(type==='about')return '<div class="sback" data-action="close"></div><div class="panel abt"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>Hello, Other Korea</h2><p class="tag">Beyond the Korea You Know</p><p class="sub">'+u('abSub')+'</p><details class="abmore"><summary>'+u('abMore')+'</summary><p>'+u('abIntro')+'</p><ul>'+[1,2,3].map(function(k){return '<li><strong>'+u('abH'+k)+'</strong><span>'+u('abB'+k)+'</span></li>';}).join('')+'</ul><p class="end">'+u('abEnd')+'</p></details><div class="acts topshare"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div><h3 class="abh">'+u('abUse')+'</h3><ul>'+[1,2,3,4,5,6,7].map(function(k){return '<li><strong>'+u('abU'+k)+'</strong><span>'+u('abV'+k)+'</span></li>';}).join('')+'</ul><h3 class="abh">'+u('abInst')+'</h3><ul><li><span>'+u('abIA')+'</span></li><li><span>'+u('abII')+'</span></li></ul><h3 class="abh">'+u('abShare')+'</h3><div class="shr"><button class="qrcard" data-action="zoomqr" aria-label="QR"><img src="share-card.png" alt="Hello, Other Korea QR hellootherkorea.com" loading="lazy" width="405" height="665"></button><p class="shrp">'+u('abShareSub')+'</p><div class="acts"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div></div>'+aboutFooter()+'</div>';
@@ -1627,7 +1654,7 @@ function openSheet(type){
   state.sheet=type;sheetEl.innerHTML=sheetHtml(type);sheetEl.classList.add('open');
   var x=sheetEl.querySelector('.x');if(x)x.focus();
 }
-function closeSheet(){state.sheet=null;state.htEdit=false;sheetEl.classList.remove('open');sheetEl.innerHTML='';}
+function closeSheet(){state.sheet=null;state.htEdit=false;state.festTag='all';sheetEl.classList.remove('open');sheetEl.innerHTML='';}
 var toastTimer=0;
 function toast(msg,ms){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},ms||1800);}
 function copyText(t){
@@ -1688,6 +1715,7 @@ function act(el){
   else if(a==='close'){closeSheet();}
   else if(a==='copy'){copyText(el.getAttribute('data-text'));}
   else if(a==='htsave'){var hn=document.getElementById('htn'),ha=document.getElementById('hta'),ht=document.getElementById('htt');var av=ha?ha.value.trim():'';if(!av){toast(u('h_need'),3000);return;}try{localStorage.setItem('hok.hotel',JSON.stringify({n:hn.value.trim(),a:av,t:ht.value.trim()}));}catch(er){}state.htEdit=false;if(state.sheet==='taxi'){var pp=sheetEl.querySelector('.panel'),st=pp?pp.scrollTop:0;sheetEl.innerHTML=sheetHtml('taxi');pp=sheetEl.querySelector('.panel');if(pp)pp.scrollTop=st;}}
+  else if(a==='festtag'){state.festTag=el.getAttribute('data-tag');var pp3=sheetEl.querySelector('.panel'),st3=pp3?pp3.scrollTop:0;sheetEl.innerHTML=sheetHtml('fest');pp3=sheetEl.querySelector('.panel');if(pp3)pp3.scrollTop=st3;}
   else if(a==='htedit'){state.htEdit=true;var pp2=sheetEl.querySelector('.panel'),st2=pp2?pp2.scrollTop:0;sheetEl.innerHTML=sheetHtml('taxi');pp2=sheetEl.querySelector('.panel');if(pp2)pp2.scrollTop=st2;}
   else if(a==='htdel'){try{localStorage.removeItem('hok.hotel');}catch(er){}state.htEdit=false;sheetEl.innerHTML=sheetHtml('taxi');}
   else if(a==='htcopy'){var hh=hotelGet();if(hh)copyText(hh.a);}
@@ -1758,7 +1786,7 @@ render();
 </script>
 
 <script>
-/* Install & in-app-browser helper (v247). Self-contained; runs even if the main app fails. */
+/* Install & in-app-browser helper (v248). Self-contained; runs even if the main app fails. */
 (function(){
   var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
   function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
