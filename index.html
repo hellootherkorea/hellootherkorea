@@ -646,6 +646,7 @@ var UI={
   fest_i:["내륙", "Inland", "内陸", "Intérieur", "内陆", "Interior"],
   fest_j:["제주", "Jeju", "済州", "Jeju", "济州", "Jeju"],
   fest_chk:["올해 일정 확인", "Check this year’s dates", "今年の日程を確認", "Vérifier les dates de cette année", "查看今年日程", "Ver las fechas de este año"],
+  fest_card:["도별 대표 축제와 예년 시기","Major festivals by province and usual timing","道別の代表的な祭りと例年の時期","Grands festivals par province et périodes habituelles","各道代表性节庆及往年时间","Grandes festivales por provincia y épocas habituales"],
   h_t:["내 숙소", "My hotel", "マイ宿泊先", "Mon hébergement", "我的酒店", "Mi alojamiento"],
   h_hint:["한 번만 적어 두면 큰 글씨 카드로 기사님께 바로 보여 드릴 수 있어요. 예약 확인서에서 복사해 붙여 넣으세요. 이 폰에만 저장돼요.", "Enter it once and you can show the driver a large-print card. Copy and paste from your booking confirmation. It’s saved on this phone only.", "一度入力しておくと、大きな文字のカードを運転手さんにすぐ見せられます。予約確認書からコピーして貼り付けてください。このスマホにだけ保存されます。", "Saisissez-le une fois pour montrer ensuite une carte en gros caractères au chauffeur. Copiez-collez depuis votre confirmation de réservation. Enregistré uniquement sur ce téléphone.", "只需填写一次，就能把大字卡片直接给司机看。请从预订确认单里复制粘贴。仅保存在这部手机上。", "Escríbelo una vez y podrás enseñarle al taxista una tarjeta en letra grande. Copia y pega desde tu confirmación de reserva. Se guarda solo en este móvil."],
   h_name:["숙소 이름", "Hotel name", "宿の名前", "Nom de l’hébergement", "酒店名称", "Nombre del alojamiento"],
@@ -812,8 +813,8 @@ function mapScreen(){
     var c=CITIES[id];
     return '<button class="citycard" data-action="go" data-to="'+id+'"><strong>'+c.n[state.li]+badge(id)+'</strong><span>'+c.t[state.li]+'</span><em>'+['d1','n2','n3'].filter(function(k){return COURSES[id][k];}).map(u).join(' · ')+'</em></button>';
   }).join('');
-  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>';
-  return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'<button class="btn prepbtn festbtn" data-action="sheet" data-type="fest"><span>'+u('fest_btn')+'</span><span>▸</span></button>'+'</div></div>'+quickBar()+'</div>';
+  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="fest"><strong>'+u('fest_btn')+'</strong><span>'+u('fest_card')+'</span></button>';
+  return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'</div></div>'+quickBar()+'</div>';
 }
 function speakBtn(key,kind,ids,label){
   var dis='';
@@ -1459,7 +1460,7 @@ function mapLinks(q,label){
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
 var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v248 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v252 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1786,7 +1787,7 @@ render();
 </script>
 
 <script>
-/* Install & in-app-browser helper (v248). Self-contained; runs even if the main app fails. */
+/* Install & in-app-browser helper (v252). Self-contained; runs even if the main app fails. */
 (function(){
   var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
   function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
