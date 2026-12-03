@@ -1448,7 +1448,7 @@ function mapLinks(q,label){
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
 var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v246 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v247 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1758,7 +1758,7 @@ render();
 </script>
 
 <script>
-/* Install & in-app-browser helper (v246). Self-contained; runs even if the main app fails. */
+/* Install & in-app-browser helper (v247). Self-contained; runs even if the main app fails. */
 (function(){
   var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
   function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
