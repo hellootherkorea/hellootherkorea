@@ -1491,18 +1491,18 @@ function prepSheet(){
 }
 function festSheet(){
   var tg=state.festTag||'all',li=state.li;
-  var chips=['all','e','w','s','i'].map(function(k){return '<button class="fchip'+(tg===k?' on':'')+'" data-action="festtag" data-tag="'+k+'">'+u(k==='all'?'fest_all':'fest_'+k)+'</button>';}).join('');
+  var chips='';
   var body=Object.keys(FESTP).map(function(pk){
     var arr=FEST.filter(function(f){return f.p===pk&&(tg==='all'||f.g===tg);});
     if(!arr.length)return '';
     var items=arr.map(function(f){
       var q=encodeURIComponent(f.q+' 일정');
       var href=(li===1||li===3||li===5)?'https://www.google.com/search?hl='+HL[li]+'&q='+q:'https://search.naver.com/search.naver?query='+q;
-      return '<li><b>'+f.n[li]+'</b><span class="ft">'+f.t[li]+(f.g!=='j'?' · '+u('fest_'+f.g):'')+'</span><p>'+f.d[li]+'</p><a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+u('fest_chk')+'</span><span>↗</span></a></li>';
+      return '<li><b>'+f.n[li]+'</b><span class="ft">'+f.t[li]+' · '+f.c[li]+'</span><p>'+f.d[li]+'</p><a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+u('fest_chk')+'</span><span>↗</span></a></li>';
     }).join('');
     return '<details class="festp"'+(tg!=='all'?' open':'')+'><summary>'+FESTP[pk][li]+' <i>'+arr.length+'</i></summary><ul class="fest">'+items+'</ul></details>';
   }).join('');
-  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+u('fest_t')+'</h2><p>'+u('fest_sub')+'</p><div class="fchips">'+chips+'</div>'+body+'</div>';
+  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+u('fest_t')+'</h2><p>'+u('fest_sub')+'</p>'+body+'</div>';
 }
 function hotelGet(){try{return JSON.parse(localStorage.getItem('hok.hotel')||'null');}catch(e){return null;}}
 function hotelHtml(){
