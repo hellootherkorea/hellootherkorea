@@ -353,7 +353,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .mapbtns .mlink{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .rptnote{margin:14px 0 8px;font-size:13px;opacity:.8}
 .legGo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.legGo a{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(214,181,108,.08);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none}.legNote{margin:4px 0 0;font-size:11.5px;opacity:.7;line-height:1.45}
-.askg{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.askr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px var(--body);margin:0 0 6px;text-decoration:none;min-height:44px;cursor:pointer}.askr b{display:block;font-weight:600}.askr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}.askr .ar{flex:none;color:var(--muted)}.asknone{margin:12px 0;font-size:14px;line-height:1.55}.askext{display:grid;grid-template-columns:1fr 1fr;gap:6px}.askm{display:grid;gap:10px;margin:12px 0}.askb{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}.askb.u{justify-self:end;background:var(--gold);color:var(--onGold);border-color:var(--gold)}.askb.a{justify-self:start}.askb small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.askl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.askf{display:flex;gap:8px;margin-top:8px}.askf input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
+.askfab{position:fixed;left:0;top:0;z-index:40;display:none;align-items:center;gap:6px;height:44px;padding:0 16px 0 12px;border-radius:18px 18px 18px 4px;border:1.5px solid var(--gold);background:var(--bg2);color:var(--gold);font:700 15px var(--body);cursor:grab;box-shadow:0 4px 14px rgba(0,0,0,.45);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.askfab.on{display:flex}.askfab .qm{font:700 30px/1 Georgia,serif;margin-top:8px;color:var(--gold)}.askfab.drag{cursor:grabbing;opacity:.9;transform:scale(1.05)}.askg{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.askr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px var(--body);margin:0 0 6px;text-decoration:none;min-height:44px;cursor:pointer}.askr b{display:block;font-weight:600}.askr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}.askr .ar{flex:none;color:var(--muted)}.asknone{margin:12px 0;font-size:14px;line-height:1.55}.askext{display:grid;grid-template-columns:1fr 1fr;gap:6px}.askm{display:grid;gap:10px;margin:12px 0}.askb{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}.askb.u{justify-self:end;background:var(--gold);color:var(--onGold);border-color:var(--gold)}.askb.a{justify-self:start}.askb small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.askl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.askf{display:flex;gap:8px;margin-top:8px}.askf input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
 </style>
 </head>
 <body>
@@ -638,6 +638,7 @@ var UI={
   noTTS:["이 화면에서는 음성 안내를 쓸 수 없어요. 크롬이나 삼성 인터넷 같은 폰 브라우저에서 열어 주세요.","Voice guide isn’t available here. Please open this page in a phone browser such as Chrome.","この画面では音声ガイドを使えません。スマホのブラウザ（Chromeなど）で開いてください。","Le guide vocal n’est pas disponible ici. Ouvrez la page dans le navigateur de votre téléphone, comme Chrome.","此页面无法使用语音导览，请在 Chrome 等手机浏览器中打开。","La guía de voz no está disponible aquí. Abre esta página en el navegador del móvil, como Chrome."],
   q_map:["길찾기","Directions","経路","Itinéraire","路线","Cómo llegar"],
   fest_btn:["지역별 축제", "Festivals by region", "地域別の祭り", "Festivals par région", "分地区节庆", "Festivales por región"],
+  ask_fab:["질문", "Ask", "質問", "Question", "提问", "Preguntar"],
   ask_btn:["궁금한 것 찾아보기", "Search the guide", "知りたいことを探す", "Chercher dans le guide", "查找想了解的内容", "Buscar en la guía"],
   ask_card:["도시·장소·축제·여행 준비를 찾아 안내해 드려요", "Find cities, places, festivals and trip prep", "都市・スポット・祭り・旅行準備を探せます", "Trouvez villes, lieux, festivals et préparatifs", "查找城市、景点、节庆和行前准备", "Encuentra ciudades, lugares, festivales y preparativos"],
   ask_t:["찾아보기", "Search", "探す", "Rechercher", "查找", "Buscar"],
@@ -832,7 +833,7 @@ function mapScreen(){
     var c=CITIES[id];
     return '<button class="citycard" data-action="go" data-to="'+id+'"><strong>'+c.n[state.li]+badge(id)+'</strong><span>'+c.t[state.li]+'</span><em>'+['d1','n2','n3'].filter(function(k){return COURSES[id][k];}).map(u).join(' · ')+'</em></button>';
   }).join('');
-  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="fest"><strong>'+u('fest_btn')+'</strong><span>'+u('fest_card')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="ask"><strong>'+u('ask_btn')+'</strong><span>'+u('ask_card')+'</span></button>';
+  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="fest"><strong>'+u('fest_btn')+'</strong><span>'+u('fest_card')+'</span></button>';
   return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'</div></div>'+quickBar()+'</div>';
 }
 function speakBtn(key,kind,ids,label){
@@ -1189,6 +1190,7 @@ function render(){
   else app.innerHTML=cityScreen(r);
   refreshSpeakUI();
   initRouteMap();
+  askFabSync();
 }
 
 /* ---------- Speech ---------- */
@@ -1673,6 +1675,36 @@ document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='phitem'){state.ph.item=e.target.value;var b2=document.getElementById('phbig');if(b2)b2.innerHTML=phBigInner();var pl=document.querySelector('.phlist');if(pl)pl.innerHTML=phListHtml();}
   if(e.target&&e.target.id==='phdest'){state.ph.dest=e.target.value;var sg=document.getElementById('phsug');if(sg)sg.innerHTML=phSug(e.target.value);phOnline(e.target.value);var pl2=document.querySelector('.phlist');if(pl2)pl2.innerHTML=phListHtml();if(state.ph.place){state.ph.q='';var mm=document.getElementById('phmaps');if(mm)mm.innerHTML=mapLinks(state.ph.dest,'');}var b=document.getElementById('phbig');if(b)b.innerHTML=phBigInner();}});
 
+var askFab=null,askFabM=false;
+function askFabPlace(fx,fy){
+  var w=askFab.offsetWidth||90,h=askFab.offsetHeight||44,mx=Math.max(0,window.innerWidth-w),my=Math.max(0,window.innerHeight-h);
+  askFab.style.left=Math.round(Math.min(1,Math.max(0,fx))*mx)+'px';askFab.style.top=Math.round(Math.min(1,Math.max(0,fy))*my)+'px';
+}
+function askFabLoad(){var d={x:1,y:(window.innerHeight-44-100)/Math.max(1,window.innerHeight-44)};try{var v=JSON.parse(localStorage.getItem('hok.fab')||'null');if(v&&typeof v.x==='number'&&typeof v.y==='number')d=v;}catch(e){}return d;}
+function askFabInit(){
+  askFab=document.createElement('button');askFab.type='button';askFab.className='askfab';askFab.setAttribute('data-action','sheet');askFab.setAttribute('data-type','ask');
+  document.body.appendChild(askFab);
+  var sx,sy,ox,oy,moved=false,down=false;
+  askFab.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;var r=askFab.getBoundingClientRect();ox=r.left;oy=r.top;try{askFab.setPointerCapture(e.pointerId);}catch(x){}});
+  askFab.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved&&Math.abs(dx)+Math.abs(dy)<8)return;moved=true;askFab.classList.add('drag');
+    var w=askFab.offsetWidth,h=askFab.offsetHeight,mx=Math.max(1,window.innerWidth-w),my=Math.max(1,window.innerHeight-h);
+    askFabPlace((ox+dx)/mx,(oy+dy)/my);e.preventDefault();});
+  var end=function(e){if(!down)return;down=false;askFab.classList.remove('drag');
+    if(moved){askFabM=true;setTimeout(function(){askFabM=false;},350);var r=askFab.getBoundingClientRect(),mx=Math.max(1,window.innerWidth-r.width),my=Math.max(1,window.innerHeight-r.height);
+      try{localStorage.setItem('hok.fab',JSON.stringify({x:r.left/mx,y:r.top/my}));}catch(x){}}};
+  askFab.addEventListener('pointerup',end);askFab.addEventListener('pointercancel',end);
+  askFab.addEventListener('click',function(e){if(askFabM){e.stopPropagation();e.preventDefault();}},true);
+  window.addEventListener('resize',function(){var d=askFabLoad();askFabPlace(d.x,d.y);});
+}
+function askFabSync(){
+  if(!askFab)askFabInit();
+  var lbl=u('ask_fab');askFab.innerHTML='<span class="qm" aria-hidden="true">\u201C</span><span>'+askEsc(lbl)+'</span>';
+  askFab.setAttribute('aria-label',u('ask_btn'));askFab.setAttribute('title',u('ask_btn'));
+  var show=!(state.li<0||state.pick)&&route()!=='cover';
+  askFab.classList.toggle('on',show);
+  if(show){var d=askFabLoad();askFabPlace(d.x,d.y);}
+}
 /* ---------- 찾아보기 (v257): 앱 안 데이터만 이 기기에서 검색 ---------- */
 var AILINK={keta:['K-ETA','https://www.k-eta.go.kr/'],arrival:['e-Arrival Card','https://www.e-arrivalcard.go.kr/'],customs:['Korea Customs','https://www.customs.go.kr/'],kma:['KMA Weather','https://www.kma.go.kr/eng/'],korail:['Korail','https://www.letskorail.com/'],kto:['VisitKorea','https://english.visitkorea.or.kr/']};
 var ASKTOP=[
