@@ -353,6 +353,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .mapbtns .mlink{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .rptnote{margin:14px 0 8px;font-size:13px;opacity:.8}
 .legGo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.legGo a{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(214,181,108,.08);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none}.legNote{margin:4px 0 0;font-size:11.5px;opacity:.7;line-height:1.45}
+.askg{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.askr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px var(--body);margin:0 0 6px;text-decoration:none;min-height:44px;cursor:pointer}.askr b{display:block;font-weight:600}.askr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}.askr .ar{flex:none;color:var(--muted)}.asknone{margin:12px 0;font-size:14px;line-height:1.55}.askext{display:grid;grid-template-columns:1fr 1fr;gap:6px}.askm{display:grid;gap:10px;margin:12px 0}.askb{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}.askb.u{justify-self:end;background:var(--gold);color:var(--onGold);border-color:var(--gold)}.askb.a{justify-self:start}.askb small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.askl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.askf{display:flex;gap:8px;margin-top:8px}.askf input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
 </style>
 </head>
 <body>
@@ -637,6 +638,24 @@ var UI={
   noTTS:["이 화면에서는 음성 안내를 쓸 수 없어요. 크롬이나 삼성 인터넷 같은 폰 브라우저에서 열어 주세요.","Voice guide isn’t available here. Please open this page in a phone browser such as Chrome.","この画面では音声ガイドを使えません。スマホのブラウザ（Chromeなど）で開いてください。","Le guide vocal n’est pas disponible ici. Ouvrez la page dans le navigateur de votre téléphone, comme Chrome.","此页面无法使用语音导览，请在 Chrome 等手机浏览器中打开。","La guía de voz no está disponible aquí. Abre esta página en el navegador del móvil, como Chrome."],
   q_map:["길찾기","Directions","経路","Itinéraire","路线","Cómo llegar"],
   fest_btn:["지역별 축제", "Festivals by region", "地域別の祭り", "Festivals par région", "分地区节庆", "Festivales por región"],
+  ask_btn:["궁금한 것 찾아보기", "Search the guide", "知りたいことを探す", "Chercher dans le guide", "查找想了解的内容", "Buscar en la guía"],
+  ask_card:["도시·장소·축제·여행 준비를 찾아 안내해 드려요", "Find cities, places, festivals and trip prep", "都市・スポット・祭り・旅行準備を探せます", "Trouvez villes, lieux, festivals et préparatifs", "查找城市、景点、节庆和行前准备", "Encuentra ciudades, lugares, festivales y preparativos"],
+  ask_t:["찾아보기", "Search", "探す", "Rechercher", "查找", "Buscar"],
+  ask_sub:["궁금한 것을 적으면 앱 안의 관련 항목으로 안내합니다. 앱에 없는 내용은 구글·네이버로 바로 찾아볼 수 있어요. 교통·비자·안전·행사 일정은 꼭 공식 정보로 다시 확인하세요.", "Type what you want to know and I’ll point you to the related parts of this app. For anything not here, jump straight to Google or Naver. Always re-check transport, visa, safety and event dates with official sources.", "知りたいことを入力すると、アプリ内の関連項目をご案内します。アプリにない内容はGoogleやNaverですぐ検索できます。交通・ビザ・安全・行事の日程は必ず公式情報で再確認してください。", "Saisissez ce que vous cherchez : je vous oriente vers les parties concernées de l’appli. Sinon, passez directement à Google ou Naver. Vérifiez toujours transports, visa, sécurité et dates d’événements auprès des sources officielles.", "输入想了解的内容，会指引到应用内的相关项目。应用里没有的内容可直接用谷歌或 Naver 搜索。交通、签证、安全和活动日期请务必以官方信息为准。", "Escribe lo que quieres saber y te llevo a las secciones relacionadas de la app. Si no está aquí, ve directo a Google o Naver. Verifica siempre transporte, visado, seguridad y fechas de eventos en fuentes oficiales."],
+  ask_ph:["예: 경주 맛집, 비자, 택시, 축제", "e.g. Gyeongju food, visa, taxi, festival", "例：慶州 グルメ、ビザ、タクシー、祭り", "Ex. : Gyeongju restaurant, visa, taxi, festival", "例如：庆州 美食、签证、出租车、节庆", "Ej.: Gyeongju comida, visado, taxi, festival"],
+  ask_send:["찾기", "Search", "探す", "Chercher", "查找", "Buscar"],
+  ask_g1:["앱 안 항목", "In this app", "アプリ内の項目", "Dans l’appli", "应用内项目", "En la app"],
+  ask_g2:["도시", "Cities", "都市", "Villes", "城市", "Ciudades"],
+  ask_g3:["장소", "Places", "スポット", "Lieux", "景点", "Lugares"],
+  ask_g4:["축제 (예년 시기)", "Festivals (usual timing)", "祭り（例年の時期）", "Festivals (période habituelle)", "节庆（往年时间）", "Festivales (época habitual)"],
+  ask_g5:["공식 사이트", "Official sites", "公式サイト", "Sites officiels", "官方网站", "Sitios oficiales"],
+  ask_g6:["앱에 없거나 더 알고 싶다면 직접 찾아보세요", "Not here, or want more? Search directly", "アプリにない・もっと知りたいときは直接検索", "Pas ici, ou envie d’en savoir plus ? Cherchez directement", "应用里没有或想了解更多？直接搜索", "¿No está aquí o quieres más? Busca directamente"],
+  ask_none:["앱 안에서 딱 맞는 항목을 찾지 못했어요. 아래 버튼으로 직접 찾아보세요.", "I couldn’t find a matching item in this app. Use the buttons below to search directly.", "アプリ内に該当する項目が見つかりませんでした。下のボタンで直接検索してください。", "Aucun élément correspondant dans l’appli. Utilisez les boutons ci-dessous pour chercher directement.", "应用里没有找到匹配的项目，请用下方按钮直接搜索。", "No encontré un elemento que coincida en la app. Usa los botones de abajo para buscar directamente."],
+  ask_priv:["입력한 내용은 이 기기 안에서만 처리되며 어디로도 전송되지 않습니다. 구글·네이버 버튼을 누르면 해당 사이트로 이동합니다.", "What you type is processed only on this device and is not sent anywhere. Buttons for Google or Naver take you to those sites.", "入力内容はこの端末内でのみ処理され、どこにも送信されません。GoogleやNaverのボタンを押すとそのサイトへ移動します。", "Ce que vous saisissez est traité uniquement sur cet appareil et n’est envoyé nulle part. Les boutons Google ou Naver vous mènent à ces sites.", "输入的内容只在本设备上处理，不会发送到任何地方。点击谷歌或 Naver 按钮会跳转到相应网站。", "Lo que escribes se procesa solo en este dispositivo y no se envía a ningún sitio. Los botones de Google o Naver te llevan a esos sitios."],
+  ask_gs:["Google 검색", "Google Search", "Google検索", "Recherche Google", "谷歌搜索", "Búsqueda en Google"],
+  ask_ns:["네이버 검색", "Naver Search", "Naver検索", "Recherche Naver", "Naver搜索", "Búsqueda en Naver"],
+  ask_gm:["Google 지도", "Google Maps", "Googleマップ", "Google Maps", "谷歌地图", "Google Maps"],
+  ask_nm:["네이버 지도", "Naver Map", "Naverマップ", "Naver Map", "Naver地图", "Naver Map"],
   fest_t:["지역별 대표 축제", "Major festivals by region", "地域別の代表的な祭り", "Grands festivals par région", "各地区代表性节庆", "Grandes festivales por región"],
   fest_sub:["해마다 열리는 대표 축제의 예년 시기입니다. 날짜와 개최 여부는 해마다 바뀌므로, 가기 전에 꼭 올해 정보를 확인하세요.", "Typical timing of major annual festivals. Dates and whether a festival is held change every year, so check this year’s details before you go.", "毎年開かれる代表的な祭りの例年の時期です。日程や開催の有無は年ごとに変わるため、行く前に必ず今年の情報をご確認ください。", "Périodes habituelles des grands festivals annuels. Les dates et la tenue même des festivals changent chaque année : vérifiez les informations de l’année avant de partir.", "这里列出的是每年举行的代表性节庆的往年时间。日期和是否举办每年都可能变化，出发前请务必确认当年信息。", "Épocas habituales de los grandes festivales anuales. Las fechas y que se celebren o no cambian cada año, así que comprueba la información de este año antes de ir."],
   fest_all:["전체", "All", "すべて", "Tous", "全部", "Todos"],
@@ -813,7 +832,7 @@ function mapScreen(){
     var c=CITIES[id];
     return '<button class="citycard" data-action="go" data-to="'+id+'"><strong>'+c.n[state.li]+badge(id)+'</strong><span>'+c.t[state.li]+'</span><em>'+['d1','n2','n3'].filter(function(k){return COURSES[id][k];}).map(u).join(' · ')+'</em></button>';
   }).join('');
-  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="fest"><strong>'+u('fest_btn')+'</strong><span>'+u('fest_card')+'</span></button>';
+  var east='<button class="citycard east" data-action="go" data-to="east-coast"><strong>'+u('eastTitle')+badge('east-coast')+'</strong><span>'+u('eastSub')+'</span></button>'+'<button class="citycard east" data-action="go" data-to="south-coast"><strong>'+u('southTitle')+badge('south-coast')+'</strong><span>'+u('southSub')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="fest"><strong>'+u('fest_btn')+'</strong><span>'+u('fest_card')+'</span></button>'+'<button class="citycard east" data-action="sheet" data-type="ask"><strong>'+u('ask_btn')+'</strong><span>'+u('ask_card')+'</span></button>';
   return '<div class="screen">'+header('cover','Hello, Other Korea')+'<div class="scroll"><div class="pad"><h1 class="h1">'+u('mapTitle')+'</h1><p class="tag">'+u('cityHint')+'</p><button class="btn prepbtn" data-action="sheet" data-type="prep"><span>'+u('p_btn')+'</span><span>▸</span></button><div class="mapwrap">'+mapSvg()+mapZoomUI()+'</div><p class="note" style="margin-top:8px">'+u('mapNote')+'</p><div class="cities">'+cards+east+'</div>'+'</div></div>'+quickBar()+'</div>';
 }
 function speakBtn(key,kind,ids,label){
@@ -1460,7 +1479,7 @@ function mapLinks(q,label){
 function ext(href,label){return '<a class="btn" href="'+href+'" target="_blank" rel="noopener"><span>'+label+'</span><span>↗</span></a>';}
 var REPORT_TO='hellootherkorea@gmail.com';/* 신고 접수 이메일 (비어 있으면 복사 방식) */
 function reportInfo(id){var sp=SPOTS[id];if(!sp)return;var fe=(typeof FEEM!=='undefined'&&FEEM[id])?FEEM[id].d:'-';
-  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v255 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
+  var txt='[Hello, Other Korea 정보 신고]\n장소: '+sp.n[0]+' ('+id+')\n앱에 표시된 확인일: '+fe+'\n앱 버전: v256 / 언어: '+LANGS[state.li]+'\n\n달라진 점(운영시간·요금·휴무일·주차 등):\n\n확인한 날짜와 근거(현장·공식 사이트 등):\n';
   if(REPORT_TO){location.href='mailto:'+REPORT_TO+'?subject='+encodeURIComponent('[정보 신고] '+sp.n[0])+'&body='+encodeURIComponent(txt);return;}
   function ok(){toast(u('reportCopied'),6000);}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(ok,function(){fallback();});return;}}catch(e){}
@@ -1527,6 +1546,7 @@ function sheetHtml(type){
   if(type==='lock')return lockSheet(state.lockId);
   if(type==='prep')return prepSheet();
   if(type==='fest')return festSheet();
+  if(type==='ask')return askSheet();
   if(type==='info')return infoSheet(state.infoId);
   if(type==='translate')return phraseSheet();
   if(type==='about')return '<div class="sback" data-action="close"></div><div class="panel abt"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>Hello, Other Korea</h2><p class="tag">Beyond the Korea You Know</p><p class="sub">'+u('abSub')+'</p><details class="abmore"><summary>'+u('abMore')+'</summary><p>'+u('abIntro')+'</p><ul>'+[1,2,3].map(function(k){return '<li><strong>'+u('abH'+k)+'</strong><span>'+u('abB'+k)+'</span></li>';}).join('')+'</ul><p class="end">'+u('abEnd')+'</p></details><div class="acts topshare"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div><h3 class="abh">'+u('abUse')+'</h3><ul>'+[1,2,3,4,5,6,7].map(function(k){return '<li><strong>'+u('abU'+k)+'</strong><span>'+u('abV'+k)+'</span></li>';}).join('')+'</ul><h3 class="abh">'+u('abInst')+'</h3><ul><li><span>'+u('abIA')+'</span></li><li><span>'+u('abII')+'</span></li></ul><h3 class="abh">'+u('abShare')+'</h3><div class="shr"><button class="qrcard" data-action="zoomqr" aria-label="QR"><img src="share-card.png" alt="Hello, Other Korea QR hellootherkorea.com" loading="lazy" width="405" height="665"></button><p class="shrp">'+u('abShareSub')+'</p><div class="acts"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div></div>'+aboutFooter()+'</div>';
@@ -1652,6 +1672,110 @@ function phRefresh(toTop){
 document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('pkfold'))state.pkOpen[t.getAttribute('data-city')]=t.open;},true);
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='phitem'){state.ph.item=e.target.value;var b2=document.getElementById('phbig');if(b2)b2.innerHTML=phBigInner();var pl=document.querySelector('.phlist');if(pl)pl.innerHTML=phListHtml();}
   if(e.target&&e.target.id==='phdest'){state.ph.dest=e.target.value;var sg=document.getElementById('phsug');if(sg)sg.innerHTML=phSug(e.target.value);phOnline(e.target.value);var pl2=document.querySelector('.phlist');if(pl2)pl2.innerHTML=phListHtml();if(state.ph.place){state.ph.q='';var mm=document.getElementById('phmaps');if(mm)mm.innerHTML=mapLinks(state.ph.dest,'');}var b=document.getElementById('phbig');if(b)b.innerHTML=phBigInner();}});
+
+/* ---------- 찾아보기 (v257): 앱 안 데이터만 이 기기에서 검색 ---------- */
+var AILINK={keta:['K-ETA','https://www.k-eta.go.kr/'],arrival:['e-Arrival Card','https://www.e-arrivalcard.go.kr/'],customs:['Korea Customs','https://www.customs.go.kr/'],kma:['KMA Weather','https://www.kma.go.kr/eng/'],korail:['Korail','https://www.letskorail.com/'],kto:['VisitKorea','https://english.visitkorea.or.kr/']};
+var ASKTOP=[
+ {s:'prep',l:'p_btn',k:'여행 준비 입국 서류 준비물 짐 유심 환전 현금 카드 전압 콘센트 플러그 여권 비자 entry visa passport packing sim esim exchange plug voltage prep 入国 準備 持ち物 両替 コンセント ビザ 准备 入境 签证 护照 换钱 插座 préparation entrée change prise preparación entrada cambio enchufe visado'},
+ {s:'fest',l:'fest_btn',k:'축제 페스티벌 행사 festival festivals 祭り 祭 节 庆典 fête fêtes fiesta fiestas'},
+ {s:'map',l:'q_map',k:'길찾기 길 찾기 길안내 지도 어떻게 가 directions route navigate map 経路 地図 行き方 路线 地图 怎么去 itinéraire carte comment aller cómo llegar mapa ruta'},
+ {s:'taxi',l:'q_taxi',k:'택시 숙소 주소 호텔 기사님 taxi uber cab hotel 出租车 タクシー 酒店 ホテル taxis hôtel'},
+ {s:'transit',l:'q_transit',k:'지하철 버스 기차 대중교통 티머니 교통카드 환승 subway bus train metro transit tmoney 地下鉄 バス 電車 公共交通 地铁 公交 火车 交通卡 métro transports tren autobús transporte'},
+ {s:'translate',l:'q_translate',k:'번역 통역 번역기 주문 메뉴 말 도움 translate translation interpreter papago menu phrase help 翻訳 通訳 翻译 翻译器 点餐 traduction traducir traductor ayuda aide'},
+ {s:'sos',l:'s_sos',k:'응급 긴급 119 112 1330 경찰 병원 아파 분실 도난 잃어 emergency police hospital sick lost stolen urgence police hôpital emergencia policía 緊急 警察 病院 救急 紧急 医院 报警 丢'},
+ {l:'AILINK',k:'k-eta keta 케이타 전자여행허가 무비자 비자 visa eta 入国 ビザ 签证 免签',lk:'keta'},
+ {l:'AILINK',k:'입국카드 입국 카드 도착 신고 e-arrival arrival card 入国カード 入境卡 carte d’arrivée tarjeta de llegada',lk:'arrival'},
+ {l:'AILINK',k:'세관 면세 반입 관세 customs duty-free tax refund 免税 税関 关税 海关 douane aduana',lk:'customs'},
+ {l:'AILINK',k:'날씨 기온 비 눈 태풍 장마 weather rain snow typhoon forecast 天気 台風 天气 台风 météo temps clima tiempo',lk:'kma'},
+ {l:'AILINK',k:'ktx 코레일 기차표 예매 기차 열차 korail train ticket 列車 乘火车 车票 billet train billete tren',lk:'korail'},
+ {l:'AILINK',k:'관광공사 관광 정보 공식 visitkorea tourism official 観光公社 公式 观光 官方 office du tourisme turismo oficial',lk:'kto'}
+];
+var askQ='';
+function askEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function askStem(t){return t.replace(/(에서는|에서도|에서|으로|까지|부터|이랑|하고|은|는|이|가|을|를|에|의|로|도|과|와|の|は|が|を|に|で|と)$/,'');}
+function askNames(arr){var o=[];(arr||[]).forEach(function(n){String(n||'').toLowerCase().split(/[·・&]|\s+(?:et|y|and)\s+|与/).forEach(function(x){x=x.trim();if(x.length>=2)o.push(x);});});return o;}
+function askHit(ql,names){for(var i=0;i<names.length;i++){if(ql.indexOf(names[i])>=0)return true;}return false;}
+var ASKSTOP=' 추천 알려줘 알려 어디 어떻게 좋은 좋아 있어 하루 the and for what where how best good near with you can i we is are do does me my a an to of in on at 教えて おすすめ 推荐 推薦 请问 请 quoi où comment dónde qué cómo ';
+function askToks(ql){
+  var base=ql.split(/[\s,.?!·~()"'“”‘’、。！？，]+/).map(askStem).filter(function(t){return t.length>=2&&ASKSTOP.indexOf(' '+t+' ')<0;});
+  var cjk=/[぀-ヿ一-鿿]/,out=[],seen={};
+  base.forEach(function(t){if(!seen[t]){seen[t]=1;out.push(t);}if(cjk.test(t)&&t.length>2){for(var i=0;i<t.length-1;i++){var b=t.substr(i,2);if(!seen[b]){seen[b]=1;out.push(b);}}}});
+  return out;
+}
+function askTopHit(ql,toks,kw){
+  var ks=kw.toLowerCase().split(/\s+/);
+  for(var i=0;i<ks.length;i++){var k=ks[i];if(!k)continue;
+    if(/^[\x00-\x7f]+$/.test(k)){if(k.length<3){if(toks.indexOf(k)>=0)return true;}else{for(var j=0;j<toks.length;j++){if(toks[j]===k||(toks[j].length>=3&&k.indexOf(toks[j])===0)||(k.length>=4&&toks[j].indexOf(k)===0))return true;}}}
+    else if(k.length>=2&&ql.indexOf(k)>=0)return true;}
+  return false;
+}
+function askSearch(q){
+  var li=state.li,ql=q.toLowerCase(),toks=askToks(ql),res={top:[],city:[],spot:[],fest:[]},cid,id;
+  ASKTOP.forEach(function(t){if(askTopHit(ql,toks,t.k))res.top.push(t);});
+  res.top=res.top.slice(0,4);
+  var hitC={};
+  for(cid in CITIES){var c=CITIES[cid],v=0;
+    if(askHit(ql,askNames(c.n)))v+=10;
+    var th=(c.t[li]||'').toLowerCase();toks.forEach(function(t){if(th.indexOf(t)>=0)v+=1;});
+    if(v>=2){hitC[cid]=v;res.city.push([v,cid]);}}
+  res.city.sort(function(a,b){return b[0]-a[0];});res.city=res.city.slice(0,3);
+  var strong={},strongN=[],anyStrong=false;
+  for(cid in hitC){if(hitC[cid]>=10){strong[cid]=1;anyStrong=true;strongN=strongN.concat(askNames(CITIES[cid].n));}}
+  var cityOnly=toks.every(function(t){return strongN.some(function(n){return t.indexOf(n)>=0||n.indexOf(t)>=0;});});
+  var topicHit=res.top.length>0,sc=[];
+  for(id in SPOTS){var s=SPOTS[id],nn=askNames(s.n),exact=askHit(ql,nn),nt=0;
+    toks.forEach(function(t){for(var i=0;i<nn.length;i++){if(nn[i].indexOf(t)>=0){nt++;break;}}});
+    var dh=(s.d[li]||'').toLowerCase(),lh=String((s.l&&s.l[li])||'').toLowerCase(),tk=0;
+    toks.forEach(function(t){if(strongN.some(function(n){return t.indexOf(n)>=0||n.indexOf(t)>=0;}))return;if(dh.indexOf(t)>=0)tk+=1;else if(lh.indexOf(t)>=0)tk+=0.5;});
+    var v2=(exact?20:0)+nt*4+tk*3+(strong[s.c]?2:0),ok=false;
+    if(exact)ok=true;
+    else if(anyStrong){if(strong[s.c]&&(cityOnly||tk>=1))ok=true;}
+    else if(!topicHit&&(nt>0||tk>=2||(tk>=1&&toks.length<=1)))ok=true;
+    if(ok)sc.push([v2,id]);}
+  if(anyStrong&&!cityOnly&&!sc.length){for(id in SPOTS){if(strong[SPOTS[id].c])sc.push([1,id]);}}
+  sc.sort(function(a,b){return b[0]-a[0];});res.spot=sc.slice(0,8).map(function(x){return x[1];});
+  var fs=[];
+  FEST.forEach(function(f){var v=0,rc=f.r&&CITIES[f.r];
+    if(askHit(ql,askNames(f.n)))v+=10;
+    if(askHit(ql,askNames(f.c)))v+=3;
+    if(rc&&askHit(ql,askNames(rc.n)))v+=3;
+    var hay=(f.d[li]||'').toLowerCase()+' '+(f.n[li]||'').toLowerCase();var tk=0;toks.forEach(function(t){if(hay.indexOf(t)>=0)tk+=1;});
+    v+=tk;if(v>=3)fs.push([v,f]);});
+  fs.sort(function(a,b){return b[0]-a[0];});res.fest=fs.slice(0,5).map(function(x){return x[1];});
+  return res;
+}
+function askResHtml(q){
+  var li=state.li,r=askSearch(q),h='',cnt=r.top.length+r.city.length+r.spot.length+r.fest.length;
+  var arrow='<span class="ar">›</span>',ext='<span class="ar">↗</span>';
+  if(r.top.length){h+='<div class="askg">'+u('ask_g1')+'</div>';
+    r.top.forEach(function(t){
+      if(t.s)h+='<button class="askr" data-action="sheet" data-type="'+t.s+'"><b>'+askEsc(u(t.l))+'</b>'+arrow+'</button>';
+      else{var L=AILINK[t.lk];h+='<a class="askr" href="'+L[1]+'" target="_blank" rel="noopener"><b>'+askEsc(L[0])+'</b><small>'+askEsc(u('ask_g5'))+'</small>'+ext+'</a>';}});}
+  if(r.city.length){h+='<div class="askg">'+u('ask_g2')+'</div>';
+    r.city.forEach(function(x){var c=CITIES[x[1]];h+='<button class="askr" data-action="go" data-to="'+x[1]+'"><span><b>'+askEsc(c.n[li])+'</b><small>'+askEsc(c.t[li])+'</small></span>'+arrow+'</button>';});}
+  if(r.spot.length){h+='<div class="askg">'+u('ask_g3')+'</div>';
+    r.spot.forEach(function(id){var s=SPOTS[id],c=CITIES[s.c];h+='<button class="askr" data-action="info" data-id="'+id+'"><span><b>'+askEsc(s.n[li])+(c?' · '+askEsc(c.n[li]):'')+'</b><small>'+askEsc(s.d[li]||'')+'</small></span>'+arrow+'</button>';});}
+  if(r.fest.length){h+='<div class="askg">'+u('ask_g4')+'</div>';
+    r.fest.forEach(function(f){var fq=encodeURIComponent(f.q+' 일정'),href=(li===1||li===3||li===5)?'https://www.google.com/search?hl='+HL[li]+'&q='+fq:'https://search.naver.com/search.naver?query='+fq;
+      h+='<a class="askr" href="'+href+'" target="_blank" rel="noopener"><span><b>'+askEsc(f.n[li])+'</b><small>'+askEsc(f.t[li]+' · '+f.c[li])+' — '+askEsc(u('fest_chk'))+'</small></span>'+ext+'</a>';});}
+  if(!cnt)h+='<p class="asknone">'+askEsc(u('ask_none'))+'</p>';
+  var e=encodeURIComponent(q),hl=HL[li];
+  h+='<div class="askg">'+u('ask_g6')+'</div><div class="askext">'+
+   '<a class="btn" href="https://www.google.com/search?hl='+hl+'&q='+e+'" target="_blank" rel="noopener"><span>'+u('ask_gs')+'</span><span>↗</span></a>'+
+   '<a class="btn" href="https://search.naver.com/search.naver?query='+e+'" target="_blank" rel="noopener"><span>'+u('ask_ns')+'</span><span>↗</span></a>'+
+   '<a class="btn" href="https://www.google.com/maps/search/?api=1&query='+e+'" target="_blank" rel="noopener"><span>'+u('ask_gm')+'</span><span>↗</span></a>'+
+   '<a class="btn" href="https://map.naver.com/p/search/'+e+'" target="_blank" rel="noopener"><span>'+u('ask_nm')+'</span><span>↗</span></a></div>';
+  return h;
+}
+function askSheet(){
+  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+u('ask_t')+'</h2><p>'+u('ask_sub')+'</p><div class="askf"><input id="askq" type="text" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="'+askEsc(u('ask_ph'))+'" value="'+askEsc(askQ)+'"><button class="btn solid" data-action="asksend">'+u('ask_send')+'</button></div><div id="askmsgs">'+(askQ?askResHtml(askQ):'')+'</div><p class="note">'+u('ask_priv')+'</p></div>';
+}
+function askSend(){
+  var inp=document.getElementById('askq');if(!inp)return;
+  var q=inp.value.trim().slice(0,200);if(!q)return;
+  askQ=q;var m=document.getElementById('askmsgs');if(m)m.innerHTML=askResHtml(q);
+}
+
 function openSheet(type){
   state.sheet=type;sheetEl.innerHTML=sheetHtml(type);sheetEl.classList.add('open');
   var x=sheetEl.querySelector('.x');if(x)x.focus();
@@ -1702,6 +1826,7 @@ function act(el){
     try{speak(texts,key);}catch(err){state.speaking=null;refreshSpeakUI();toast('Voice error: '+(err&&err.message||err),7000);}
   }else if(a==='bgm'){bgm.lv=bgm.on?0:2;bgm.on=bgm.lv>0;bgm.vol=BGMV[bgm.lv];try{localStorage.setItem('hok.bgmon',bgm.on?'1':'0');}catch(e){}bgmApply();if(bgm.on){bgm.failed=false;bgmPlay();}else bgmPause();bgmRefreshUI();bgmToast();}
   else if(a==='info'){state.infoId=el.getAttribute('data-id');openSheet('info');}
+  else if(a==='asksend'){askSend();}
   else if(a==='sheet'){var st0=el.getAttribute('data-type');if(st0==='translate'){state.ph.place=null;state.ph.dest='';state.ph.q='';state.ph.item='';}openSheet(st0);}
   else if(a==='route'){routeOpen(el.getAttribute('data-id'));}
   else if(a==='dclose'){var dd=el.closest('details');if(dd){dd.open=false;var dsm=dd.querySelector('summary');if(dsm&&dsm.scrollIntoView)dsm.scrollIntoView({block:'nearest'});}}
@@ -1732,6 +1857,7 @@ document.addEventListener('click',function(e){
   act(el);
 });
 document.addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&e.target&&e.target.id==='askq'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();askSend();return;}
   if(e.key==='Escape'&&state.sheet){closeSheet();return;}
   if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('pin')){e.preventDefault();act(e.target);}
 });
@@ -1788,7 +1914,7 @@ render();
 </script>
 
 <script>
-/* Install & in-app-browser helper (v255). Self-contained; runs even if the main app fails. */
+/* Install & in-app-browser helper (v256). Self-contained; runs even if the main app fails. */
 (function(){
   var ua=navigator.userAgent||'',LANGS=['ko','en','ja','fr','zh','es'];
   function li(){var i=-1;try{i=LANGS.indexOf(localStorage.getItem('hok.lang'));}catch(e){}
