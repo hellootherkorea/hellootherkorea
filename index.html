@@ -353,7 +353,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .mapbtns .mlink{flex:1 1 0;display:flex;align-items:center;justify-content:center;text-decoration:none}
 .rptnote{margin:14px 0 8px;font-size:13px;opacity:.8}
 .legGo{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.legGo a{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(214,181,108,.08);color:var(--ink);font-size:12.5px;font-weight:600;text-decoration:none}.legNote{margin:4px 0 0;font-size:11.5px;opacity:.7;line-height:1.45}
-.askfab{position:fixed;left:0;top:0;z-index:40;display:none;align-items:center;justify-content:center;width:50px;height:50px;padding:0;border-radius:38%;border:2px solid var(--gold);background:var(--bg2);color:var(--gold);font:700 13px/1 var(--body);cursor:grab;box-shadow:0 3px 10px rgba(0,0,0,.4);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap}.askfab.sm{font-size:9px;letter-spacing:-.2px}.askfab.on{display:flex}.askfab.drag{cursor:grabbing;opacity:.9;transform:scale(1.06)}.askg{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.askr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px var(--body);margin:0 0 6px;text-decoration:none;min-height:44px;cursor:pointer}.askr b{display:block;font-weight:600}.askr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}.askr .ar{flex:none;color:var(--muted)}.asknone{margin:12px 0;font-size:14px;line-height:1.55}.askext{display:grid;grid-template-columns:1fr 1fr;gap:6px}.askm{display:grid;gap:10px;margin:12px 0}.askb{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}.askb.u{justify-self:end;background:var(--gold);color:var(--onGold);border-color:var(--gold)}.askb.a{justify-self:start}.askb small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.askl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.askf{display:flex;gap:8px;margin-top:8px}.askf input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
+.askfab{position:fixed;left:0;top:0;z-index:40;display:none;align-items:center;justify-content:center;width:50px;height:50px;padding:0;border-radius:38%;border:2px solid var(--gold);background:var(--bg2);color:var(--gold);font:700 13px/1 var(--body);cursor:grab;box-shadow:0 3px 10px rgba(0,0,0,.4);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;white-space:nowrap}.askfab.sm{font-size:9px;letter-spacing:-.2px}.askfab.on{display:flex}.askfab.drag{cursor:grabbing;opacity:.9;transform:scale(1.06)}body.wel .pwab{display:none!important}.welc h2{margin-bottom:10px;word-break:keep-all}.welc p{margin:0 0 10px;line-height:1.6}.askg{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--muted)}.askr{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;box-sizing:border-box;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:14px var(--body);margin:0 0 6px;text-decoration:none;min-height:44px;cursor:pointer}.askr b{display:block;font-weight:600}.askr small{display:block;color:var(--muted);font-size:12px;margin-top:2px;line-height:1.4}.askr .ar{flex:none;color:var(--muted)}.asknone{margin:12px 0;font-size:14px;line-height:1.55}.askext{display:grid;grid-template-columns:1fr 1fr;gap:6px}.askm{display:grid;gap:10px;margin:12px 0}.askb{padding:10px 12px;border-radius:12px;border:1px solid var(--line);font-size:14px;line-height:1.55;max-width:92%;overflow-wrap:anywhere}.askb.u{justify-self:end;background:var(--gold);color:var(--onGold);border-color:var(--gold)}.askb.a{justify-self:start}.askb small{display:block;margin-top:6px;color:var(--muted);font-size:11px}.askl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.askf{display:flex;gap:8px;margin-top:8px}.askf input{flex:1;min-width:0;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--body)}
 </style>
 </head>
 <body>
@@ -638,6 +638,12 @@ var UI={
   noTTS:["이 화면에서는 음성 안내를 쓸 수 없어요. 크롬이나 삼성 인터넷 같은 폰 브라우저에서 열어 주세요.","Voice guide isn’t available here. Please open this page in a phone browser such as Chrome.","この画面では音声ガイドを使えません。スマホのブラウザ（Chromeなど）で開いてください。","Le guide vocal n’est pas disponible ici. Ouvrez la page dans le navigateur de votre téléphone, comme Chrome.","此页面无法使用语音导览，请在 Chrome 等手机浏览器中打开。","La guía de voz no está disponible aquí. Abre esta página en el navegador del móvil, como Chrome."],
   q_map:["길찾기","Directions","経路","Itinéraire","路线","Cómo llegar"],
   fest_btn:["지역별 축제", "Festivals by region", "地域別の祭り", "Festivals par région", "分地区节庆", "Festivales por región"],
+  wel_t:["Hello, Other Korea에 오신 것을 환영합니다", "Welcome to Hello, Other Korea", "Hello, Other Koreaへようこそ", "Bienvenue sur Hello, Other Korea", "欢迎使用 Hello, Other Korea", "Te damos la bienvenida a Hello, Other Korea"],
+  wel_1:["도시를 눌러 하루·1박 2일·2박 3일 코스를 보세요.", "Tap a city to see 1-day, 2-day/1-night and 3-day/2-night courses.", "都市をタップすると、日帰り・1泊2日・2泊3日のコースが見られます。", "Touchez une ville pour voir les parcours d’1 jour, 2 jours/1 nuit et 3 jours/2 nuits.", "点击城市即可查看一日游、两天一夜、三天两夜的路线。", "Toca una ciudad para ver rutas de 1 día, 2 días/1 noche y 3 días/2 noches."],
+  wel_2:["오른쪽의 ‘질문’ 아이콘을 누르면 앱 안에서 궁금한 것을 찾을 수 있어요. 손가락으로 끌어 옮길 수도 있어요.", "Tap the ‘Ask’ icon on the right to find what you want to know in this app. You can drag it anywhere on the screen.", "右側の「質問」アイコンで、アプリ内の知りたいことを探せます。指でドラッグして動かせます。", "Touchez l’icône « Question » à droite pour chercher ce que vous voulez savoir dans l’appli. Vous pouvez la déplacer du doigt.", "点击右侧的“提问”图标，可以在应用内查找想了解的内容。也可以用手指拖动它。", "Toca el icono «Pregunta» de la derecha para buscar lo que quieras saber en la app. Puedes arrastrarlo con el dedo."],
+  wel_3:["교통·비자·안전·행사 일정은 꼭 공식 정보로 다시 확인하세요.", "Always re-check transport, visa, safety and event dates with official sources.", "交通・ビザ・安全・行事の日程は必ず公式情報で再確認してください。", "Vérifiez toujours transports, visa, sécurité et dates d’événements auprès des sources officielles.", "交通、签证、安全和活动日期请务必以官方信息为准。", "Verifica siempre transporte, visado, seguridad y fechas de eventos en fuentes oficiales."],
+  wel_go:["시작하기", "Get started", "はじめる", "Commencer", "开始", "Empezar"],
+  wel_more:["앱 정보 보기", "About this app", "アプリ情報を見る", "À propos de l’appli", "查看应用信息", "Acerca de la app"],
   ask_fab:["질문", "Ask", "質問", "Question", "提问", "Pregunta"],
   ask_btn:["궁금한 것 찾아보기", "Search the guide", "知りたいことを探す", "Chercher dans le guide", "查找想了解的内容", "Buscar en la guía"],
   ask_card:["도시·장소·축제·여행 준비를 찾아 안내해 드려요", "Find cities, places, festivals and trip prep", "都市・スポット・祭り・旅行準備を探せます", "Trouvez villes, lieux, festivals et préparatifs", "查找城市、景点、节庆和行前准备", "Encuentra ciudades, lugares, festivales y preparativos"],
@@ -1191,6 +1197,7 @@ function render(){
   refreshSpeakUI();
   initRouteMap();
   askFabSync();
+  welcomeCheck();
 }
 
 /* ---------- Speech ---------- */
@@ -1549,6 +1556,7 @@ function sheetHtml(type){
   if(type==='prep')return prepSheet();
   if(type==='fest')return festSheet();
   if(type==='ask')return askSheet();
+  if(type==='welcome')return '<div class="sback" data-action="close"></div><div class="panel welc"><h2>'+u('wel_t')+'</h2><p>'+u('wel_1')+'</p><p>'+u('wel_2')+'</p><p class="note">'+u('wel_3')+'</p><div class="links"><button class="btn solid" data-action="close"><span>'+u('wel_go')+'</span></button><button class="btn" data-action="sheet" data-type="about"><span>'+u('wel_more')+'</span><span>›</span></button></div></div>';
   if(type==='info')return infoSheet(state.infoId);
   if(type==='translate')return phraseSheet();
   if(type==='about')return '<div class="sback" data-action="close"></div><div class="panel abt"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>Hello, Other Korea</h2><p class="tag">Beyond the Korea You Know</p><p class="sub">'+u('abSub')+'</p><details class="abmore"><summary>'+u('abMore')+'</summary><p>'+u('abIntro')+'</p><ul>'+[1,2,3].map(function(k){return '<li><strong>'+u('abH'+k)+'</strong><span>'+u('abB'+k)+'</span></li>';}).join('')+'</ul><p class="end">'+u('abEnd')+'</p></details><div class="acts topshare"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div><h3 class="abh">'+u('abUse')+'</h3><ul>'+[1,2,3,4,5,6,7].map(function(k){return '<li><strong>'+u('abU'+k)+'</strong><span>'+u('abV'+k)+'</span></li>';}).join('')+'</ul><h3 class="abh">'+u('abInst')+'</h3><ul><li><span>'+u('abIA')+'</span></li><li><span>'+u('abII')+'</span></li></ul><h3 class="abh">'+u('abShare')+'</h3><div class="shr"><button class="qrcard" data-action="zoomqr" aria-label="QR"><img src="share-card.png" alt="Hello, Other Korea QR hellootherkorea.com" loading="lazy" width="405" height="665"></button><p class="shrp">'+u('abShareSub')+'</p><div class="acts"><button class="btn solid" data-action="sharelink">'+u('abShareBtn')+'</button><button class="btn" data-action="copy" data-text="'+SHARE_URL+'">'+u('copyLink')+'</button></div></div>'+aboutFooter()+'</div>';
@@ -1675,6 +1683,13 @@ document.addEventListener('toggle',function(e){var t=e.target;if(t&&t.classList&
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='phitem'){state.ph.item=e.target.value;var b2=document.getElementById('phbig');if(b2)b2.innerHTML=phBigInner();var pl=document.querySelector('.phlist');if(pl)pl.innerHTML=phListHtml();}
   if(e.target&&e.target.id==='phdest'){state.ph.dest=e.target.value;var sg=document.getElementById('phsug');if(sg)sg.innerHTML=phSug(e.target.value);phOnline(e.target.value);var pl2=document.querySelector('.phlist');if(pl2)pl2.innerHTML=phListHtml();if(state.ph.place){state.ph.q='';var mm=document.getElementById('phmaps');if(mm)mm.innerHTML=mapLinks(state.ph.dest,'');}var b=document.getElementById('phbig');if(b)b.innerHTML=phBigInner();}});
 
+function welcomeCheck(){
+  if(state.li<0||state.pick||state.sheet)return;
+  var seen=false;try{seen=localStorage.getItem('hok.welcome')==='1';}catch(e){}
+  if(seen)return;
+  try{localStorage.setItem('hok.welcome','1');}catch(e){}
+  setTimeout(function(){if(!state.sheet&&state.li>=0&&!state.pick)openSheet('welcome');},350);
+}
 var askFab=null,askFabM=false;
 function askFabPlace(fx,fy){
   var w=askFab.offsetWidth||50,h=askFab.offsetHeight||50,mx=Math.max(0,window.innerWidth-w),my=Math.max(0,window.innerHeight-h);
@@ -1809,10 +1824,10 @@ function askSend(){
 }
 
 function openSheet(type){
-  state.sheet=type;sheetEl.innerHTML=sheetHtml(type);sheetEl.classList.add('open');
+  state.sheet=type;document.body.classList.toggle('wel',type==='welcome');sheetEl.innerHTML=sheetHtml(type);sheetEl.classList.add('open');
   var x=sheetEl.querySelector('.x');if(x)x.focus();
 }
-function closeSheet(){state.sheet=null;state.htEdit=false;state.festTag='all';sheetEl.classList.remove('open');sheetEl.innerHTML='';}
+function closeSheet(){state.sheet=null;document.body.classList.remove('wel');state.htEdit=false;state.festTag='all';sheetEl.classList.remove('open');sheetEl.innerHTML='';}
 var toastTimer=0;
 function toast(msg,ms){toastEl.textContent=msg;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show');},ms||1800);}
 function copyText(t){
