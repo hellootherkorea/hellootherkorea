@@ -525,6 +525,13 @@ var UI={
   bgmL2:["음악 · 중간음", "Music · medium", "音楽・中", "Musique · moyen", "音乐 · 中等", "Música · medio"],
   bgmL3:["음악 · 센음", "Music · high", "音楽・大", "Musique · fort", "音乐 · 大声", "Música · alto"],
   about:["앱 정보","About","アプリ情報","À propos","应用信息","Acerca de"],
+  bookT:["예약하기 · 투어와 교통","Book tours & transport","ツアー・交通の予約","Réserver visites et transports","预订游览与交通","Reservar tours y transporte"],
+  bookSub:["이 지역의 투어, 입장권, 렌터카를 Klook에서 찾아 예약할 수 있어요.","Find tours, tickets and car rentals for this area on Klook.","このエリアのツアー・チケット・レンタカーをKlookで探せます。","Trouvez visites, billets et locations de voiture pour cette zone sur Klook.","可在 Klook 查找并预订该地区的游览、门票和租车。","Encuentra tours, entradas y alquiler de coche de esta zona en Klook."],
+  bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
+  bookCar:["렌터카","Car rental","レンタカー","Location de voiture","租车","Alquiler de coche"],
+  bookSpot:["🎫 입장권·투어","🎫 Tickets & tours","🎫 チケット・ツアー","🎫 Billets et visites","🎫 门票与游览","🎫 Entradas y tours"],
+  bookSpot2:["🎫 투어·체험","🎫 Tours & activities","🎫 ツアー・体験","🎫 Visites et activités","🎫 游览与体验","🎫 Tours y actividades"],
+  affNote:["예약 링크는 제휴 링크입니다. 가격은 그대로이고, 예약 시 앱 운영에 쓰이는 소정의 수수료를 받을 수 있어요.","Booking links are affiliate links. Your price stays the same, and we may earn a small commission that helps run this app.","予約リンクはアフィリエイトリンクです。料金は変わらず、アプリの運営に役立つ手数料を受け取ることがあります。","Les liens de réservation sont des liens d’affiliation. Votre prix reste le même et nous pouvons percevoir une petite commission qui aide à faire vivre l’app.","预订链接为联盟推广链接。价格不变,我们可能获得少量佣金,用于维持本应用的运营。","Los enlaces de reserva son enlaces de afiliado. Tu precio no cambia y podemos recibir una pequeña comisión que ayuda a mantener la app."],
   aboutTxt:["Hello, Other Korea — 유명한 곳 너머의 한국을 소개하는 다국어 여행 안내입니다.","Hello, Other Korea — a multilingual guide to Korea beyond the famous spots.","Hello, Other Korea — 有名どころの先にある韓国を案内する多言語ガイドです。","Hello, Other Korea — un guide multilingue de la Corée au-delà des lieux célèbres.","Hello, Other Korea — 带你了解知名景点之外的韩国的多语言旅行指南。","Hello, Other Korea — una guía multilingüe de la Corea más allá de los lugares famosos."],
   musicT:["배경음악","Background music","BGM","Musique de fond","背景音乐","Música de fondo"],
   ctT:["시티투어","City tour","シティツアー","Tour de ville","城市观光","City tour"],
@@ -900,10 +907,21 @@ function feeLine(id){
     site=' <span class="vn site"><a href="'+su+'" target="_blank" rel="noopener">'+u('siteLbl')+'</a></span>';}
   return '<details class="feefold"><summary><b>'+u('feeLbl')+'</b> '+b+'<span class="fmore">'+u('feeMore')+'</span></summary><p class="fee">'+FEE[id][state.li]+site+' <span class="vn">'+dt+' · '+u('verify')+'</span></p></details>';
 }
+/* ---------- Booking links (Travelpayouts / Klook affiliate) ---------- */
+var KL_BASE='https://klook.tpx.gr/UoomTXLA?u=';
+var KL_LOC=['ko','','ja','fr','zh-CN','es'];
+function klookUrl(q){var loc=KL_LOC[state.li];
+  var dest='https://www.klook.com/'+(loc?loc+'/':'')+'search/result/?query='+encodeURIComponent(q)+'&search_scope=main_search';
+  return KL_BASE+encodeURIComponent(dest);}
+function bkName(s){return String(s).replace(/\s*[(（][^)）]*[)）]/g,'').replace(/\s*&\s.*$/,'').trim();}
+function isPaid(id){var f=(typeof FEE!=='undefined'&&FEE[id]&&FEE[id][0])||'';var first=String(f).split('\n')[0];return (/\d[\d,]*\s*원/.test(first)||/시설별\s*요금표/.test(first))&&!/^요금:\s*무료/.test(first);}
+function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="'+klookUrl(q)+'" target="_blank" rel="sponsored noopener"><span>'+label+'</span><span>↗</span></a>';}
+function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=bkName(c.n[1]);
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+bookLink(nm,u('bookTours'))+bookLink(nm+' car rental',u('bookCar'))+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
-  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+speakBtn('spot-'+id,'spot',id,u('listen'))+pkBtn(id)+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+'<details class="mapfold"><summary class="btn">'+u('mapOpen')+'</summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
+  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+speakBtn('spot-'+id,'spot',id,u('listen'))+pkBtn(id)+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+(/e$/.test(id)?'':'<a class="btn bk" href="'+klookUrl(bkName(s.n[1]))+'" target="_blank" rel="sponsored noopener">'+u(isPaid(id)?'bookSpot':'bookSpot2')+'</a>')+'<details class="mapfold"><summary class="btn">'+u('mapOpen')+'</summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
 }
 function dayBlock(n,ids,cityId,key,note){
   var pill=cityId?'<span class="pill">'+CITIES[cityId].n[state.li]+'</span>':'';
@@ -1179,7 +1197,7 @@ function cityScreen(id){
     body=days.map(function(ids,i){var nt=COURSENOTE[id]&&COURSENOTE[id][tab]&&COURSENOTE[id][tab][i];return dayBlock(i+1,ids,null,id+'-'+tab+'-'+i,nt?nt[state.li]:'');}).join('');
     bar=cityBar(id,days);tail=optBlock(id)+coastBlock(id);
   }
-  return '<div class="screen">'+header('map','Hello, Other Korea')+'<div class="scroll"><div class="pad">'+hero(id)+'<div class="titlerow"><div class="tt"><h1 class="h1">'+c.n[state.li]+'</h1><p class="tag">'+c.t[state.li]+'</p></div>'+'</div>'+bar+(tab==='my'?'':myBar(id))+'<div class="seg" role="tablist">'+seg+'</div>'+speedRow()+body+tail+'<p class="note">'+u('note')+'</p>'+moreCards(id)+'</div></div>'+quickBar()+'</div>';
+  return '<div class="screen">'+header('map','Hello, Other Korea')+'<div class="scroll"><div class="pad">'+hero(id)+'<div class="titlerow"><div class="tt"><h1 class="h1">'+c.n[state.li]+'</h1><p class="tag">'+c.t[state.li]+'</p></div>'+'</div>'+bar+(tab==='my'?'':myBar(id))+'<div class="seg" role="tablist">'+seg+'</div>'+speedRow()+body+tail+bookCard(id)+'<p class="note">'+u('note')+'</p>'+moreCards(id)+'</div></div>'+quickBar()+'</div>';
 }
 
 function eastScreen(){
