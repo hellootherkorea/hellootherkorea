@@ -960,7 +960,22 @@ function klookUrl(q){var loc=KL_LOC[state.li];
 function bkName(s){return String(s).replace(/\s*[(（][^)）]*[)）]/g,'').replace(/\s*&\s.*$/,'').trim();}
 var BK_OK={ulsan:1,seoul:1,busan:1,jeju:1,udo:1,incheon:1,suwon:1,gyeongju:1,jeonju:1,gangneung:1,yeosu:1,daegu:1,dmz:1};
 function cityQ(cid){var c=CITIES[cid];if(!c)return '';return state.li===0?String(c.n[0]).split(/[·&]/)[0].trim():bkName(c.n[1]);}
-function spotQ(s){return BK_OK[s.c]?bkName(s.n[1]):cityQ(s.c);}
+/* Klook search keywords: Klook's own attraction names (differ from our English names) */
+var KLQ={
+u4:'Whale Cultural Village',u1:'Taehwagang Bamboo Forest',u12:'Seuldo Lighthouse',u11:'Ganwoljae',
+s11:'Seoul Sky',seoul_10:'Lotte World',s15:'Starfield Library',
+b8:'Gukje Market',
+jj1:'Aewol',jj2:'Hyeopjae Beach',jj3:'Osulloc Tea Museum',jj6:'Cheonjeyeon Waterfall',jj10:'Manjanggul',jeju_8:'Hallasan',jeju_9:'Hallasan',
+g4:'Cheomseongdae',g5:'Donggung Palace',g6:'Hwangnidan-gil',g7:'Gyochon Traditional Village',g13:'Gyeongju Expo',g14:'Bomun Lake',g16:'Yangdong Village',g18:'Woljeong Bridge',
+sw1:'Suwon Hwaseong Fortress',sw2:'Hwaseong Haenggung',suwon_3:'Suwon Hwaseong Fortress',suwon_4:'Suwon Hwaseong Fortress',
+gs7:'Seoraksan Cable Car',gs8:'Seoraksan',gangneung_6:'Jeongdongjin',
+dz0:'DMZ Tour',dz1:'DMZ Tour',dz2:'DMZ Tour',dz3:'DMZ Tour',dz4:'DMZ Tour',dmz_1:'DMZ Tour',dmz_3:'Imjingak',dmz_5:'DMZ Tour',dmz_6:'DMZ Tour',dmz_8:'DMZ Tour',
+ic1:'Incheon Chinatown',ic2:'Wolmido',ic3:'Songdo Central Park',
+ys4:'Odongdo',daegu_10:'Apsan',
+busan_6:'Busan Modern History',daegu_11:'Chilgok Memorial',gs9:'Sokcho Fish Market',suwon_1:'Paldalmun Market',suwon_2:'Jidong Market',incheon_6:'Ganghwa Dolmen',daegu_2:'Cheongna Hill'
+};
+try{Object.keys(KLQ).forEach(function(k){if(SPOTS[k])SPOTS[k].kq=KLQ[k];});}catch(e){}
+function spotQ(s){return BK_OK[s.c]?(s.kq||bkName(s.n[1])):cityQ(s.c);}
 function noBook(s){var n=s.n[1]||'';if(!BK_OK[s.c])return true;return (/\b(Station|Airport)\b/.test(n)&&!/(Railway|Park)/.test(n))||/^(Dodong Port|Seongsanpo Port)/.test(n);}
 function isPaid(id){var f=(typeof FEE!=='undefined'&&FEE[id]&&FEE[id][0])||'';var first=String(f).split('\n')[0];return (/\d[\d,]*\s*원/.test(first)||/시설별\s*요금표/.test(first))&&!/^요금:\s*무료/.test(first);}
 function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="'+klookUrl(q)+'" target="_blank" rel="sponsored noopener"><span>'+label+'</span><span>↗</span></a>';}
