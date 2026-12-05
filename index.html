@@ -221,6 +221,7 @@ html[lang="ko"] .story p{word-break:keep-all}
 .prepbtn{width:100%;justify-content:space-between;margin:2px 0 10px;border-color:var(--gold)}
 .prep{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}.prep li{padding:10px 12px;border:1px solid var(--gold);border-radius:12px;background:var(--bg3)}.prep b{display:flex;align-items:center;gap:9px;margin-bottom:4px;font:700 14px var(--display);color:var(--gold)}.prep .pd{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}.prep span{display:block;font-size:13px;line-height:1.6;color:var(--muted)}.prep .p4c{margin-top:6px}.pcall{display:flex;gap:8px;margin-top:10px}.pcall .btn{flex:1;border-color:var(--gold);justify-content:space-between;min-height:44px}.glink .btn{border-color:var(--gold)}
 .hotel{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--gold);border-radius:12px;background:var(--bg3)}.hotel h3{margin:0 0 8px;font:700 15px var(--display);color:var(--gold)}.hcard{padding:14px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}.hcard .hn{font:700 15px var(--body);color:var(--muted);margin-bottom:6px}.hcard .ha{font:700 24px/1.4 var(--body);color:var(--ink);word-break:keep-all}.hcard .hk{margin-top:10px;font:500 16px var(--body);color:var(--gold)}
+.grp{margin:8px 0 0;font:700 12px var(--body);letter-spacing:.04em;color:var(--muted)}
 .tmcard{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg3)}
 .tmcard h3{margin:0 0 6px;font:700 15px var(--display);color:var(--gold)}
 .tmcard ul{margin:0;padding-left:18px}.tmcard li{margin:6px 0;font-size:13px;line-height:1.55;color:var(--muted)}
@@ -506,7 +507,7 @@ var UI={
   abU1:["지도(Map)", "Map", "地図(Map)", "Carte (Map)", "地图(Map)", "Mapa (Map)"],
   abV1:["한국에서 잘 되는 지도 앱(네이버 지도·카카오맵)으로 길을 찾아요.", "Get around with the map apps that work best in Korea (Naver Map, KakaoMap).", "韓国で使いやすい地図アプリ（NAVERマップ・カカオマップ）で道を調べます。", "Trouvez votre chemin avec les applis de cartes qui marchent le mieux en Corée (Naver Map, KakaoMap).", "用在韩国好用的地图应用（Naver地图、KakaoMap）查路线。", "Encuentra tu ruta con las apps de mapas que mejor funcionan en Corea (Naver Map, KakaoMap)."],
   abU2:["택시", "Taxi", "タクシー", "Taxi", "出租车", "Taxi"],
-  abV2:["택시를 부르고, 장소 카드의 ‘길찾기·택시 카드’로 목적지를 기사님께 보여 드려요.", "Call a taxi, and show the driver your destination with the “Directions · Taxi card” on each place.", "タクシーを呼び、各スポットの「道案内・タクシーカード」で行き先を運転手さんに見せます。", "Appelez un taxi et montrez votre destination au chauffeur avec la « carte Itinéraire · Taxi » de chaque lieu.", "可叫车，并用每个景点的“路线·出租车卡片”向司机出示目的地。", "Pide un taxi y enseña el destino al conductor con la «tarjeta Cómo llegar · Taxi» de cada lugar."],
+  abV2:["택시를 타면 장소 카드의 ‘기사님께 보여주기’ 버튼으로 목적지를 큰 글씨로 보여 드려요.", "In a taxi, use “Show to driver” on each place to show the destination in large text.", "タクシーでは、各スポットの「運転手に見せる」で行き先を大きな文字で見せられます。", "En taxi, utilisez « Montrer au chauffeur » sur chaque lieu pour afficher la destination en grand.", "乘出租车时，点每个景点的“给司机看”，即可大字显示目的地。", "En taxi, usa «Mostrar al conductor» en cada lugar para enseñar el destino en letra grande."],
   abU3:["대중교통", "Transit", "公共交通", "Transports", "公共交通", "Transporte"],
   abV3:["KTX 예매, 고속버스, 지하철 길찾기, 렌터카 정보를 한곳에서 열어요.", "Open KTX booking, express buses, subway directions and car rental all in one place.", "KTX予約、高速バス、地下鉄の経路、レンタカー情報をまとめて開けます。", "Réservation KTX, bus express, itinéraires de métro et location de voiture : tout est au même endroit.", "在一处打开KTX订票、高速巴士、地铁路线和租车信息。", "Reserva del KTX, autobuses exprés, rutas de metro y alquiler de coche: todo en un solo lugar."],
   abU4:["통역 1330", "Help 1330", "通訳 1330", "Aide 1330", "口译 1330", "Ayuda 1330"],
@@ -536,6 +537,8 @@ var UI={
   about:["앱 정보","About","アプリ情報","À propos","应用信息","Acerca de"],
   bookT:["예약하기 · 투어와 교통","Book tours & transport","ツアー・交通の予約","Réserver visites et transports","预订游览与交通","Reservar tours y transporte"],
   bookSub:["이 지역의 투어, 입장권, 공항 이동을 예약할 수 있어요.", "Book tours, tickets and airport transfers for this area.", "このエリアのツアー・チケット・空港送迎を予約できます。", "Réservez visites, billets et transferts aéroport pour cette zone.", "可预订该地区的游览、门票和机场接送。", "Reserva tours, entradas y traslados al aeropuerto de esta zona."],
+  bookT2:["공항·통신 예약", "Airport & connectivity", "空港・通信の予約", "Aéroport & connexion", "机场与通信预订", "Aeropuerto y conexión"],
+  bookSub2:["공항 이동과 eSIM 등을 미리 예약할 수 있어요.", "Book airport transfers, eSIM and more in advance.", "空港送迎やeSIMなどを事前に予約できます。", "Réservez à l’avance transferts aéroport, eSIM et plus.", "可提前预订机场接送、eSIM等。", "Reserva con antelación traslados al aeropuerto, eSIM y más."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
   pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
   pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
@@ -729,6 +732,8 @@ var UI={
   emFire:["응급·화재 119", "Ambulance & fire 119", "救急・消防 119", "Ambulance et pompiers 119", "急救·消防 119", "Ambulancia y bomberos 119"],
   emNote:["사고·범죄·응급 상황에서는 1330이 아니라 먼저 112나 119로 전화하세요. 1330은 여행 안내·통역용입니다.", "In an accident, crime or medical emergency, call 112 or 119 first, not 1330. 1330 is for travel info and interpreting.", "事故・犯罪・救急のときは、1330ではなくまず112か119に電話してください。1330は旅行案内・通訳用です。", "En cas d’accident, de délit ou d’urgence médicale, appelez d’abord le 112 ou le 119, pas le 1330. Le 1330 sert à l’information touristique et à l’interprétation.", "遇到事故、犯罪或急救情况，请先拨打112或119，而不是1330。1330用于旅行咨询和口译。", "En caso de accidente, delito o emergencia médica, llama primero al 112 o al 119, no al 1330. El 1330 es para información turística e interpretación."],
   q_transit:["대중교통","Transit","公共交通","Transports","公共交通","Transporte"],
+  grpCar:["렌터카·택시", "Car & taxi", "レンタカー・タクシー", "Voiture & taxi", "租车与出租车", "Coche y taxi"],
+  grpRail:["기차·버스·지하철", "Train, bus & subway", "電車・バス・地下鉄", "Train, bus & métro", "火车·公交·地铁", "Tren, bus y metro"],
   subway:["지하철","Subway","地下鉄","Métro","地铁","Metro"],
   q_sos:["통역 1330","Help 1330","通訳 1330","Aide 1330","口译 1330","Ayuda 1330"],
   q_translate:["번역 & 도움","Translate & Help","翻訳＆サポート","Traduire & aide","翻译与帮助","Traducir y ayuda"],
@@ -901,7 +906,7 @@ function cityBar(id,days){
   var modes=['modeCar'];if(TAXI[id])modes.push('modeTaxi');if(METRO[id])modes.push('modeMetro');
   var chips=[u('sumSpots').replace('N',n)];
   if(mn>=5&&!miss)chips.push(u('sumMove').replace('{t}',fmtMin(Math.round(mn/5)*5)));
-  return '<div class="sumbar"><div class="sumrow">'+chips.map(function(c){return '<span class="sumchip">'+c+'</span>';}).join('')+modes.map(function(m){return '<span class="sumchip mode">'+u(m)+'</span>';}).join('')+'</div>'+(mn>=5&&!miss?'<p class="sumnote">'+u('sumNote')+'</p>':'')+'</div>';
+  return '<div class="sumbar"><div class="sumrow">'+chips.map(function(c){return '<span class="sumchip">'+c+'</span>';}).join('')+'</div>'+(mn>=5&&!miss?'<p class="sumnote">'+u('sumNote')+'</p>':'')+'</div>';
 }
 function inApp(){return /KAKAOTALK|DaumApps|NAVER\(inapp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|Snapchat|Twitter|; wv\)/i.test(navigator.userAgent||'');}
 function extBar(){
@@ -951,7 +956,7 @@ var WP_BASE='https://tpx.gr/CpMLxhch?u=';
 function pickupLink(id){if(id!=='seoul'&&id!=='incheon')return '';return '<a class="btn" href="'+WP_BASE+encodeURIComponent('https://www.welcomepickups.com/seoul/airport-transfer/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookPickup')+'</span><span>↗</span></a>';}
 function rentLink(){return '';/* Localrent paused (Jeju only) */var _x='<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
-  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+(BK_OK[id]?bookLink(nm,u('bookTours'))+rentLink()+taxiLink()+pickupLink(id)+esimLink():rentLink()+bookLink(nm,u('bookTours'))+taxiLink()+pickupLink(id)+esimLink())+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+(BK_OK[id]?u('bookT2'):u('bookT'))+'</h2><p class="note" style="margin:0 0 10px">'+(BK_OK[id]?u('bookSub2'):u('bookSub'))+'</p><div class="links">'+(BK_OK[id]?rentLink()+taxiLink()+pickupLink(id)+esimLink():rentLink()+bookLink(nm,u('bookTours'))+taxiLink()+pickupLink(id)+esimLink())+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
@@ -1224,7 +1229,7 @@ function cityScreen(id){
   rmCur=null;var body,bar,tail;
   if(tab==='my'){
     var rc=routeCard(id,true),ord=rmCur?rmCur.pts.map(function(p){return p.id;}):[];
-    body='<section class="mcard"><h2 style="margin:0 0 8px;font-size:16px">'+u('myHowT')+'</h2><ol class="myhow"><li>'+u('myH1')+'</li><li>'+u('myH2')+'</li><li>'+u('myH3')+'</li></ol></section>'+rc+(ord.length?'<h2 class="myordh">'+u('myOrderT')+'</h2><ol class="spots">'+ord.map(spotCard).join('')+'</ol>':'');
+    body='<details class="opt myhowd"><summary style="font:700 16px var(--display)">'+u('myHowT')+'</summary><ol class="myhow" style="margin-top:8px"><li>'+u('myH1')+'</li><li>'+u('myH2')+'</li><li>'+u('myH3')+'</li></ol></details>'+rc+(ord.length?'<h2 class="myordh">'+u('myOrderT')+'</h2><ol class="spots">'+ord.map(spotCard).join('')+'</ol>':'');
     bar='';tail='';
   }else{
     var days=COURSES[id][tab];
@@ -1631,9 +1636,9 @@ function sheetHtml(type){
   }else if(type==='taxi'){
     title=u('q_taxi');body=u('b_taxi');var kk=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'https://apps.apple.com/kr/app/id981110422':'https://play.google.com/store/apps/details?id=com.kakao.taxi';
     body=u('b_taxi')+' '+u('b_kakaot')+'</p>'+hotelHtml()+'<p style="margin:0">';
-    links=ext(kk,'Kakao T Taxi ('+u('openKakaoT')+')')+ext('https://www.uber.com/kr/'+UBERL[state.li]+'/','Uber Taxi ('+u('openUber')+')'+(state.li===2||state.li===3||state.li===5?' · English':''));
+    links=taxiLinks();
   }else if(type==='transit'){
-    title=u('q_transit');body=u('b_transit')+tmCard();links=ext('https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663',u('tmLink'))+ext('https://www.letskorail.com/','KORAIL · KTX')+ext('https://www.kobus.co.kr/','Express Bus · Kobus')+ext('https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;travelmode=transit',u('subway')+' · Google Maps')+ext('https://search.naver.com/search.naver?query='+encodeURIComponent('카모아'),u('rent')+' · Camoa (Naver)');
+    title=u('q_transit');body=u('b_transit')+tmCard();links='<p class="grp">'+u('grpCar')+'</p>'+ext('https://search.naver.com/search.naver?query='+encodeURIComponent('카모아'),u('rent')+' · Camoa (Naver)')+taxiLinks()+'<p class="grp">'+u('grpRail')+'</p>'+ext('https://www.letskorail.com/','KORAIL · KTX')+ext('https://www.kobus.co.kr/','Express Bus · Kobus')+ext('https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;travelmode=transit',u('subway')+' · Google Maps')+ext('https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663',u('tmLink'));
   }else if(type==='sos'){
     title=u('s_sos');body=u('b_sos');
     links='<a class="btn solid" href="tel:1330"><span>'+u('call')+' 1330</span><span>'+svg('phone')+'</span></a><button class="btn" data-action="copy" data-text="1330"><span>'+u('copy')+'</span></button>';
@@ -1643,10 +1648,13 @@ function sheetHtml(type){
   }
   return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+title+'</h2><p>'+body+'</p><div class="links">'+links+'</div></div>';
 }
+function taxiLinks(){var kk=/iPhone|iPad|iPod/i.test(navigator.userAgent)?'https://apps.apple.com/kr/app/id981110422':'https://play.google.com/store/apps/details?id=com.kakao.taxi';
+  return ext(kk,'Kakao T Taxi ('+u('openKakaoT')+')')+ext('https://www.uber.com/kr/'+UBERL[state.li]+'/','Uber Taxi ('+u('openUber')+')'+(state.li===2||state.li===3||state.li===5?' · English':''));}
 function tmCard(){
-  return '</p><div class="tmcard"><h3>'+u('tmT')+'</h3><ul>'+['tmBuy','tmCh1','tmCh2','tmPay','tmUse','tmRef'].map(function(k){return '<li>'+u(k)+'</li>';}).join('')+'</ul></div><p style="margin:0">';
+  return '</p><details class="opt tmcard"><summary style="font:700 15px var(--display);color:var(--gold)">'+u('tmT')+'</summary><ul style="margin-top:8px">'+['tmBuy','tmCh1','tmCh2','tmPay','tmUse','tmRef'].map(function(k){return '<li>'+u(k)+'</li>';}).join('')+'</ul></details><p style="margin:0">';
 }
 
+try{PHUI.routeBtn=['기사님께 보여주기','Show to driver','運転手に見せる','Montrer au chauffeur','给司机看','Mostrar al conductor'];}catch(e){}
 function ph(k){var a=PHUI[k];return (a&&(a[state.li]||a[1]))||'';}
 function phEsc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function routeOpen(ri){var rs=SPOTS[ri];state.ph.g='taxi';state.ph.i=0;state.ph.place=ri;var nm=rs.n[0].replace(/\s*[—–-]\s*여정의 끝.*$/,'').replace(/\s*[\(（].*$/,'').trim();state.ph.dest=nm;state.ph.q=CITIES[rs.c].n[0]+' '+nm;openSheet('translate');}
