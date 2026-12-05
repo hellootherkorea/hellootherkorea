@@ -317,7 +317,15 @@ html[lang="ko"] .story p{word-break:keep-all}
 .spot{background:var(--bg3);border-color:#3d6b80;padding:16px;gap:14px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 6px 14px rgba(0,0,0,.14)}
 .spot p{color:#c9d7e1}
 .acts{gap:10px;margin-top:12px;align-items:center}
-.acts .btn[data-action="route"]{order:-2;flex:1 1 150px;min-height:44px}
+.acts .btn[data-action="route"]{order:-2;flex:1 1 100%;min-height:44px}
+.acts .btn.ib,.acts .mapfold>summary.ib{flex-direction:column;gap:3px;min-height:52px;padding:6px 2px;font-size:12px;line-height:1.2;border-radius:12px}
+.acts .btn.ib[data-action]{flex:1 1 0;min-width:0;min-height:52px;padding:6px 2px;font-size:12px;background:transparent;border:1px solid var(--line);color:var(--ink)}
+.acts .btn.ib[data-action="pk"][aria-pressed="true"]{color:var(--gold);border-color:var(--gold)}
+.acts .btn.ib svg{width:20px;height:20px;color:var(--gold);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.acts .btn.ib svg path[fill]{fill:currentColor;stroke:none}
+.acts .btn.ib.bk{flex:1.25 1 0;min-width:0;background:var(--gold);border-color:var(--gold);color:var(--onGold);font-weight:700}
+.acts .btn.ib.bk svg{color:var(--onGold)}
+.acts .mapfold:not([open]){flex:1 1 0;min-width:0}
 .acts .btn[data-action="speak"]{order:-1;border-color:var(--gold);color:var(--gold)}
 .acts .btn[data-action="pk"]{border-color:transparent;background:rgba(255,255,255,.07);color:var(--muted);min-height:36px;padding:0 12px;font-size:13px}
 .acts .btn[data-action="pk"][aria-pressed="true"]{color:var(--gold)}
@@ -396,7 +404,7 @@ var UI={
   pkIn:["✓ 내 코스에 담김","✓ In my course","✓ マイコースに追加済み","✓ Dans mon parcours","✓ 已加入我的路线","✓ En mi ruta"],
   myBar:["📍 내 코스 {n}곳 · 이동 약 {min}분 ▸ 보기","📍 My course: {n} stops · about {min} min of travel ▸ View","📍 マイコース {n}か所・移動 約{min}分 ▸ 見る","📍 Mon parcours : {n} lieux · environ {min} min de trajet ▸ Voir","📍 我的路线 {n}处 · 行程约{min}分钟 ▸ 查看","📍 Mi ruta: {n} paradas · unos {min} min de trayecto ▸ Ver"],
   myBar1:["📍 내 코스 1곳 ▸ 보기","📍 My course: 1 stop ▸ View","📍 マイコース 1か所 ▸ 見る","📍 Mon parcours : 1 lieu ▸ Voir","📍 我的路线 1处 ▸ 查看","📍 Mi ruta: 1 parada ▸ Ver"],
-  myEmpty:["📍 가고 싶은 곳을 ‘내 코스에 담기’로 모아 나만의 코스를 만들어 보세요","📍 Tap “Add to my course” on places you like to build your own route","📍「マイコースに追加」で行きたい場所を集めて、自分だけのコースを作りましょう","📍 Ajoutez des lieux avec « Ajouter à mon parcours » pour créer votre propre itinéraire","📍 用“加入我的路线”收集想去的地方，打造专属路线","📍 Añade lugares con «Añadir a mi ruta» para crear tu propia ruta"],
+  myEmpty:["가고 싶은 곳을 ‘내 코스에 담기’로 모아 나만의 코스를 만들어 보세요","Tap “Add to my course” on places you like to build your own route","「マイコースに追加」で行きたい場所を集めて、自分だけのコースを作りましょう","Ajoutez des lieux avec « Ajouter à mon parcours » pour créer votre propre itinéraire","用“加入我的路线”收集想去的地方，打造专属路线","Añade lugares con «Añadir a mi ruta» para crear tu propia ruta"],
   rmC2:["담은 순서","Order added","追加した順","Ordre d’ajout","添加顺序","Orden de añadido"],
   rmStops:["순서대로 한 곳씩 길찾기","Directions to each stop, in order","順番に1か所ずつルート検索","Itinéraire étape par étape, dans l’ordre","按顺序逐个地点查路线","Ruta parada por parada, en orden"],
   rmWhy:["구글지도는 한국에서 자동차 길찾기와 경유지를 지원하지 않아, 여러 곳을 순서대로 묶은 경로를 만들 수 없습니다. 아래 번호 순서대로 네이버지도나 카카오맵에서 한 곳씩 길찾기를 이용해 주세요.","Google Maps doesn't offer driving directions or multi-stop routes in Korea, so it can't build a combined route. Use Naver Map or KakaoMap instead, and get directions to one stop at a time in the numbered order below.","Googleマップは韓国では車のルート案内と経由地設定に対応していないため、複数の場所をつないだルートは作れません。下の番号順に、NAVERマップかカカオマップで1か所ずつルートを検索してください。","Google Maps ne propose ni itinéraire en voiture ni étapes multiples en Corée : impossible donc de créer un trajet combiné. Utilisez plutôt Naver Map ou KakaoMap, une étape à la fois, dans l’ordre des numéros ci-dessous.","谷歌地图在韩国不支持驾车路线和途经点，没法生成多个地点的串联路线。请按下面的编号顺序，用Naver地图或Kakao地图一个一个地查路线。","Google Maps no ofrece rutas en coche ni paradas múltiples en Corea, así que no puede crear una ruta combinada. Usa Naver Map o KakaoMap y pide la ruta parada por parada, en el orden de los números de abajo."],
@@ -417,7 +425,7 @@ var UI={
   siteLbl:["🔗 공식 사이트","🔗 Official site","🔗 公式サイト","🔗 Site officiel","🔗 官方网站","🔗 Sitio oficial"],
   siteTr:["Google 번역으로 열기","Open in Google Translate","Google翻訳で開く","Ouvrir dans Google Traduction","用谷歌翻译打开","Abrir en Google Traductor"],
   siteHint:["","If the site has no translate button, open it with Google Translate.","サイトに翻訳ボタンがない場合は、Google翻訳で開いてください。","Si le site n’a pas de bouton de traduction, ouvrez-le avec Google Traduction.","网站没有翻译按钮的话，请用谷歌翻译打开。","Si el sitio no tiene botón de traducción, ábrelo con Google Traductor."],
-  feeLbl:["💰 요금·시간", "💰 Fees & hours", "💰 料金・時間", "💰 Tarifs et horaires", "💰 费用·时间", "💰 Tarifas y horarios"],
+  feeLbl:["요금·시간", "Fees & hours", "料金・時間", "Tarifs et horaires", "费用·时间", "Tarifas y horarios"],
   rmHere:["📍 지금 여기","📍 I'm here","📍 今ここ","📍 Je suis ici","📍 我在这里","📍 Estoy aquí"],
   rmNow:["지금 위치","You are here","現在地","Vous êtes ici","当前位置","Estás aquí"],
   rmNext:["다음","Next","次","Ensuite","下一站","Siguiente"],
@@ -528,6 +536,10 @@ var UI={
   bookT:["예약하기 · 투어와 교통","Book tours & transport","ツアー・交通の予約","Réserver visites et transports","预订游览与交通","Reservar tours y transporte"],
   bookSub:["이 지역의 투어, 입장권, 렌터카를 Klook에서 찾아 예약할 수 있어요.","Find tours, tickets and car rentals for this area on Klook.","このエリアのツアー・チケット・レンタカーをKlookで探せます。","Trouvez visites, billets et locations de voiture pour cette zone sur Klook.","可在 Klook 查找并预订该地区的游览、门票和租车。","Encuentra tours, entradas y alquiler de coche de esta zona en Klook."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
+  pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
+  pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
+  mapS:["지도","Map","地図","Carte","地图","Mapa"],
+  bookS:["예약","Book","予約","Réserver","预订","Reservar"],
   bookCar:["렌터카","Car rental","レンタカー","Location de voiture","租车","Alquiler de coche"],
   bookPickup:["인천공항 픽업","Incheon airport pickup","仁川空港ピックアップ","Prise en charge à Incheon","仁川机场接机","Recogida en Incheon"],
   bookEsim:["eSIM (데이터 유심)","eSIM (travel data)","eSIM（データ通信）","eSIM (data voyage)","eSIM（旅行流量）","eSIM (datos de viaje)"],
@@ -632,9 +644,9 @@ var UI={
   sumSpots:["스팟 N곳","N stops","N か所","N lieux","N 个景点","N lugares"],
   sumMove:["이동 약 {t}","Travel ≈ {t}","移動 約 {t}","Trajets ≈ {t}","交通约 {t}","Trayectos ≈ {t}"],
   sumNote:["자동차 기준 추정이며 실제와 다를 수 있어요","Estimated by car; actual times vary","車での目安で、実際とは異なる場合があります","Estimation en voiture ; la durée réelle peut varier","按驾车估算，实际时间可能不同","Estimado en coche; el tiempo real puede variar"],
-  modeCar:["🚗 자동차","🚗 Car","🚗 車","🚗 Voiture","🚗 自驾","🚗 Coche"],
-  modeTaxi:["🚕 택시","🚕 Taxi","🚕 タクシー","🚕 Taxi","🚕 出租车","🚕 Taxi"],
-  modeMetro:["🚇 지하철","🚇 Metro","🚇 地下鉄","🚇 Métro","🚇 地铁","🚇 Metro"],
+  modeCar:["자동차","Car","車","Voiture","自驾","Coche"],
+  modeTaxi:["택시","Taxi","タクシー","Taxi","出租车","Taxi"],
+  modeMetro:["지하철","Metro","地下鉄","Métro","地铁","Metro"],
   tH:["시간","h","時間","h","小时","h"],
   tM:["분","min","分","min","分钟","min"],
   openExt:["브라우저에서 열기","Open in browser","ブラウザで開く","Ouvrir dans le navigateur","在浏览器中打开","Abrir en el navegador"],
@@ -805,7 +817,11 @@ var IC={
   spk3:'<path d="M3 9.5v5h3.5L11 18.5v-13L6.5 9.5z" fill="currentColor" stroke="none"/><path d="M14 9.5a3.5 3.5 0 010 5M16.5 7a7 7 0 010 10M19 4.5a10.5 10.5 0 010 15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>',
   spkoff:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke="none"/><path d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   inf:'<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="currentColor"/>',
-  play:'<path d="M7 5v14l12-7z" fill="currentColor"/>'
+  play:'<path d="M7 5v14l12-7z" fill="currentColor"/>',
+  map:'<path d="M9 4L3.5 6v14L9 18l6 2 5.5-2V4L15 6z"/><path d="M9 4v14M15 6v14"/>',
+  ticket:'<path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4z"/><path d="M14 6v12" stroke-dasharray="1.5 2"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>'
 };
 function svg(name,cls){return '<svg viewBox="0 0 24 24" aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'>'+IC[name]+'</svg>';}
 
@@ -864,7 +880,7 @@ function speakBtn(key,kind,ids,label){
   var dis='';
   return '<button class="btn" data-action="speak" data-speak="'+key+'" data-kind="'+kind+'" data-ids="'+ids+'" aria-pressed="false"'+dis+'>'+svg('play')+'<span class="lbl">'+label+'</span></button>';
 }
-function pkBtn(id){var c=SPOTS[id].c;if(!COORDS[c]||!COORDS[c][id]||/e$/.test(id))return '';var on=(state.pk[c]||[]).indexOf(id)>=0;return '<button class="btn" data-action="pk" data-city="'+c+'" data-id="'+id+'" aria-pressed="'+on+'">'+u(on?'pkIn':'pkAdd')+'</button>';}
+function pkBtn(id,short){var c=SPOTS[id].c;if(!COORDS[c]||!COORDS[c][id]||/e$/.test(id))return '';var on=(state.pk[c]||[]).indexOf(id)>=0;return '<button class="btn" data-action="pk" data-city="'+c+'" data-id="'+id+'" aria-pressed="'+on+'">'+(short?svg(on?'check':'pin')+'<span>'+u(on?'pkInS':'pkAddS')+'</span>':u(on?'pkIn':'pkAdd'))+'</button>';}
 function pickBadges(t){
   var out=[],pr=['free','paid'],sec=['unverified','closed','resv','season','hours','open'],i;
   for(i=0;i<pr.length;i++)if(t.indexOf(pr[i])>=0){out.push(pr[i]);break;}
@@ -936,7 +952,7 @@ function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
-  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+speakBtn('spot-'+id,'spot',id,u('listen'))+pkBtn(id)+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+((/e$/.test(id)||noBook(s))?'':'<a class="btn bk" href="'+klookUrl(spotQ(s))+'" target="_blank" rel="sponsored noopener">'+u(isPaid(id)?'bookSpot':'bookSpot2')+'</a>')+'<details class="mapfold"><summary class="btn">'+u('mapOpen')+'</summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
+  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+speakBtn('spot-'+id,'spot',id,u('listen')).replace('class="btn"','class="btn ib"')+pkBtn(id,1).replace('class="btn"','class="btn ib"')+((/e$/.test(id)||noBook(s))?'':'<a class="btn ib bk" href="'+klookUrl(spotQ(s))+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>')+'<details class="mapfold"><summary class="btn ib">'+svg('map')+'<span>'+u('mapS')+'</span></summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
 }
 function dayBlock(n,ids,cityId,key,note){
   var pill=cityId?'<span class="pill">'+CITIES[cityId].n[state.li]+'</span>':'';
@@ -1197,7 +1213,7 @@ function myBar(id){
   var mode=(st.m==='tr'||(st.m==='tx'&&TAXI[id])||(st.m==='mt'&&METRO[id]))?st.m:'car',mn=0;
   for(var i=1;i<show.length;i++){var lk=rmDist(COORDS[id][show[i-1]],COORDS[id][show[i]]);mn+=mode==='tr'?Math.round(lk/25*60+15):mode==='mt'?Math.round(lk/30*60+10):Math.round(lk/45*60);}
   t=!picks.length?u('myEmpty'):picks.length===1?u('myBar1'):rmFmt(u('myBar'),{n:picks.length,min:mn});
-  return '<button class="btn solid" data-action="gomy" style="display:block;width:100%;text-align:left;margin:10px 0 0">'+t+'</button>';
+  return '<button class="btn solid" data-action="gomy" style="display:block;width:100%;text-align:left;margin:10px 0 0;min-height:0;padding:10px 66px 10px 14px;font-size:13px;line-height:1.4">'+t+'</button>';
 }
 function cityScreen(id){
   var c=CITIES[id],hasMy=pkSpots(id).length>0,ks=['d1','n2','n3'].filter(function(k){return COURSES[id][k];}),all=(hasMy?['my']:[]).concat(ks),tab=(state.tab[id]&&all.indexOf(state.tab[id])>=0)?state.tab[id]:all[0];
