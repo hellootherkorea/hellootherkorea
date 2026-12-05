@@ -535,7 +535,7 @@ var UI={
   bgmL3:["음악 · 센음", "Music · high", "音楽・大", "Musique · fort", "音乐 · 大声", "Música · alto"],
   about:["앱 정보","About","アプリ情報","À propos","应用信息","Acerca de"],
   bookT:["예약하기 · 투어와 교통","Book tours & transport","ツアー・交通の予約","Réserver visites et transports","预订游览与交通","Reservar tours y transporte"],
-  bookSub:["이 지역의 투어, 입장권, 렌터카, 공항 이동을 예약할 수 있어요.", "Book tours, tickets, car rentals and airport transfers for this area.", "このエリアのツアー・チケット・レンタカー・空港送迎を予約できます。", "Réservez visites, billets, location de voiture et transferts aéroport pour cette zone.", "可预订该地区的游览、门票、租车和机场接送。", "Reserva tours, entradas, alquiler de coche y traslados al aeropuerto de esta zona."],
+  bookSub:["이 지역의 투어, 입장권, 공항 이동을 예약할 수 있어요.", "Book tours, tickets and airport transfers for this area.", "このエリアのツアー・チケット・空港送迎を予約できます。", "Réservez visites, billets et transferts aéroport pour cette zone.", "可预订该地区的游览、门票和机场接送。", "Reserva tours, entradas y traslados al aeropuerto de esta zona."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
   pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
   pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
@@ -949,7 +949,7 @@ var YS_BASE='https://yesim.tpx.gr/LhWtrwcR?u=';
 function esimLink(){return '<a class="btn" href="'+YS_BASE+encodeURIComponent('https://yesim.app/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookEsim')+'</span><span>↗</span></a>';}
 var WP_BASE='https://tpx.gr/CpMLxhch?u=';
 function pickupLink(id){if(id!=='seoul'&&id!=='incheon')return '';return '<a class="btn" href="'+WP_BASE+encodeURIComponent('https://www.welcomepickups.com/seoul/airport-transfer/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookPickup')+'</span><span>↗</span></a>';}
-function rentLink(){return '<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
+function rentLink(){return '';/* Localrent paused (Jeju only) */var _x='<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
   return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+(BK_OK[id]?bookLink(nm,u('bookTours'))+rentLink()+taxiLink()+pickupLink(id)+esimLink():rentLink()+bookLink(nm,u('bookTours'))+taxiLink()+pickupLink(id)+esimLink())+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function spotCard(id,i){
