@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION on every release so old caches are dropped. */
-var VERSION='hok-v282';
+var VERSION='hok-v284';
 var CORE=['./','index.html','placesData.js','phrases.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','share-card.png','cover.jpg'];
 var IMAGES=["andong.jpg", "busan.jpg", "cover.jpg", "daegu.jpg", "daejeon.jpg", "danyang.jpg", "dmz.jpg", "gangneung.jpg", "geoje.jpg", "gongju.jpg", "gyeongju.jpg", "incheon.jpg", "jecheon.jpg", "jeju.jpg", "jeonju.jpg", "jinju.jpg", "mokpo.jpg", "pohang.jpg", "seoul.jpg", "suwon.jpg", "udo.jpg", "ulleung.jpg", "ulsan.jpg", "yeongwol.jpg", "yeosu.jpg"];
 var TILE_MAX=400;
