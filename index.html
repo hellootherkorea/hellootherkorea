@@ -145,7 +145,7 @@ details.opt>summary::-webkit-details-marker{display:none}
 details.opt>summary::after{content:"▸";margin-left:8px;opacity:.75}
 details.opt[open]>summary::after{content:"▾"}
 details.coast .crl{list-style:none;margin:0;padding:0}details.coast .cr{padding:10px 0;border-top:1px solid var(--line)}details.coast .cr h3{font-size:15px;margin:0 0 4px}details.coast .cs{font-size:13px;font-weight:600;margin:0 0 6px;line-height:1.5}details.coast .cd{font-size:13px;margin:0;line-height:1.55}details.coast .ctips{margin:10px 0 4px;padding-left:18px;font-size:13px;line-height:1.55}details.opt>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-.fb{display:inline-block;font-size:11px;padding:1px 6px;border-radius:8px;margin-right:4px;background:#e8f1ea;color:#2d5a3a}.fb-paid{background:#fdeedd;color:#8a4b12}.fb-unverified{background:#eee;color:#666}.fb-closed{background:#f6e3e3;color:#8a2b2b}.tspill{display:inline-block;margin-left:6px;font:500 11px var(--body);color:var(--accent);border:1px solid var(--line);padding:1px 8px;border-radius:99px;vertical-align:middle;white-space:nowrap}
+.fb{display:inline-block;font-size:11px;padding:1px 6px;border-radius:8px;margin-right:4px;background:#e8f1ea;color:#2d5a3a}.fb-paid,.fb-some{background:#fdeedd;color:#8a4b12}.fb-hours{background:#e6eaf0;color:#3a4756}.fb-season,.fb-resv{background:#fbf1cf;color:#7a5a00}.fpair{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.fpair .fb{margin-right:6px;white-space:normal}.fk{font-size:12px;color:var(--muted)}.fb-unverified{background:#eee;color:#666}.fb-closed{background:#f6e3e3;color:#8a2b2b}.tspill{display:inline-block;margin-left:6px;font:500 11px var(--body);color:var(--accent);border:1px solid var(--line);padding:1px 8px;border-radius:99px;vertical-align:middle;white-space:nowrap}
 .tags .tspill{margin-left:0}
 .tips{margin-top:18px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
 .tips h2{margin:0 0 8px;font:700 16px var(--display)}
@@ -422,9 +422,12 @@ var UI={
   fb_paid:["유료","Paid","有料","Payant","收费","De pago"],
   fb_open:["상시 개방","Always open","常時開放","Toujours ouvert","全天开放","Siempre abierto"],
   fb_closed:["휴무일 있음","Closed some days","定休日あり","Fermé certains jours","有休息日","Cierra algunos días"],
-  fb_resv:["예약","Reservation needed","要予約","Réservation requise","需预约","Requiere reserva"],
+  fb_resv:["예약 필요","Reservation needed","要予約","Réservation requise","需预约","Requiere reserva"],
   fb_season:["계절 변동","Varies by season","季節で変動","Selon la saison","季节变动","Según la temporada"],
-  fb_hours:["시간 제한","Limited hours","時間制限","Horaires limités","有时间限制","Horario restringido"],
+  fb_hours:["제한 있음","Limited","制限あり","Limités","有限制","Limitado"],
+  fb_some:["일부 유료","Partly paid","一部有料","En partie payant","部分收费","En parte de pago"],
+  fk_fee:["요금","Fee","料金","Tarif","费用","Tarifa"],
+  fk_time:["시간","Hours","時間","Horaires","时间","Horario"],
   fb_unverified:["미확인","Not verified","未確認","Non vérifié","未确认","Sin verificar"],
   siteLbl:["공식 사이트","Official site","公式サイト","Site officiel","官方网站","Sitio oficial"],
   siteTr:["Google 번역으로 열기","Open in Google Translate","Google翻訳で開く","Ouvrir dans Google Traduction","用谷歌翻译打开","Abrir en Google Traductor"],
@@ -891,10 +894,22 @@ function speakBtn(key,kind,ids,label){
   return '<button class="btn" data-action="speak" data-speak="'+key+'" data-kind="'+kind+'" data-ids="'+ids+'" aria-pressed="false"'+dis+'>'+svg('play')+'<span class="lbl">'+label+'</span></button>';
 }
 function pkBtn(id,short){var c=SPOTS[id].c;if(!COORDS[c]||!COORDS[c][id]||/e$/.test(id))return '';var on=(state.pk[c]||[]).indexOf(id)>=0;return '<button class="btn" data-action="pk" data-city="'+c+'" data-id="'+id+'" aria-pressed="'+on+'">'+(short?svg(on?'check':'pin')+'<span>'+u(on?'pkInS':'pkAddS')+'</span>':u(on?'pkIn':'pkAdd'))+'</button>';}
-function pickBadges(t){
-  var out=[],pr=['free','paid'],sec=['unverified','closed','resv','season','hours','open'],i;
-  for(i=0;i<pr.length;i++)if(t.indexOf(pr[i])>=0){out.push(pr[i]);break;}
-  for(i=0;i<sec.length&&out.length<2;i++)if(t.indexOf(sec[i])>=0){out.push(sec[i]);}
+function feeChips(id){
+  var m=(typeof FEEM!=='undefined')&&FEEM[id];if(!m)return '';
+  var t=m.t||[],ko=(FEE[id]&&FEE[id][0])||'',nm=(SPOTS[id]&&SPOTS[id].n&&SPOTS[id].n[0])||'';
+  var hub=/KTX|공항/.test(nm)||id==='a0'||id==='a0e';
+  var op=(ko.match(/운영:[^\n]*/g)||[]).join(' '),cl=(ko.match(/휴무:[^\n]*/g)||[]).join(' ').replace(/^휴무:\s*/,'');
+  var always=/상시|24시간|제한 없|출입 가능 시간 제한/.test(op);
+  var closed=t.indexOf('closed')>=0&&cl&&!/^(연중무휴|없음|휴관일 없음|휴무일 없음)/.test(cl);
+  var fee='',tm='',has=function(k){return t.indexOf(k)>=0;};
+  var feeL=(ko.match(/요금:[^\n]*/g)||[]).join(' '),won=/\d[\d,]*\s*원/.test(feeL),fz=/무료|없음/.test(feeL);
+  if(!hub){fee=has('free')&&has('paid')?(won?'some':'free'):has('free')?'free':has('paid')?((!won&&fz)?'free':'paid'):'';}
+  if(hub)tm=(has('hours')||has('open'))?'hours':'';
+  else tm=closed?'closed':has('season')?'season':has('resv')?'resv':always?'open':(has('hours')||has('open'))?'hours':'';
+  var out='';
+  if(fee)out+='<span class="fpair"><span class="fk">'+u('fk_fee')+'</span><span class="fb fb-'+fee+'">'+u(fee==='some'?'fb_some':'fb_'+fee)+'</span></span>';
+  if(tm)out+='<span class="fpair"><span class="fk">'+u('fk_time')+'</span><span class="fb fb-'+tm+'">'+u('fb_'+tm)+'</span></span>';
+  if(!hub&&tm&&tm!=='resv'&&has('resv'))out+='<span class="fpair"><span class="fb fb-resv">'+u('fb_resv')+'</span></span>';
   return out;
 }
 function fmtMin(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+u('tH')+(r?' '+r+u('tM'):'')):(r+u('tM'));}
@@ -928,13 +943,12 @@ function copyLink(){
 }
 function feeLine(id){
   if(!FEE[id])return '';
-  var m=(typeof FEEM!=='undefined')&&FEEM[id],b='';
-  if(m)b=pickBadges(m.t||[]).map(function(t){return '<span class="fb fb-'+t+'">'+u('fb_'+t)+'</span>';}).join('');
+  var m=(typeof FEEM!=='undefined')&&FEEM[id],b=feeChips(id);
   var dt=m?u('feeDt')+' '+m.d:u('feeNd');
   var site='';
   if(typeof SITE!=='undefined'&&SITE[id]){var su=SITE[id],host=su.replace(/^https?:\/\//,'').replace(/\/$/,'');
     site=' <span class="vn site"><a href="'+su+'" target="_blank" rel="noopener">'+u('siteLbl')+'</a></span>';}
-  return '<details class="feefold"><summary><b>'+u('feeLbl')+'</b> '+b+'<span class="fmore">'+u('feeMore')+'</span></summary><p class="fee">'+FEE[id][state.li]+site+' <span class="vn">'+dt+' · '+u('verify')+'</span></p></details>';
+  return '<details class="feefold"><summary>'+(b||'<b>'+u('feeLbl')+'</b>')+'<span class="fmore">'+u('feeMore')+'</span></summary><p class="fee">'+FEE[id][state.li]+site+' <span class="vn">'+dt+' · '+u('verify')+'</span></p></details>';
 }
 /* ---------- Booking links (Travelpayouts / Klook affiliate) ---------- */
 var KL_BASE='https://klook.tpx.gr/UoomTXLA?u=';
