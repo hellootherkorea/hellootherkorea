@@ -127,6 +127,7 @@ button{font-family:inherit}
 .citycard strong{display:block;font:700 22px/1.2 var(--display)}
 .citycard span{display:block;margin-top:4px;color:var(--muted);font-size:14px}
 .citycard em{display:block;margin-top:8px;font:500 12px var(--body);font-style:normal;letter-spacing:.04em;color:var(--accent)}
+.btn span svg,.lk svg,.panel h2 svg{width:1em;height:1em;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lk{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);font:600 11px var(--body);letter-spacing:.04em;vertical-align:middle;color:var(--muted)}
 .lk.fr{border-color:var(--gold);color:var(--gold)}
 .sm{font-style:normal;color:var(--gold);font-size:16px}
@@ -398,19 +399,19 @@ var TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
 var UI={
     pkT:["내 코스 지도","My course map","マイコース地図","Carte de mon parcours","我的路线地图","Mapa de mi ruta"],
   pkClose:["▴ 접기","▴ Hide","▴ 閉じる","▴ Masquer","▴ 收起","▴ Ocultar"],
-  pkHint:["가고 싶은 곳을 눌러 담으면 지도에 핀이 표시됩니다. 위의 코스와는 별개로 자유롭게 고를 수 있어요.","Tap the places you want and pins will show up on the map. This is separate from the courses above, so pick whatever you like.","行きたい場所をタップして追加すると、地図にピンが表示されます。上のコースとは別に、自由に選べます。","Touchez les lieux qui vous plaisent et des repères s’afficheront sur la carte. C’est indépendant des parcours ci-dessus : choisissez ce que vous voulez.","点选想去的地方，地图上就会出现标记。和上面的行程无关，想选哪些都行。","Toca los lugares que quieras y aparecerán marcadores en el mapa. Es independiente de las rutas de arriba, así que elige lo que más te guste."],
+  pkHint:["가고 싶은 곳을 누르면 지도에 핀이 표시됩니다. 위의 코스와는 별개로 자유롭게 고를 수 있어요.","Tap the places you want and pins will show up on the map. This is separate from the courses above, so pick whatever you like.","行きたい場所をタップして追加すると、地図にピンが表示されます。上のコースとは別に、自由に選べます。","Touchez les lieux qui vous plaisent et des repères s’afficheront sur la carte. C’est indépendant des parcours ci-dessus : choisissez ce que vous voulez.","点选想去的地方，地图上就会出现标记。和上面的行程无关，想选哪些都行。","Toca los lugares que quieras y aparecerán marcadores en el mapa. Es independiente de las rutas de arriba, así que elige lo que más te guste."],
   pkClear:["모두 비우기","Clear all","すべて外す","Tout effacer","全部清空","Borrar todo"],
-  pkAdd:["📍 내 코스에 담기","📍 Add to my course","📍 マイコースに追加","📍 Ajouter à mon parcours","📍 加入我的路线","📍 Añadir a mi ruta"],
+  pkAdd:["내 코스에 담기","Add to my course","マイコースに追加","Ajouter à mon parcours","加入我的路线","Añadir a mi ruta"],
   pkIn:["✓ 내 코스에 담김","✓ In my course","✓ マイコースに追加済み","✓ Dans mon parcours","✓ 已加入我的路线","✓ En mi ruta"],
-  myBar:["📍 내 코스 {n}곳 · 이동 약 {min}분 ▸ 보기","📍 My course: {n} stops · about {min} min of travel ▸ View","📍 マイコース {n}か所・移動 約{min}分 ▸ 見る","📍 Mon parcours : {n} lieux · environ {min} min de trajet ▸ Voir","📍 我的路线 {n}处 · 行程约{min}分钟 ▸ 查看","📍 Mi ruta: {n} paradas · unos {min} min de trayecto ▸ Ver"],
-  myBar1:["📍 내 코스 1곳 ▸ 보기","📍 My course: 1 stop ▸ View","📍 マイコース 1か所 ▸ 見る","📍 Mon parcours : 1 lieu ▸ Voir","📍 我的路线 1处 ▸ 查看","📍 Mi ruta: 1 parada ▸ Ver"],
-  myEmpty:["가고 싶은 곳을 ‘내 코스에 담기’로 모아 나만의 코스를 만들어 보세요","Tap “Add to my course” on places you like to build your own route","「マイコースに追加」で行きたい場所を集めて、自分だけのコースを作りましょう","Ajoutez des lieux avec « Ajouter à mon parcours » pour créer votre propre itinéraire","用“加入我的路线”收集想去的地方，打造专属路线","Añade lugares con «Añadir a mi ruta» para crear tu propia ruta"],
+  myBar:["내 코스 {n}곳 · 이동 약 {min}분 ▸ 보기","My course: {n} stops · about {min} min of travel ▸ View","マイコース {n}か所・移動 約{min}分 ▸ 見る","Mon parcours : {n} lieux · environ {min} min de trajet ▸ Voir","我的路线 {n}处 · 行程约{min}分钟 ▸ 查看","Mi ruta: {n} paradas · unos {min} min de trayecto ▸ Ver"],
+  myBar1:["내 코스 1곳 ▸ 보기","My course: 1 stop ▸ View","マイコース 1か所 ▸ 見る","Mon parcours : 1 lieu ▸ Voir","我的路线 1处 ▸ 查看","Mi ruta: 1 parada ▸ Ver"],
+  myEmpty:["‘내 맘대로’ 탭에서 가고 싶은 곳을 골라 나만의 코스를 만들어 보세요","Pick places in the “My own course” tab to build your own route","「自由に組む」タブで行きたい場所を選んで、自分だけのコースを作りましょう","Choisissez des lieux dans l’onglet « À ma façon » pour créer votre itinéraire","在“自由组合”标签中选择想去的地方，打造专属路线","Elige lugares en la pestaña «A mi manera» para crear tu propia ruta"],
   rmC2:["담은 순서","Order added","追加した順","Ordre d’ajout","添加顺序","Orden de añadido"],
   rmStops:["순서대로 한 곳씩 길찾기","Directions to each stop, in order","順番に1か所ずつルート検索","Itinéraire étape par étape, dans l’ordre","按顺序逐个地点查路线","Ruta parada por parada, en orden"],
   rmWhy:["구글지도는 한국에서 자동차 길찾기와 경유지를 지원하지 않아, 여러 곳을 순서대로 묶은 경로를 만들 수 없습니다. 아래 번호 순서대로 네이버지도나 카카오맵에서 한 곳씩 길찾기를 이용해 주세요.","Google Maps doesn't offer driving directions or multi-stop routes in Korea, so it can't build a combined route. Use Naver Map or KakaoMap instead, and get directions to one stop at a time in the numbered order below.","Googleマップは韓国では車のルート案内と経由地設定に対応していないため、複数の場所をつないだルートは作れません。下の番号順に、NAVERマップかカカオマップで1か所ずつルートを検索してください。","Google Maps ne propose ni itinéraire en voiture ni étapes multiples en Corée : impossible donc de créer un trajet combiné. Utilisez plutôt Naver Map ou KakaoMap, une étape à la fois, dans l’ordre des numéros ci-dessous.","谷歌地图在韩国不支持驾车路线和途经点，没法生成多个地点的串联路线。请按下面的编号顺序，用Naver地图或Kakao地图一个一个地查路线。","Google Maps no ofrece rutas en coche ni paradas múltiples en Corea, así que no puede crear una ruta combinada. Usa Naver Map o KakaoMap y pide la ruta parada por parada, en el orden de los números de abajo."],
-  rmCar:["🚗 렌트카","🚗 Rental car","🚗 レンタカー","🚗 Voiture de location","🚗 租车自驾","🚗 Coche de alquiler"],
-  rmTr:["🚌 버스","🚌 Bus","🚌 バス","🚌 Bus","🚌 公交","🚌 Autobús"],
-  rmMt:["🚇 지하철","🚇 Subway","🚇 地下鉄","🚇 Métro","🚇 地铁","🚇 Metro"],
+  rmCar:["렌트카","Rental car","レンタカー","Voiture de location","租车自驾","Coche de alquiler"],
+  rmTr:["버스","Bus","バス","Bus","公交","Autobús"],
+  rmMt:["지하철","Subway","地下鉄","Métro","地铁","Metro"],
   verify:["요금·운영시간은 변경될 수 있으니 방문 전 공식 홈페이지 확인을 권장합니다.", "Fees and hours can change, so check the official website before you go.", "料金・営業時間は変更されることがあります。訪問前に公式サイトでご確認ください。", "Les tarifs et horaires peuvent changer ; consultez le site officiel avant votre visite.", "费用和开放时间可能会变，出发前建议先看官方网站。", "Las tarifas y los horarios pueden cambiar, así que consulta el sitio web oficial antes de ir."],
   feeDt:["확인일","Checked on","確認日","Vérifié le","确认日期","Comprobado el"],
   feeNd:["확인일 미기록","Check date unknown","確認日未記録","Date de vérification non notée","未记录确认日期","Fecha de verificación no registrada"],
@@ -422,20 +423,20 @@ var UI={
   fb_season:["계절 변동","Varies by season","季節で変動","Selon la saison","季节变动","Según la temporada"],
   fb_hours:["시간 제한","Limited hours","時間制限","Horaires limités","有时间限制","Horario restringido"],
   fb_unverified:["미확인","Not verified","未確認","Non vérifié","未确认","Sin verificar"],
-  siteLbl:["🔗 공식 사이트","🔗 Official site","🔗 公式サイト","🔗 Site officiel","🔗 官方网站","🔗 Sitio oficial"],
+  siteLbl:["공식 사이트","Official site","公式サイト","Site officiel","官方网站","Sitio oficial"],
   siteTr:["Google 번역으로 열기","Open in Google Translate","Google翻訳で開く","Ouvrir dans Google Traduction","用谷歌翻译打开","Abrir en Google Traductor"],
   siteHint:["","If the site has no translate button, open it with Google Translate.","サイトに翻訳ボタンがない場合は、Google翻訳で開いてください。","Si le site n’a pas de bouton de traduction, ouvrez-le avec Google Traduction.","网站没有翻译按钮的话，请用谷歌翻译打开。","Si el sitio no tiene botón de traducción, ábrelo con Google Traductor."],
   feeLbl:["요금·시간", "Fees & hours", "料金・時間", "Tarifs et horaires", "费用·时间", "Tarifas y horarios"],
-  rmHere:["📍 지금 여기","📍 I'm here","📍 今ここ","📍 Je suis ici","📍 我在这里","📍 Estoy aquí"],
+  rmHere:["지금 여기","I'm here","今ここ","Je suis ici","我在这里","Estoy aquí"],
   rmNow:["지금 위치","You are here","現在地","Vous êtes ici","当前位置","Estás aquí"],
   rmNext:["다음","Next","次","Ensuite","下一站","Siguiente"],
   rmDone:["마지막 장소예요. 수고하셨어요!","That's the last stop. Well done!","最後の場所です。お疲れさまでした！","C’est la dernière étape. Bravo !","这是最后一站，辛苦了！","Es la última parada. ¡Buen trabajo!"],
-  rmHint:["장소 옆의 「📍 지금 여기」를 누르면, 내 위치와 다음 이동(시간·거리)이 크게 보여요.","Tap “📍 I'm here” next to a stop to see your location and the next leg (time and distance) in large text.","場所の横の「📍 今ここ」を押すと、現在地と次の移動(時間・距離)が大きく表示されます。","Touchez « 📍 Je suis ici » à côté d’une étape pour voir votre position et le prochain trajet (durée, distance) en un coup d’œil.","点景点旁边的“📍 我在这里”，就能大字显示当前位置和下一段路程（时间、距离）。","Toca «📍 Estoy aquí» junto a una parada para ver de un vistazo dónde estás y el siguiente trayecto (tiempo y distancia)."],
+  rmHint:["장소 옆의 「지금 여기」를 누르면, 내 위치와 다음 이동(시간·거리)이 크게 보여요.","Tap “I'm here” next to a stop to see your location and the next leg (time and distance) in large text.","場所の横の「今ここ」を押すと、現在地と次の移動(時間・距離)が大きく表示されます。","Touchez « Je suis ici » à côté d’une étape pour voir votre position et le prochain trajet (durée, distance) en un coup d’œil.","点景点旁边的“我在这里”，就能大字显示当前位置和下一段路程（时间、距离）。","Toca «Estoy aquí» junto a una parada para ver de un vistazo dónde estás y el siguiente trayecto (tiempo y distancia)."],
   rmLong:["이동 거리가 긴 구간이 포함되어 있습니다","This route includes a long leg.","移動距離が長い区間があります。","Cet itinéraire comprend un trajet long.","路线中有一段距离比较长。","La ruta incluye un tramo de larga distancia."],
   rmZone:["권역과 이동 흐름(지형)을 반영해 순서를 정리했어요 (총 {km} km).","Stops are ordered by area and terrain to keep the trip smooth ({km} km total).","エリアと移動の流れ(地形)を考慮して並べ替えました(合計{km}km)。","Étapes classées par zone et par relief pour un trajet fluide ({km} km au total).","已按区域和地形理顺了顺序（共{km}公里）。","Paradas ordenadas por zona y relieve para que el recorrido sea fluido ({km} km en total)."],
   rmLeg:["약 {min}분 · {km} km","about {min} min · {km} km","約{min}分・{km}km","environ {min} min · {km} km","约{min}分钟 · {km}公里","unos {min} min · {km} km"],
   rmTotTr:["총 약 {km} km · 버스 약 {min}분 (대기·환승 포함, 직선거리 기준 추정)","About {km} km total · about {min} min by bus (includes waiting and transfers; estimated from straight-line distance)","合計 約{km}km・バスで約{min}分(待ち時間・乗り換え込み、直線距離からの推定)","Environ {km} km au total · environ {min} min en bus (attente et correspondances incluses, estimé à vol d’oiseau)","全程约{km}公里 · 公交约{min}分钟（含等待和换乘，按直线距离估算）","Unos {km} km en total · unos {min} min en autobús (incluye esperas y transbordos, estimado en línea recta)"],
-  rmTx:["🚕 택시","🚕 Taxi","🚕 タクシー","🚕 Taxi","🚕 出租车","🚕 Taxi"],
+  rmTx:["택시","Taxi","タクシー","Taxi","出租车","Taxi"],
   rmFare:["약 {won}원","about ₩{won}","約{won}ウォン","environ {won} ₩","约{won}韩元","unos {won} ₩"],
   rmTxTot:["택시 요금 합계 약 {won}원 · 이동 약 {min}분 (구간마다 따로 탑승한다고 가정한 추정, 심야 22시~04시는 20% 할증)","Taxi fares total about ₩{won} · about {min} min (estimated as a separate ride for each leg; 20% surcharge from 22:00 to 04:00)","タクシー料金の合計 約{won}ウォン・移動 約{min}分(区間ごとに別々に乗る前提の推定、22時～4時は20%割増)","Total des courses en taxi : environ {won} ₩ · environ {min} min (estimation avec une course par étape ; majoration de 20 % de 22 h à 4 h)","出租车费用合计约{won}韩元 · 行驶约{min}分钟（按每段单独乘车估算，22时至次日4时加收20%）","Total de taxi: unos {won} ₩ · unos {min} min (estimación con un trayecto por tramo; recargo del 20 % de 22:00 a 4:00)"],
   rmNoMetro:["이 지역에는 지하철이 없어 버스가 중심입니다.","There's no subway in this area, so buses are the main way to get around.","この地域には地下鉄がなく、バスが中心です。","Il n’y a pas de métro dans cette zone : on se déplace surtout en bus.","该地区没有地铁，以公交为主。","No hay metro en esta zona, así que te moverás sobre todo en autobús."],
@@ -502,20 +503,20 @@ var UI={
   abH3:["장벽 없는 스마트 가이드", "A smart guide with no barriers", "壁のないスマートガイド", "Un guide intelligent sans barrières", "无障碍智能指南", "Una guía inteligente sin barreras"],
   abB3:["6개국 언어 지원, 번역 앱(파파고·구글 번역) 바로가기, 지도 앱 연결로 언어와 길 찾기의 부담 없이 오직 여행의 즐거움에만 집중할 수 있습니다.", "With six languages, quick links to translation apps (Papago, Google Translate) and map apps, you can enjoy your trip without worrying about language or directions.", "6言語対応で、翻訳アプリ(パパゴ・Google翻訳)や地図アプリへのショートカットも。言葉や道探しの心配なく、旅を思いきり楽しめます。", "Six langues, des raccourcis vers des applis de traduction (Papago, Google Traduction) et de cartes : vous profitez du voyage sans vous soucier de la langue ni de l’itinéraire.", "支持六种语言，还能一键跳转翻译应用（Papago、谷歌翻译）和地图应用，不用为语言和找路发愁，安心玩就好。", "Con seis idiomas, accesos directos a apps de traducción (Papago, Google Traductor) y de mapas, puedes centrarte en disfrutar del viaje sin preocuparte por el idioma ni por orientarte."],
   abUse:["이렇게 쓰세요", "How to use", "使い方", "Mode d’emploi", "使用方法", "Cómo usarla"],
-  abU1:["📍 지도(Map)", "📍 Map", "📍 地図(Map)", "📍 Carte (Map)", "📍 地图(Map)", "📍 Mapa (Map)"],
+  abU1:["지도(Map)", "Map", "地図(Map)", "Carte (Map)", "地图(Map)", "Mapa (Map)"],
   abV1:["한국에서 잘 되는 지도 앱(네이버 지도·카카오맵)으로 길을 찾아요.", "Get around with the map apps that work best in Korea (Naver Map, KakaoMap).", "韓国で使いやすい地図アプリ（NAVERマップ・カカオマップ）で道を調べます。", "Trouvez votre chemin avec les applis de cartes qui marchent le mieux en Corée (Naver Map, KakaoMap).", "用在韩国好用的地图应用（Naver地图、KakaoMap）查路线。", "Encuentra tu ruta con las apps de mapas que mejor funcionan en Corea (Naver Map, KakaoMap)."],
-  abU2:["🚕 택시", "🚕 Taxi", "🚕 タクシー", "🚕 Taxi", "🚕 出租车", "🚕 Taxi"],
+  abU2:["택시", "Taxi", "タクシー", "Taxi", "出租车", "Taxi"],
   abV2:["택시를 부르고, 장소 카드의 ‘길찾기·택시 카드’로 목적지를 기사님께 보여 드려요.", "Call a taxi, and show the driver your destination with the “Directions · Taxi card” on each place.", "タクシーを呼び、各スポットの「道案内・タクシーカード」で行き先を運転手さんに見せます。", "Appelez un taxi et montrez votre destination au chauffeur avec la « carte Itinéraire · Taxi » de chaque lieu.", "可叫车，并用每个景点的“路线·出租车卡片”向司机出示目的地。", "Pide un taxi y enseña el destino al conductor con la «tarjeta Cómo llegar · Taxi» de cada lugar."],
-  abU3:["🚆 대중교통", "🚆 Transit", "🚆 公共交通", "🚆 Transports", "🚆 公共交通", "🚆 Transporte"],
+  abU3:["대중교통", "Transit", "公共交通", "Transports", "公共交通", "Transporte"],
   abV3:["KTX 예매, 고속버스, 지하철 길찾기, 렌터카 정보를 한곳에서 열어요.", "Open KTX booking, express buses, subway directions and car rental all in one place.", "KTX予約、高速バス、地下鉄の経路、レンタカー情報をまとめて開けます。", "Réservation KTX, bus express, itinéraires de métro et location de voiture : tout est au même endroit.", "在一处打开KTX订票、高速巴士、地铁路线和租车信息。", "Reserva del KTX, autobuses exprés, rutas de metro y alquiler de coche: todo en un solo lugar."],
-  abU4:["🎧 통역 1330", "🎧 Help 1330", "🎧 通訳 1330", "🎧 Aide 1330", "🎧 口译 1330", "🎧 Ayuda 1330"],
+  abU4:["통역 1330", "Help 1330", "通訳 1330", "Aide 1330", "口译 1330", "Ayuda 1330"],
   abV4:["한국관광공사 여행 통역 전화예요. 한·영·일·중은 24시간, 프랑스어·스페인어는 지원되지 않아요.", "Korea Tourism Organization interpreter line. Korean, English, Japanese and Chinese are available 24 hours; French and Spanish aren't supported.", "韓国観光公社の旅行通訳電話です。韓国語・英語・日本語・中国語は24時間対応、フランス語とスペイン語は非対応です。", "Ligne d’interprétariat de l’Organisation du tourisme coréen. Coréen, anglais, japonais et chinois 24 h/24 ; français et espagnol non disponibles.", "韩国观光公社的旅游口译热线。韩、英、日、中语24小时服务，不支持法语和西班牙语。", "Línea de intérpretes de la Organización de Turismo de Corea. Coreano, inglés, japonés y chino las 24 horas; francés y español no disponibles."],
-  abU5:["🔤 번역 & 도움", "🔤 Translate & Help", "🔤 翻訳＆サポート", "🔤 Traduction & aide", "🔤 翻译与帮助", "🔤 Traducir y ayuda"],
+  abU5:["번역 & 도움", "Translate & Help", "翻訳＆サポート", "Traduction & aide", "翻译与帮助", "Traducir y ayuda"],
   abV5:["자주 쓰는 한국어 문장을 보여 주고, 번역기(파파고·구글 번역)를 바로 열 수 있어요.", "Shows handy Korean phrases and opens a translator (Papago, Google Translate).", "よく使う韓国語の文を表示し、翻訳アプリ（Papago・Google翻訳）をすぐ開けます。", "Affiche des phrases coréennes utiles et ouvre un traducteur (Papago, Google Traduction).", "展示常用韩语句子，并可直接打开翻译工具（Papago、谷歌翻译）。", "Muestra frases útiles en coreano y abre un traductor (Papago, Google Traductor)."],
-  abU6:["▶ 듣기", "▶ Listen", "▶ 聞く", "▶ Écouter", "▶ 收听", "▶ Escuchar"],
+  abU6:["▸ 듣기", "▸ Listen", "▸ 聞く", "▸ Écouter", "▸ 收听", "▸ Escuchar"],
   abV6:["설명과 문장을 소리로 들려줘요. 속도는 도시 화면의 버튼으로 바꿀 수 있어요.", "Reads text aloud. Change the speed with the buttons on a city screen.", "説明や文章を音声で聞けます。速度は都市画面のボタンで変えられます。", "Lit les textes à voix haute. Réglez la vitesse avec les boutons de l’écran d’une ville.", "朗读说明和句子。语速可在城市页面的按钮中调整。", "Lee los textos en voz alta. Cambia la velocidad con los botones de la pantalla de cada ciudad."],
-  abU7:["📌 내 코스에 담기", "📌 Add to my course", "📌 マイコースに追加", "📌 Ajouter à mon parcours", "📌 加入我的路线", "📌 Añadir a mi ruta"],
-  abV7:["가고 싶은 곳을 담으면 지도에 핀이 표시돼 나만의 코스를 만들 수 있어요.", "Add places you want to visit and they show up as pins on the map, so you can build your own course.", "行きたい場所を追加すると地図にピンが立ち、自分だけのコースを作れます。", "Ajoutez les lieux qui vous tentent : ils apparaissent en repères sur la carte, et voilà votre propre parcours.", "加入想去的地方，地图上会出现图钉，帮你规划专属路线。", "Añade los lugares que quieras visitar y aparecerán como marcadores en el mapa. Así creas tu propia ruta."],
+  abU7:["내 맘대로", "My own course", "自由に組む", "À ma façon", "自由组合", "A mi manera"],
+  abV7:["‘내 맘대로’ 탭에서 가고 싶은 곳을 골라 지도에 핀으로 표시하고, 나만의 코스를 만들 수 있어요.", "In the “My own course” tab, pick the places you want to visit, see them as pins on the map, and build your own course.", "「自由に組む」タブで行きたい場所を選ぶと地図にピンが立ち、自分だけのコースを作れます。", "Dans l’onglet « À ma façon », choisissez vos lieux : ils apparaissent en repères sur la carte et forment votre propre parcours.", "在“自由组合”标签中选择想去的地方，地图上会出现图钉，帮你规划专属路线。", "En la pestaña «A mi manera», elige los lugares que quieras visitar y aparecerán como marcadores en el mapa para crear tu propia ruta."],
   abInst:["앱처럼 설치하기", "Install it as an app", "アプリのようにインストール", "L’installer comme une app", "像应用一样安装", "Instálala como una app"],
   abIA:["Android: Chrome으로 열면 ‘앱 바로 설치하기’ 버튼이 떠요. 안 보이면 ⋮ 메뉴 → ‘앱 설치’ 또는 ‘홈 화면에 추가’를 누르세요.", "Android: open in Chrome and tap the ‘Install app’ button. If you don’t see it, tap the ⋮ menu → ‘Install app’ or ‘Add to Home screen’.", "Android：Chromeで開くと「アプリをインストール」ボタンが出ます。出ない場合は⋮メニュー→「アプリをインストール」または「ホーム画面に追加」。", "Android : ouvrez dans Chrome et touchez « Installer l’application ». Si le bouton n’apparaît pas, menu ⋮ → « Installer l’application » ou « Ajouter à l’écran d’accueil ».", "Android：用Chrome打开，点“立即安装应用”按钮。若未出现，请点⋮菜单→“安装应用”或“添加到主屏幕”。", "Android: ábrela en Chrome y toca «Instalar app». Si no aparece, ve al menú ⋮ → «Instalar app» o «Añadir a pantalla de inicio»."],
   abII:["iPhone: Safari로 열고 공유 버튼(□↑) → ‘홈 화면에 추가’를 누르세요. 카카오톡·인스타그램 안에서 열었다면 먼저 Safari로 열어 주세요.", "iPhone: open in Safari, tap Share (□↑) → ‘Add to Home Screen’. If you opened it inside KakaoTalk or Instagram, switch to Safari first.", "iPhone：Safariで開き、共有ボタン（□↑）→「ホーム画面に追加」。カカオトークやInstagram内で開いた場合は、先にSafariで開いてください。", "iPhone : ouvrez dans Safari, touchez Partager (□↑) → « Sur l’écran d’accueil ». Si vous êtes dans KakaoTalk ou Instagram, ouvrez d’abord le lien dans Safari.", "iPhone：用Safari打开，点分享按钮（□↑）→“添加到主屏幕”。若在KakaoTalk或Instagram内打开，请先改用Safari。", "iPhone: ábrela en Safari, toca Compartir (□↑) → «Añadir a pantalla de inicio». Si la abriste dentro de KakaoTalk o Instagram, ábrela primero en Safari."],
@@ -526,7 +527,7 @@ var UI={
   abMore:["앱 소개 보기", "About this app", "アプリの紹介を見る", "À propos de l’app", "查看应用介绍", "Sobre esta app"],
   abPolicy:["개인정보처리방침", "Privacy Policy", "プライバシーポリシー", "Politique de confidentialité", "隐私政策", "Política de privacidad"],
   abContact:["문의", "Contact", "お問い合わせ", "Contact", "联系我们", "Contacto"],
-  abFeedback:["💬 의견 보내기 · 정보 수정 제보", "💬 Send feedback · Report a correction", "💬 ご意見・情報の修正依頼", "💬 Envoyer un avis · Signaler une erreur", "💬 意见反馈 · 信息纠错", "💬 Enviar comentarios · Informar de un error"],
+  abFeedback:["의견 보내기 · 정보 수정 제보", "Send feedback · Report a correction", "ご意見・情報の修正依頼", "Envoyer un avis · Signaler une erreur", "意见反馈 · 信息纠错", "Enviar comentarios · Informar de un error"],
   abEnd:["지금 여권을 열고, 당신이 아직 만나지 못한 또 다른 한국을 여행해 보세요.", "Open your passport and discover the other Korea you haven’t met yet.", "今すぐパスポートを開き、まだ出会っていないもうひとつの韓国を旅しましょう。", "Ouvrez votre passeport et partez à la découverte de cette autre Corée que vous ne connaissez pas encore.", "现在就翻开护照，去探索那个你还没遇见的另一个韩国吧。", "Abre tu pasaporte y descubre esa otra Corea que aún no conoces."],
   bgmL0:["음악 꺼짐", "Music off", "音楽オフ", "Musique coupée", "音乐已关闭", "Música apagada"],
   bgmL1:["음악 · 기본음", "Music · low", "音楽・小", "Musique · faible", "音乐 · 小声", "Música · bajo"],
@@ -534,7 +535,7 @@ var UI={
   bgmL3:["음악 · 센음", "Music · high", "音楽・大", "Musique · fort", "音乐 · 大声", "Música · alto"],
   about:["앱 정보","About","アプリ情報","À propos","应用信息","Acerca de"],
   bookT:["예약하기 · 투어와 교통","Book tours & transport","ツアー・交通の予約","Réserver visites et transports","预订游览与交通","Reservar tours y transporte"],
-  bookSub:["이 지역의 투어, 입장권, 렌터카를 Klook에서 찾아 예약할 수 있어요.","Find tours, tickets and car rentals for this area on Klook.","このエリアのツアー・チケット・レンタカーをKlookで探せます。","Trouvez visites, billets et locations de voiture pour cette zone sur Klook.","可在 Klook 查找并预订该地区的游览、门票和租车。","Encuentra tours, entradas y alquiler de coche de esta zona en Klook."],
+  bookSub:["이 지역의 투어, 입장권, 렌터카, 공항 이동을 예약할 수 있어요.", "Book tours, tickets, car rentals and airport transfers for this area.", "このエリアのツアー・チケット・レンタカー・空港送迎を予約できます。", "Réservez visites, billets, location de voiture et transferts aéroport pour cette zone.", "可预订该地区的游览、门票、租车和机场接送。", "Reserva tours, entradas, alquiler de coche y traslados al aeropuerto de esta zona."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
   pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
   pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
@@ -544,8 +545,8 @@ var UI={
   bookPickup:["인천공항 픽업","Incheon airport pickup","仁川空港ピックアップ","Prise en charge à Incheon","仁川机场接机","Recogida en Incheon"],
   bookEsim:["eSIM (데이터 유심)","eSIM (travel data)","eSIM（データ通信）","eSIM (data voyage)","eSIM（旅行流量）","eSIM (datos de viaje)"],
   bookTaxi:["공항·택시 이동","Airport transfer & taxi","空港送迎・タクシー","Transfert aéroport & taxi","机场接送·出租车","Traslado aeropuerto y taxi"],
-  bookSpot:["🎫 입장권·투어","🎫 Tickets & tours","🎫 チケット・ツアー","🎫 Billets et visites","🎫 门票与游览","🎫 Entradas y tours"],
-  bookSpot2:["🎫 투어·체험","🎫 Tours & activities","🎫 ツアー・体験","🎫 Visites et activités","🎫 游览与体验","🎫 Tours y actividades"],
+  bookSpot:["입장권·투어","Tickets & tours","チケット・ツアー","Billets et visites","门票与游览","Entradas y tours"],
+  bookSpot2:["투어·체험","Tours & activities","ツアー・体験","Visites et activités","游览与体验","Tours y actividades"],
   affNote:["예약 링크는 제휴 링크입니다. 가격은 그대로이고, 예약 시 앱 운영에 쓰이는 소정의 수수료를 받을 수 있어요.","Booking links are affiliate links. Your price stays the same, and we may earn a small commission that helps run this app.","予約リンクはアフィリエイトリンクです。料金は変わらず、アプリの運営に役立つ手数料を受け取ることがあります。","Les liens de réservation sont des liens d’affiliation. Votre prix reste le même et nous pouvons percevoir une petite commission qui aide à faire vivre l’app.","预订链接为联盟推广链接。价格不变,我们可能获得少量佣金,用于维持本应用的运营。","Los enlaces de reserva son enlaces de afiliado. Tu precio no cambia y podemos recibir una pequeña comisión que ayuda a mantener la app."],
   aboutTxt:["Hello, Other Korea — 유명한 곳 너머의 한국을 소개하는 다국어 여행 안내입니다.","Hello, Other Korea — a multilingual guide to Korea beyond the famous spots.","Hello, Other Korea — 有名どころの先にある韓国を案内する多言語ガイドです。","Hello, Other Korea — un guide multilingue de la Corée au-delà des lieux célèbres.","Hello, Other Korea — 带你了解知名景点之外的韩国的多语言旅行指南。","Hello, Other Korea — una guía multilingüe de la Corea más allá de los lugares famosos."],
   musicT:["배경음악","Background music","BGM","Musique de fond","背景音乐","Música de fondo"],
@@ -804,6 +805,8 @@ function route(){var h=(location.hash||'').replace('#','');return (ROUTES.indexO
 
 /* ---------- Icons ---------- */
 var IC={
+  lock:'<rect x="6" y="11" width="12" height="9" rx="2"/><path d="M9 11V8a3 3 0 016 0v3"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/>',
   pin:'<path d="M12 21s-6-5.2-6-10a6 6 0 1112 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/>',
   globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5M12 3.5C9.5 6 8.5 9 8.5 12s1 6 3.5 8.5"/>',
   taxi:'<path d="M5 16v-5l1.6-4a2 2 0 011.9-1.3h7a2 2 0 011.9 1.3L19 11v5"/><rect x="3.5" y="16" width="17" height="3" rx="1"/><circle cx="7.8" cy="13.4" r=".9"/><circle cx="16.2" cy="13.4" r=".9"/>',
@@ -952,7 +955,7 @@ function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
-  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+speakBtn('spot-'+id,'spot',id,u('listen')).replace('class="btn"','class="btn ib"')+pkBtn(id,1).replace('class="btn"','class="btn ib"')+((/e$/.test(id)||noBook(s))?'':'<a class="btn ib bk" href="'+klookUrl(spotQ(s))+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>')+'<details class="mapfold"><summary class="btn ib">'+svg('map')+'<span>'+u('mapS')+'</span></summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
+  return '<li class="spot"><span class="num">'+(i+1)+'</span><div><h3><button class="nm" data-action="info" data-id="'+id+'">'+s.n[state.li]+' <span aria-hidden="true">ⓘ</span></button>'+tsPill(id)+(s.t==='h'?'<span class="hist">'+u('hist')+'</span>':'')+'</h3><p>'+s.d[state.li]+'</p>'+feeLine(id)+story+'<div class="acts">'+'<button class="btn solid" data-action="route" data-id="'+id+'">'+ph('routeBtn')+'</button>'+speakBtn('spot-'+id,'spot',id,u('listen')).replace('class="btn"','class="btn ib"')+((/e$/.test(id)||noBook(s))?'':'<a class="btn ib bk" href="'+klookUrl(spotQ(s))+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>')+'<details class="mapfold"><summary class="btn ib">'+svg('map')+'<span>'+u('mapS')+'</span></summary><div class="mapbtns">'+((state.li===3||state.li===5)?'<a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>'+'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a>':'<a class="btn mlink" href="https://map.naver.com/p/search/'+q+'" target="_blank" rel="noopener">'+MAPN[state.li]+' ↗</a><a class="btn mlink" href="https://www.google.com/maps/search/?api=1&amp;hl='+HL[state.li]+'&amp;query='+q+'" target="_blank" rel="noopener">'+MAPG[state.li]+' ↗</a>')+'<a class="btn mlink" href="https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;destination='+q+'&amp;travelmode=transit" target="_blank" rel="noopener">'+u('transitBtn')+' ↗</a></div></details>'+'</div></div></li>';
 }
 function dayBlock(n,ids,cityId,key,note){
   var pill=cityId?'<span class="pill">'+CITIES[cityId].n[state.li]+'</span>':'';
@@ -1081,7 +1084,7 @@ function legGo(a,b,first){
   var o=a.lat+','+a.lng,d=b.lat+','+b.lng;
   var nmKr=function(x){var sp=SPOTS[x.id];return (CITIES[sp.c].n[0]+' '+sp.n[0].replace(/\s*[(（][^)）]*[)）]/g,'').trim()).replace(/"/g,'');};var nmK=function(x){var sp=SPOTS[x.id];return encodeURIComponent(CITIES[sp.c].n[0]+' '+sp.n[0].replace(/\s*[(（][^)）]*[)）]/g,'').trim());};var tr='https://www.google.com/maps/dir/?api=1&hl='+HL[state.li]+'&origin='+nmK(a)+'&destination='+nmK(b)+'&travelmode=transit';
   var ub='https://m.uber.com/ul/?action=setPickup&pickup%5Blatitude%5D='+a.lat+'&pickup%5Blongitude%5D='+a.lng+'&pickup%5Bnickname%5D='+encodeURIComponent(a.name)+'&dropoff%5Blatitude%5D='+b.lat+'&dropoff%5Blongitude%5D='+b.lng+'&dropoff%5Bnickname%5D='+encodeURIComponent(b.name);
-  return '<div class="legGo"><a href="'+tr+'" target="_blank" rel="noopener">'+(METRO[SPOTS[a.id].c]?'🚌🚇 '+u('legTr'):'🚌 '+u('legBus'))+' ↗</a><a href="'+ub+'" target="_blank" rel="noopener" data-copy="'+nmKr(b)+'">🚕 '+u('legUber')+' ↗</a></div>'+(first?'<p class="legNote">'+u(METRO[SPOTS[a.id].c]?'legNote':'legNote2')+'</p>':'');
+  return '<div class="legGo"><a href="'+tr+'" target="_blank" rel="noopener">'+(METRO[SPOTS[a.id].c]?''+u('legTr'):''+u('legBus'))+' ↗</a><a href="'+ub+'" target="_blank" rel="noopener" data-copy="'+nmKr(b)+'">'+u('legUber')+' ↗</a></div>'+(first?'<p class="legNote">'+u(METRO[SPOTS[a.id].c]?'legNote':'legNote2')+'</p>':'');
 }
 function routeCard(id,fo){
   rmCur=null;
@@ -1104,11 +1107,11 @@ function routeCard(id,fo){
   for(var wi=0;wi<legs.length;wi++)if(legs[wi].km>70)warn=true;
   show.forEach(function(s){var c=rmZoneInfo(id,s)[2];if(!zc[c]){zc[c]=1;zk++;}});
   if(zk>1)for(var fi=0;fi<zf.length;fi++)if(zc[zf[fi]])warn=true;
-  if(picks.length>1){if(hi>=0){var nx=show[hi+1],mi=mode==='car'?'🚗':mode==='tr'?'🚌':mode==='mt'?'🚇':'🚕';now='<div class="rmnow"><div class="rmnowt">📍 '+u('rmNow')+' · <b>'+rmName(show[hi])+'</b></div>'+(nx?'<div class="rmnext">'+u('rmNext')+' ▶ <b>'+rmName(nx)+'</b><span>'+mi+' '+rmFmt(u('rmLeg'),{min:legs[hi].min,km:Math.round(legs[hi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[hi].won)}):'')+'</span></div>':'<div class="rmnext">'+u('rmDone')+'</div>')+'</div>';}else now='<p class="note" style="margin:10px 0 0">'+u('rmHint')+'</p>';}
+  if(picks.length>1){if(hi>=0){var nx=show[hi+1],mi='';now='<div class="rmnow"><div class="rmnowt">'+u('rmNow')+' · <b>'+rmName(show[hi])+'</b></div>'+(nx?'<div class="rmnext">'+u('rmNext')+' ▸ <b>'+rmName(nx)+'</b><span>'+mi+' '+rmFmt(u('rmLeg'),{min:legs[hi].min,km:Math.round(legs[hi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[hi].won)}):'')+'</span></div>':'<div class="rmnext">'+u('rmDone')+'</div>')+'</div>';}else now='<p class="note" style="margin:10px 0 0">'+u('rmHint')+'</p>';}
   var mchips='<div class="chips" style="margin:6px 0 6px"><button class="chip" data-action="rmmode" data-id="'+id+'" data-m="car" aria-pressed="'+(mode==='car')+'">'+u('rmCar')+'</button><button class="chip" data-action="rmmode" data-id="'+id+'" data-m="tr" aria-pressed="'+(mode==='tr')+'">'+u('rmTr')+'</button>'+(METRO[id]?'<button class="chip" data-action="rmmode" data-id="'+id+'" data-m="mt" aria-pressed="'+(mode==='mt')+'">'+u('rmMt')+'</button>':'')+(TAXI[id]?'<button class="chip" data-action="rmmode" data-id="'+id+'" data-m="tx" aria-pressed="'+(mode==='tx')+'">'+u('rmTx')+'</button>':'')+'</div>';
   var stat=picks.length<2?'':'<p class="note" style="margin:10px 0 0">'+(mode==='tx'?rmFmt(u('rmTxTot'),{won:rmWon(won),min:mn}):rmFmt(u(mode==='car'?'rmTot':mode==='mt'?'rmTotMt':'rmTotTr'),{km:km,min:mn}))+'</p>'+(mode==='tx'&&!TAXIV[id]?'<p class="note" style="margin:6px 0 0">'+u('rmTxApprox')+'</p>':'')+(mode==='tr'?'<p class="note" style="margin:6px 0 0">'+(METRO[id]?'':u('rmNoMetro')+' ')+u('rmBusNote')+'</p>':'')+(mode==='mt'?'<p class="note" style="margin:6px 0 0">'+u('rmMtNote')+'</p>':'')+(picks.length<2?'':'<p class="note" style="margin:6px 0 0">'+(same?u('rmSame'):optLen<curLen*0.97?rmFmt(u('rmGain'),{pct:Math.round((1-optLen/curLen)*100),km:Math.round(optLen)}):rmFmt(u('rmZone'),{km:Math.round(optLen)}))+'</p>');
-  var list='<ol class="rmlist rmtl">'+pts.map(function(p,pi){var sp=SPOTS[p.id],q=encodeURIComponent(CITIES[id].n[0]+' '+sp.n[0]),g='https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;var hb='<button class="rmhere" data-action="here" data-id="'+id+'" data-s="'+p.id+'" aria-pressed="'+(pi===hi)+'">'+u('rmHere')+'</button>',dk=SPOTDIST[p.id],sb=SUBW[p.id],mtx='';if(mode==='mt'){mtx=sb?'<div class="rmst">🚇 '+u('rmNear')+': '+stName(sb)+' · '+stLines(sb)+(sb[3]?' <em>('+u('rmFar')+')</em>':'')+'</div>':'<div class="rmst">🚇 '+u('rmNoSt')+'</div>';}return '<li class="'+(pi<hi?'done':pi===hi?'cur':'')+'"><span class="rmn">'+(pi<hi?'✓':p.n)+'</span><div class="rmbody"><button class="nm" data-action="info" data-id="'+p.id+'">'+p.name+' <span aria-hidden="true">ⓘ</span></button>'+(dk?' <span class="rmdist">'+DISTN[dk][state.li]+'</span>':'')+' '+hb+mtx+' <span class="rmlk"><button class="rmroute" data-action="route" data-id="'+p.id+'">'+ph('routeBtn')+'</button></span>'+(legs[pi]?'<div class="rmleg">↓ '+(legs[pi].km>70?'⚠️ ':'')+(mode==='car'?'🚗 ':mode==='tr'?'🚌 ':mode==='mt'?'🚇 ':'🚕 ')+rmFmt(u('rmLeg'),{min:legs[pi].min,km:Math.round(legs[pi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[pi].won)}):'')+(mode==='mt'&&pts[pi+1]?mtLeg(p.id,pts[pi+1].id):'')+'</div>'+(pts[pi+1]?legGo(p,pts[pi+1],pi===0):''):'')+'</div></li>';}).join('')+'</ol>';
-  return '<section class="mcard" id="rmcard">'+head+mchips+tog+(warn?'<span class="rmbadge" role="status">⚠️ '+u('rmLong')+'</span>':'')+now+'<div id="rmmap" class="rmmap" role="img" aria-label="'+u('pkT')+'"></div>'+stat+'<p class="note" style="margin:12px 0 0;font-weight:600">'+u('rmStops')+'</p>'+list+'<p class="note" style="margin:8px 0 0">'+u('rmWhy')+'</p><div class="links" style="margin-top:10px"><button class="btn" data-action="pkclear" data-city="'+id+'">'+u('pkClear')+'</button></div><p class="note" style="margin:10px 0 0">'+u('rmNote')+'</p></section>';
+  var list='<ol class="rmlist rmtl">'+pts.map(function(p,pi){var sp=SPOTS[p.id],q=encodeURIComponent(CITIES[id].n[0]+' '+sp.n[0]),g='https://www.google.com/maps/search/?api=1&query='+p.lat+','+p.lng;var hb='<button class="rmhere" data-action="here" data-id="'+id+'" data-s="'+p.id+'" aria-pressed="'+(pi===hi)+'">'+u('rmHere')+'</button>',dk=SPOTDIST[p.id],sb=SUBW[p.id],mtx='';if(mode==='mt'){mtx=sb?'<div class="rmst">'+u('rmNear')+': '+stName(sb)+' · '+stLines(sb)+(sb[3]?' <em>('+u('rmFar')+')</em>':'')+'</div>':'<div class="rmst">'+u('rmNoSt')+'</div>';}return '<li class="'+(pi<hi?'done':pi===hi?'cur':'')+'"><span class="rmn">'+(pi<hi?'✓':p.n)+'</span><div class="rmbody"><button class="nm" data-action="info" data-id="'+p.id+'">'+p.name+' <span aria-hidden="true">ⓘ</span></button>'+(dk?' <span class="rmdist">'+DISTN[dk][state.li]+'</span>':'')+' '+hb+mtx+' <span class="rmlk"><button class="rmroute" data-action="route" data-id="'+p.id+'">'+ph('routeBtn')+'</button></span>'+(legs[pi]?'<div class="rmleg">↓ '+(legs[pi].km>70?'':'')+''+rmFmt(u('rmLeg'),{min:legs[pi].min,km:Math.round(legs[pi].km)})+(mode==='tx'?' · '+rmFmt(u('rmFare'),{won:rmWon(legs[pi].won)}):'')+(mode==='mt'&&pts[pi+1]?mtLeg(p.id,pts[pi+1].id):'')+'</div>'+(pts[pi+1]?legGo(p,pts[pi+1],pi===0):''):'')+'</div></li>';}).join('')+'</ol>';
+  return '<section class="mcard" id="rmcard">'+head+mchips+tog+(warn?'<span class="rmbadge" role="status">'+u('rmLong')+'</span>':'')+now+'<div id="rmmap" class="rmmap" role="img" aria-label="'+u('pkT')+'"></div>'+stat+'<p class="note" style="margin:12px 0 0;font-weight:600">'+u('rmStops')+'</p>'+list+'<p class="note" style="margin:8px 0 0">'+u('rmWhy')+'</p><div class="links" style="margin-top:10px"><button class="btn" data-action="pkclear" data-city="'+id+'">'+u('pkClear')+'</button></div><p class="note" style="margin:10px 0 0">'+u('rmNote')+'</p></section>';
 }
 function rmSvg(el,pts,msg,cid){
   var W=320,H=340,pad=40,la=pts.map(function(p){return p.lat;}),ln=pts.map(function(p){return p.lng;});
@@ -1204,7 +1207,7 @@ function coastBlock(cid){
   var C=COAST[cid],L=state.li;
   var rs=C.r.map(function(r){return '<li class="cr"><h3>'+r.n[L]+'</h3><p class="cs">'+r.s[L]+'</p><p class="cd">'+r.d[L]+'</p></li>';}).join('');
   var tp=C.tips.map(function(t){return '<li>'+t[L]+'</li>';}).join('');
-  return '<details class="opt coast"><summary>🚗 '+C.t[L]+'</summary><p class="note">'+C.note[L]+'</p><ol class="crl">'+rs+'</ol><ul class="ctips">'+tp+'</ul><button class="btn pkclose" data-action="dclose">'+u('pkClose')+'</button></details>';
+  return '<details class="opt coast"><summary>'+C.t[L]+'</summary><p class="note">'+C.note[L]+'</p><ol class="crl">'+rs+'</ol><ul class="ctips">'+tp+'</ul><button class="btn pkclose" data-action="dclose">'+u('pkClose')+'</button></details>';
 }
 function myBar(id){
   var cand=pkSpots(id);if(!cand.length)return '';
@@ -1513,14 +1516,14 @@ function hasAccess(id){
 function lockSheet(id){
   var east=id==='east-coast'||id==='south-coast',nm=id==='east-coast'?u('eastTitle'):id==='south-coast'?u('southTitle'):CITIES[id].n[state.li];
   var one=east?'':'<button class="btn" data-action="buy" data-kind="one" data-id="'+id+'"><span>'+u('lockOne')+'</span><span>'+PRICE_ONE+'</span></button>';
-  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>🔒 '+nm+'</h2><p>'+u('lockBody')+'</p><div class="links">'+one+'<button class="btn solid" data-action="buy" data-kind="all" data-id="'+id+'"><span>'+u('lockAll')+'</span><span>'+PRICE_ALL+'</span></button></div><p class="note" style="margin-top:10px">'+u('simNote')+'</p></div>';
+  return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+svg('lock')+' '+nm+'</h2><p>'+u('lockBody')+'</p><div class="links">'+one+'<button class="btn solid" data-action="buy" data-kind="all" data-id="'+id+'"><span>'+u('lockAll')+'</span><span>'+PRICE_ALL+'</span></button></div><p class="note" style="margin-top:10px">'+u('simNote')+'</p></div>';
 }
 function badge(id){ return ''; }
 function badgeOld(id){
-  if(id==='east-coast'||id==='south-coast')return ent.all?'':'<b class="lk">🔒</b>';
+  if(id==='east-coast'||id==='south-coast')return ent.all?'':'<b class="lk">'+svg('lock')+'</b>';
   if(PAID.indexOf(id)<0)return '<b class="lk fr">'+u('free')+'</b>';
   if(ent.all)return '<b class="lk fr">'+u('allpass')+'</b>';
-  return hasAccess(id)?'':'<b class="lk">🔒 '+PRICE_ONE+'</b>';
+  return hasAccess(id)?'':'<b class="lk">'+svg('lock')+' '+PRICE_ONE+'</b>';
 }
 function tipsBlock(id){
   var q=encodeURIComponent(((id&&CITIES[id])?CITIES[id].n[0]+' ':'')+'대형마트 휴무일');
@@ -1558,7 +1561,7 @@ function infoSheet(id){
   function tr(url){return state.li===0?url:'https://translate.google.com/translate?sl=ko&amp;tl='+hl+'&amp;u='+encodeURIComponent(url);}
   var nq='https://search.naver.com/search.naver?query='+encodeURIComponent(qk),nb='https://search.naver.com/search.naver?where=blog&query='+encodeURIComponent(qk),ni='https://search.naver.com/search.naver?where=image&query='+encodeURIComponent(qk);
   var links=(state.li===0?ext(nq,u('infoN')):ext('https://www.google.com/search?hl='+hl+'&amp;q='+encodeURIComponent(q),u('infoG'))+ext(tr(nq),u('infoNT')))+
-    ext(tr(nb),u('infoB')+(state.li?' 🌐':''))+
+    ext(tr(nb),u('infoB')+(state.li?' ':''))+
     ext(ni,u('infoNI'))+
     ((su&&state.li>0)?ext('https://translate.google.com/translate?sl=ko&amp;tl='+hl+'&amp;u='+encodeURIComponent(su),u('siteTr')):'')+
     '<button class="btn solid" data-action="route" data-id="'+id+'"><span>'+ph('routeBtn')+'</span><span>›</span></button>';
@@ -1568,7 +1571,7 @@ function ext2(href,label){return '<a class="btn" href="'+href+'" target="_blank"
 function prepSheet(){
   var items='';for(var i=1;i<=8;i++){
     var extra='';
-    if(i===4)extra='<span class="p4c">'+u('p4c')+'</span><div class="pcall"><a class="btn" href="tel:119"><span>'+u('emFire')+'</span><span>☎</span></a><a class="btn" href="tel:112"><span>'+u('emPol')+'</span><span>☎</span></a></div>';
+    if(i===4)extra='<span class="p4c">'+u('p4c')+'</span><div class="pcall"><a class="btn" href="tel:119"><span>'+u('emFire')+'</span><span>'+svg('phone')+'</span></a><a class="btn" href="tel:112"><span>'+u('emPol')+'</span><span>'+svg('phone')+'</span></a></div>';
     items+='<li><b><i class="pd"></i>'+u('p'+i+'t')+'</b><span>'+u('p'+i+'b')+'</span>'+extra+'</li>';
   }
   var links=ext2('https://www.k-eta.go.kr/','K-ETA')+ext2('https://www.e-arrivalcard.go.kr/','e-Arrival Card')+ext2('https://www.customs.go.kr/','Korea Customs')+ext2('https://www.kma.go.kr/eng/','KMA Weather');
@@ -1597,7 +1600,7 @@ function hotelHtml(){
     var tel=String(h.t||'').replace(/[^0-9+]/g,'');
     return '<div class="hotel"><h3>'+L('h_t')+'</h3><div class="hcard"><div class="hn">'+phEsc(h.n||'')+'</div><div class="ha">'+phEsc(h.a)+'</div><div class="hk">기사님, 이 숙소로 가 주세요.</div></div><div class="links glink">'+
       '<button class="btn" data-action="htcopy"><span>'+L('h_copy')+'</span></button>'+
-      (tel?'<a class="btn" href="tel:'+tel+'"><span>'+L('h_call')+'</span><span>☎</span></a>':'')+
+      (tel?'<a class="btn" href="tel:'+tel+'"><span>'+L('h_call')+'</span><span>'+svg('phone')+'</span></a>':'')+
       '<button class="btn" data-action="htedit"><span>'+L('h_edit')+'</span></button>'+
       '<button class="btn" data-action="htdel"><span>'+L('h_del')+'</span></button></div></div>';
   }
@@ -1633,8 +1636,8 @@ function sheetHtml(type){
     title=u('q_transit');body=u('b_transit')+tmCard();links=ext('https://english.visitkorea.or.kr/svc/contents/infoBscView.do?vcontsId=140663',u('tmLink'))+ext('https://www.letskorail.com/','KORAIL · KTX')+ext('https://www.kobus.co.kr/','Express Bus · Kobus')+ext('https://www.google.com/maps/dir/?api=1&amp;hl='+HL[state.li]+'&amp;travelmode=transit',u('subway')+' · Google Maps')+ext('https://search.naver.com/search.naver?query='+encodeURIComponent('카모아'),u('rent')+' · Camoa (Naver)');
   }else if(type==='sos'){
     title=u('s_sos');body=u('b_sos');
-    links='<a class="btn solid" href="tel:1330"><span>'+u('call')+' 1330</span><span>☎</span></a><button class="btn" data-action="copy" data-text="1330"><span>'+u('copy')+'</span></button>';
-    return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+title+'</h2><div class="big1330">1330</div><span class="abroad">'+u('abroad')+': +82-2-1330</span><p>'+body+'</p><div class="links">'+links+'</div><div class="emg"><h3>'+u('emT')+'</h3><div class="links"><a class="btn solid" href="tel:112"><span>'+u('emPol')+'</span><span>☎</span></a><a class="btn solid" href="tel:119"><span>'+u('emFire')+'</span><span>☎</span></a></div><p class="note" style="margin:8px 0 0">'+u('emNote')+'</p></div></div>';
+    links='<a class="btn solid" href="tel:1330"><span>'+u('call')+' 1330</span><span>'+svg('phone')+'</span></a><button class="btn" data-action="copy" data-text="1330"><span>'+u('copy')+'</span></button>';
+    return '<div class="sback" data-action="close"></div><div class="panel"><button class="ibtn x" data-action="close" aria-label="'+u('close')+'">'+svg('x')+'</button><h2>'+title+'</h2><div class="big1330">1330</div><span class="abroad">'+u('abroad')+': +82-2-1330</span><p>'+body+'</p><div class="links">'+links+'</div><div class="emg"><h3>'+u('emT')+'</h3><div class="links"><a class="btn solid" href="tel:112"><span>'+u('emPol')+'</span><span>'+svg('phone')+'</span></a><a class="btn solid" href="tel:119"><span>'+u('emFire')+'</span><span>'+svg('phone')+'</span></a></div><p class="note" style="margin:8px 0 0">'+u('emNote')+'</p></div></div>';
   }else{
     title=u('q_translate');body=u('b_translate');links=ext('https://papago.naver.com/','Papago')+ext('https://translate.google.com/','Google Translate');
   }
@@ -1712,7 +1715,7 @@ function phraseSheet(){
   if(g.dest)inp='<p class="phh">'+ph('dest')+'</p><input id="phdest" class="phin" type="text" autocomplete="off" value="'+phEsc(state.ph.dest)+'" placeholder="'+phEsc(ph('destPh'))+'" lang="ko"><div id="phsug">'+phSug(state.ph.dest)+'</div>'+'<p class="phnote">'+ph('destHint')+'</p>';
   var list=phListHtml();
   var note=g.note?'<p class="phnote">'+ph(g.note)+'</p>':'';
-  var call=g.call?'<div class="links"><a class="btn solid" href="tel:119"><span>'+ph('emCall')+' 119</span><span>☎</span></a><a class="btn solid" href="tel:112"><span>'+ph('emCall')+' 112</span><span>☎</span></a><a class="btn" href="tel:1330"><span>'+ph('emCall')+' 1330</span><span>☎</span></a></div>':'';
+  var call=g.call?'<div class="links"><a class="btn solid" href="tel:119"><span>'+ph('emCall')+' 119</span><span>'+svg('phone')+'</span></a><a class="btn solid" href="tel:112"><span>'+ph('emCall')+' 112</span><span>'+svg('phone')+'</span></a><a class="btn" href="tel:1330"><span>'+ph('emCall')+' 1330</span><span>'+svg('phone')+'</span></a></div>':'';
   var maps=state.ph.place?'<p class="phh">'+ph('maps')+'</p><div class="links" id="phmaps">'+mapLinks(state.ph.q||state.ph.dest,'')+'</div>':'';
   var ko0=phCell(a0,0);
   var tail='<p class="phh">Translate</p><div class="links">'+ext('https://translate.google.com/','Google Translate')+ext('https://papago.naver.com/','Papago')+'<button class="btn" data-action="copy" data-text="'+phEsc(ko0+(g.dest&&state.ph.dest&&ko0===phFill(a0[0])?' '+state.ph.dest:''))+'"><span>'+ph('copyK')+'</span></button></div>';
@@ -1722,7 +1725,7 @@ document.addEventListener('scroll',function(e){var g=e.target;if(g&&g.classList&
 function embHtml(){var li=state.li,pr=PHEMB_FIRST[['ko','en','ja','fr','zh','es'][li]]||[];var rk=function(x){var i=pr.indexOf(x.id);return i<0?99:i;};var arr=PHEMB.map(function(x,i){return [x,i];}).sort(function(a,b){return (rk(a[0])-rk(b[0]))||(a[1]-b[1]);}).map(function(x){return x[0];});
   var h='<p class="phh">'+ph('embTitle')+'</p><p class="phnote">'+ph('embNote')+'</p>';
   h+=arr.map(function(e,idx){
-    var rows=e.rows.map(function(r){var lb=PHEL[r[0]];var tel=r[1].replace(/[^0-9+]/g,'');return '<a class="btn solid" href="tel:'+tel+'"><span>'+(lb[li]||lb[1])+' '+phEsc(r[1])+'</span><span>☎</span></a>';}).join('');
+    var rows=e.rows.map(function(r){var lb=PHEL[r[0]];var tel=r[1].replace(/[^0-9+]/g,'');return '<a class="btn solid" href="tel:'+tel+'"><span>'+(lb[li]||lb[1])+' '+phEsc(r[1])+'</span><span>'+svg('phone')+'</span></a>';}).join('');
     var ad=e.a?'<p class="embad"><b>'+ph('embAddr')+'</b> '+phEsc(e.a)+'</p><p class="embad" lang="ko">'+phEsc(e.ak)+'</p>':'';
     var cp=e.ak?'<button class="btn" data-action="copy" data-text="'+phEsc(e.ak)+'"><span>'+ph('embKo')+'</span></button>':'';
     var wl=e.w?ext(e.w,'Website'):'';
