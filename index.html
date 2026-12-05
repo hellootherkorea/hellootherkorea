@@ -920,8 +920,10 @@ function spotQ(s){return BK_OK[s.c]?bkName(s.n[1]):cityQ(s.c);}
 function noBook(s){var n=s.n[1]||'';if(!BK_OK[s.c])return true;return (/\b(Station|Airport)\b/.test(n)&&!/(Railway|Park)/.test(n))||/^(Dodong Port|Seongsanpo Port)/.test(n);}
 function isPaid(id){var f=(typeof FEE!=='undefined'&&FEE[id]&&FEE[id][0])||'';var first=String(f).split('\n')[0];return (/\d[\d,]*\s*원/.test(first)||/시설별\s*요금표/.test(first))&&!/^요금:\s*무료/.test(first);}
 function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="'+klookUrl(q)+'" target="_blank" rel="sponsored noopener"><span>'+label+'</span><span>↗</span></a>';}
+var LR_BASE='https://localrent.tpx.gr/yguaQVQ5?u=';
+function rentLink(){return '<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/en/south-korea/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
-  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+bookLink(nm,u('bookTours'))+bookLink(nm+(state.li===0?' 렌터카':' car rental'),u('bookCar'))+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+(BK_OK[id]?bookLink(nm,u('bookTours'))+rentLink():rentLink()+bookLink(nm,u('bookTours')))+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
