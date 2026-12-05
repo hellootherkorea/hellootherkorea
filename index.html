@@ -529,6 +529,7 @@ var UI={
   bookSub:["이 지역의 투어, 입장권, 렌터카를 Klook에서 찾아 예약할 수 있어요.","Find tours, tickets and car rentals for this area on Klook.","このエリアのツアー・チケット・レンタカーをKlookで探せます。","Trouvez visites, billets et locations de voiture pour cette zone sur Klook.","可在 Klook 查找并预订该地区的游览、门票和租车。","Encuentra tours, entradas y alquiler de coche de esta zona en Klook."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
   bookCar:["렌터카","Car rental","レンタカー","Location de voiture","租车","Alquiler de coche"],
+  bookEsim:["eSIM (데이터 유심)","eSIM (travel data)","eSIM（データ通信）","eSIM (data voyage)","eSIM（旅行流量）","eSIM (datos de viaje)"],
   bookTaxi:["공항·택시 이동","Airport transfer & taxi","空港送迎・タクシー","Transfert aéroport & taxi","机场接送·出租车","Traslado aeropuerto y taxi"],
   bookSpot:["🎫 입장권·투어","🎫 Tickets & tours","🎫 チケット・ツアー","🎫 Billets et visites","🎫 门票与游览","🎫 Entradas y tours"],
   bookSpot2:["🎫 투어·체험","🎫 Tours & activities","🎫 ツアー・体験","🎫 Visites et activités","🎫 游览与体验","🎫 Tours y actividades"],
@@ -924,9 +925,11 @@ function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="
 var LR_BASE='https://localrent.tpx.gr/yguaQVQ5?u=';
 var KT_BASE='https://kiwitaxi.tpx.gr/F98ixA6k?u=';
 function taxiLink(){return '<a class="btn" href="'+KT_BASE+encodeURIComponent('https://kiwitaxi.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookTaxi')+'</span><span>↗</span></a>';}
+var YS_BASE='https://yesim.tpx.gr/LhWtrwcR?u=';
+function esimLink(){return '<a class="btn" href="'+YS_BASE+encodeURIComponent('https://yesim.app/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookEsim')+'</span><span>↗</span></a>';}
 function rentLink(){return '<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
-  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+(BK_OK[id]?bookLink(nm,u('bookTours'))+rentLink()+taxiLink():rentLink()+bookLink(nm,u('bookTours'))+taxiLink())+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+u('bookT')+'</h2><p class="note" style="margin:0 0 10px">'+u('bookSub')+'</p><div class="links">'+(BK_OK[id]?bookLink(nm,u('bookTours'))+rentLink()+taxiLink()+esimLink():rentLink()+bookLink(nm,u('bookTours'))+taxiLink()+esimLink())+'</div><p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function spotCard(id,i){
   var s=SPOTS[id],q=encodeURIComponent(CITIES[s.c].n[0]+' '+s.n[0]);
   var story=(s.l&&s.l[state.li])?'<details class="story"><summary>'+u('story')+'</summary><p>'+s.l[state.li]+'</p></details>':'';
