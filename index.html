@@ -582,6 +582,8 @@ var UI={
   bookSub:["이 지역의 투어, 입장권, 공항 이동을 예약할 수 있어요.", "Book tours, tickets and airport transfers for this area.", "このエリアのツアー・チケット・空港送迎を予約できます。", "Réservez visites, billets et transferts aéroport pour cette zone.", "可预订该地区的游览、门票和机场接送。", "Reserva tours, entradas y traslados al aeropuerto de esta zona."],
   bookT2:["예약하기 · 이동과 통신", "Book transport & connectivity", "移動・通信の予約", "Réserver transport et connexion", "预订交通与通信", "Reservar transporte y conexión"],
   bookSub2:["택시, 공항 이동, eSIM을 미리 예약할 수 있어요.", "Book taxis, airport transfers and eSIM in advance.", "タクシー、空港送迎、eSIMを事前に予約できます。", "Réservez à l’avance taxi, transferts aéroport et eSIM.", "可提前预订出租车、机场接送和eSIM。", "Reserva con antelación taxi, traslados al aeropuerto y eSIM."],
+  bookToursK:["투어·가이드 (클룩)","Tours & guides (Klook)","ツアー・ガイド（Klook）","Visites et guides (Klook)","旅游团与导游（Klook）","Tours y guías (Klook)"],
+  bookSub3:["입장권은 장소별 '공식 사이트' 버튼에서, 투어·가이드는 여기 클룩에서 찾아보세요.","Find tickets via each spot's Official site button, and tours and guides here on Klook.","入場券は各スポットの「公式サイト」から、ツアー・ガイドはこちらのKlookで探せます。","Pour les billets, utilisez le bouton Site officiel de chaque lieu ; pour les visites et guides, voyez Klook ici.","门票请通过各景点的官方网站按钮购买，旅游团和导游可在此处的 Klook 查找。","Las entradas se compran con el botón Sitio oficial de cada lugar; los tours y guías, aquí en Klook."],
   bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
   pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
   pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
@@ -1045,6 +1047,10 @@ try{Object.keys(KLQ).forEach(function(k){if(SPOTS[k])SPOTS[k].kq=KLQ[k];});}catc
 function spotQ(s){return BK_OK[s.c]?(s.kq||bkName(s.n[1])):cityQ(s.c);}
 function noBook(s){var n=s.n[1]||'';if(!BK_OK[s.c])return true;return (/\b(Station|Airport)\b/.test(n)&&!/(Railway|Park)/.test(n))||/^(Dodong Port|Seongsanpo Port)/.test(n);}
 function isPaid(id){var f=(typeof FEE!=='undefined'&&FEE[id]&&FEE[id][0])||'';var first=String(f).split('\n')[0];return (/\d[\d,]*\s*원/.test(first)||/시설별\s*요금표/.test(first))&&!/^요금:\s*무료/.test(first);}
+var KLCITY={jeonju:'c15088-jeonju-si',daejeon:'c6268-daejeon',andong:'c8898-andong',ulsan:'c6955-ulsan',incheon:'c158-incheon',dmz:'c28303-paju',suwon:'p50015008-suwon-hwaseong-fortress',danyang:'p50238414-dodamsambong-peaks',gangneung:'c11054-sokcho',geoje:'c703648-geoje-si',jinju:'p60019425-jinju-national-museum',yeosu:'c703649-yeosu',jecheon:'p60280499-jecheon-central-market',pohang:'c705582-pohang',daegu:'c545-daegu',gongju:'c6953-chungcheongnam-do'};
+function klookCity(id){var p=KLCITY[id];if(!p)return '';var loc=KL_LOC[state.li];
+  var dest='https://www.klook.com/'+(loc?loc+'/':'')+'destination/'+p+'/';
+  return '<a class="btn" href="'+KL_BASE+encodeURIComponent(dest)+'" target="_blank" rel="sponsored noopener"><span>'+u('bookToursK')+'</span><span>↗</span></a>';}
 function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="'+klookUrl(q)+'" target="_blank" rel="sponsored noopener"><span>'+label+'</span><span>↗</span></a>';}
 var LR_BASE='https://localrent.tpx.gr/yguaQVQ5?u=';
 var KT_BASE='https://kiwitaxi.tpx.gr/F98ixA6k?u=';
@@ -1055,7 +1061,7 @@ var WP_BASE='https://tpx.gr/CpMLxhch?u=';
 function pickupLink(id){if(id!=='seoul'&&id!=='incheon')return '';return '<a class="btn" href="'+WP_BASE+encodeURIComponent('https://www.welcomepickups.com/seoul/airport-transfer/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookPickup')+'</span><span>↗</span></a>';}
 function rentLink(){return '';/* Localrent paused (Jeju only) */var _x='<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
-  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+(KL_BIG[id]?u('bookT'):u('bookT2'))+'</h2><p class="note" style="margin:0 0 10px">'+(KL_BIG[id]?u('bookSub'):u('bookSub2'))+'</p><div class="links">'+(KL_BIG[id]?bookLink(nm,u('bookTours')):'')+taxiLink()+pickupLink(id)+esimLink()+'</div>'+(KL_BIG[id]?'':'<p class="note" style="margin:10px 0 0;font-size:12.5px">'+u('bookSmall')+'</p>')+'<p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+(KL_BIG[id]?u('bookT'):u('bookT2'))+'</h2><p class="note" style="margin:0 0 10px">'+(KL_BIG[id]?u('bookSub'):(KLCITY[id]?u('bookSub3'):u('bookSub2')))+'</p><div class="links">'+(KL_BIG[id]?bookLink(nm,u('bookTours')):klookCity(id))+taxiLink()+pickupLink(id)+esimLink()+'</div>'+((KL_BIG[id]||KLCITY[id])?'':'<p class="note" style="margin:10px 0 0;font-size:12.5px">'+u('bookSmall')+'</p>')+'<p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function bookBtn(id,s){var k=bookKind(id,s);
   if(k==='klook')return '<a class="btn ib bk" href="'+spotKlook(id,s)+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>';
   if(k==='official')return '<a class="btn ib bk" href="'+OFFU[id]+'" target="_blank" rel="noopener">'+svg('ticket')+'<span>'+u('bookOff')+'</span></a>';
