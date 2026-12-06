@@ -1010,13 +1010,15 @@ function klookUrl(q){var loc=KL_LOC[state.li];
 var KL_FORCE={s2:1,b2:1,b1:1,dz0:1,dz1:1,dz2:1,dz3:1,dmz_1:1};
 var OFFU={}; /* spot id -> official booking URL (fill in as each is verified) */
 function bookHub(s){var n=s.n[1]||'';return (/\b(Station|Airport)\b/.test(n)&&!/(Railway|Park)/.test(n))||/^(Dodong Port|Seongsanpo Port)/.test(n);}
+/* 입장료가 없거나 표를 사는 곳이 아닌 장소: 예약 버튼을 붙이지 않음 (2026-12 점검) */
+var NOBOOK={g1:1,b1:1,b2:1,b6:1,s2:1,dz1:1,dz4:1,sw1:1,suwon_3:1,suwon_4:1,dmz_1:1,jeju_9:1,jeju_13:1};
 function bookKind(id,s){
-  if(/e$/.test(id)||bookHub(s))return 'none';
+  if(/e$/.test(id)||bookHub(s)||NOBOOK[id])return 'none';
   if(OFFU[id])return 'official';
   var t=(typeof FEEM!=='undefined'&&FEEM[id]&&FEEM[id].t)||[],paid=isPaid(id)||t.indexOf('resv')>=0;
   if(paid&&typeof SITE!=='undefined'&&SITE[id]&&!KL_BIG[s.c]&&!KL_FORCE[id])return 'site';
   if(s.c!=='ulsan'&&klookOK(id,s)&&(paid||KL_FORCE[id]||KLU[id]))return 'klook';
-  if(paid)return 'naver';
+  if(isPaid(id))return 'naver'; /* 입장료가 실제로 있을 때만. '예약 필요'만 있는 무료 장소는 제외 */
   return 'none';
 }
 var KL_BIG={seoul:1,busan:1,jeju:1,udo:1,dmz:1,gyeongju:1};
