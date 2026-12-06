@@ -421,7 +421,7 @@ html[lang="fr"] .acts .btn.ib,html[lang="es"] .acts .btn.ib{font-size:12px}
 <script src="placesData.js"></script>
 <script src="phrases.js"></script>
 <script>
-try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(r){var sd=navigator.connection&&navigator.connection.saveData;if(!sd&&r.active)setTimeout(function(){try{r.active.postMessage({type:'warm'});}catch(e){}},4000);}).catch(function(){});});}}catch(e){}
+try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){var hadCtl=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(!hadCtl||rl)return;rl=true;location.reload();});navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready;}).then(function(r){var sd=navigator.connection&&navigator.connection.saveData;if(!sd&&r.active)setTimeout(function(){try{r.active.postMessage({type:'warm'});}catch(e){}},4000);}).catch(function(){});});}}catch(e){}
 </script>
 <script>
 (function(){

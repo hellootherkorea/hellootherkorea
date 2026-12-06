@@ -1,10 +1,10 @@
 /* Offline support. Bump VERSION on every release so old caches are dropped. */
-var VERSION='hok-v309';
+var VERSION='hok-v310';
 var CORE=['./','index.html','placesData.js','phrases.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','share-card.png','cover.jpg'];
 var IMAGES=["andong.jpg", "busan.jpg", "cover.jpg", "daegu.jpg", "daejeon.jpg", "danyang.jpg", "dmz.jpg", "gangneung.jpg", "geoje.jpg", "gongju.jpg", "gyeongju.jpg", "incheon.jpg", "jecheon.jpg", "jeju.jpg", "jeonju.jpg", "jinju.jpg", "mokpo.jpg", "pohang.jpg", "seoul.jpg", "suwon.jpg", "udo.jpg", "ulleung.jpg", "ulsan.jpg", "yeongwol.jpg", "yeosu.jpg"];
 var TILE_MAX=400;
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE);}).then(function(){return self.skipWaiting();}));
+  e.waitUntil(caches.open(VERSION).then(function(c){return c.addAll(CORE.map(function(u){return new Request(u,{cache:'reload'});}));}).then(function(){return self.skipWaiting();}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('hok-')===0&&k!==VERSION;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));
@@ -20,7 +20,7 @@ self.addEventListener('fetch',function(e){
     e.respondWith(caches.open(VERSION).then(function(c){
       var key=req.mode==='navigate'?'index.html':req;
       return c.match(key,{ignoreSearch:true}).then(function(hit){
-        var net=fetch(req).then(function(r){if(r&&r.ok)c.put(key,r.clone());return r;}).catch(function(){return null;});
+        var net=fetch(req.url,{cache:'no-cache'}).then(function(r){if(r&&r.ok)c.put(key,r.clone());return r;}).catch(function(){return null;});
         return hit||net.then(function(r){return r||new Response('',{status:504});});
       });
     }));
