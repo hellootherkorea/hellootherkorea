@@ -1008,7 +1008,8 @@ function bookKind(id,s){
   if(/e$/.test(id)||bookHub(s))return 'none';
   if(OFFU[id])return 'official';
   var t=(typeof FEEM!=='undefined'&&FEEM[id]&&FEEM[id].t)||[],paid=isPaid(id)||t.indexOf('resv')>=0;
-  if(klookOK(id,s)&&(paid||KL_FORCE[id]||KLU[id]))return 'klook';
+  if(paid&&typeof SITE!=='undefined'&&SITE[id]&&!KL_BIG[s.c]&&!KL_FORCE[id])return 'site';
+  if(s.c!=='ulsan'&&klookOK(id,s)&&(paid||KL_FORCE[id]||KLU[id]))return 'klook';
   if(paid)return 'naver';
   return 'none';
 }
@@ -1058,6 +1059,7 @@ function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
 function bookBtn(id,s){var k=bookKind(id,s);
   if(k==='klook')return '<a class="btn ib bk" href="'+spotKlook(id,s)+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>';
   if(k==='official')return '<a class="btn ib bk" href="'+OFFU[id]+'" target="_blank" rel="noopener">'+svg('ticket')+'<span>'+u('bookOff')+'</span></a>';
+  if(k==='site')return '<a class="btn ib bk" href="'+SITE[id]+'" target="_blank" rel="noopener">'+svg('ticket')+'<span>'+u('siteLbl')+'</span></a>';
   if(k==='naver')return '<a class="btn ib bk" href="'+findUrl(id,s)+'" target="_blank" rel="noopener">'+svg('ticket')+'<span>'+u('bookFind')+'</span></a>';
   return '';}
 function spotCard(id,i){
