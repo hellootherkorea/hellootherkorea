@@ -463,6 +463,10 @@ var UI={
   fb_resv:["예약 필요","Reservation needed","要予約","Réservation requise","需预约","Requiere reserva"],
   fb_season:["계절 변동","Varies by season","季節で変動","Selon la saison","季节变动","Según la temporada"],
   fb_hours:["제한 있음","Limited","制限あり","Limités","有限制","Limitado"],
+  fk_buy:["구매","Tickets","購入","Billets","购票","Entradas"],
+  fb_os_full:["현장 구매 가능","Buy on site","現地購入可","Achat sur place","可现场购买","Compra en el lugar"],
+  fb_os_only:["현장 구매만 가능","On site only","現地購入のみ","Sur place uniquement","仅限现场购买","Solo en el lugar"],
+  fb_os_part:["일부 현장 구매","Some on site","一部は現地購入","En partie sur place","部分可现场购买","Parte en el lugar"],
   fb_some:["일부 유료","Partly paid","一部有料","En partie payant","部分收费","En parte de pago"],
   fk_fee:["요금","Fee","料金","Tarif","费用","Tarifa"],
   fk_time:["시간","Hours","時間","Horaires","时间","Horario"],
@@ -945,6 +949,10 @@ function speakBtn(key,kind,ids,label){
   return '<button class="btn" data-action="speak" data-speak="'+key+'" data-kind="'+kind+'" data-ids="'+ids+'" aria-pressed="false"'+dis+'>'+svg('play')+'<span class="lbl">'+label+'</span></button>';
 }
 function pkBtn(id,short){var c=SPOTS[id].c;if(!COORDS[c]||!COORDS[c][id]||/e$/.test(id))return '';var on=(state.pk[c]||[]).indexOf(id)>=0;return '<button class="btn" data-action="pk" data-city="'+c+'" data-id="'+id+'" aria-pressed="'+on+'">'+(short?svg(on?'check':'pin')+'<span>'+u(on?'pkInS':'pkAddS')+'</span>':u(on?'pkIn':'pkAdd'))+'</button>';}
+/* 현장 구매: 앱 안 요금 자료에 현장 구매/발권/결제가 적힌 곳만 (2026-12 점검). [종류, 예약필요표시숨김]
+   full=현장 구매 가능, only=현장만 가능, part=일부 시설만 현장 구매 */
+var ONSITE={u4:['full',0],dz2:['full',1],gangneung_4:['full',0],seoul_6:['full',1],geoje_6:['full',0],danyang_2:['full',0],gt4:['full',0],
+  dmz_5:['only',1],geoje_7:['only',0],u1:['part',0],s5:['part',0],dmz_6:['part',0],ys4:['part',0]};
 function feeChips(id){
   var m=(typeof FEEM!=='undefined')&&FEEM[id];if(!m)return '';
   var t=m.t||[],ko=(FEE[id]&&FEE[id][0])||'',nm=(SPOTS[id]&&SPOTS[id].n&&SPOTS[id].n[0])||'';
@@ -957,10 +965,13 @@ function feeChips(id){
   if(!hub){fee=has('free')&&has('paid')?(won?'some':'free'):has('free')?'free':has('paid')?((!won&&fz)?'free':'paid'):'';}
   if(hub)tm=(has('hours')||has('open'))?'hours':'';
   else tm=closed?'closed':has('season')?'season':has('resv')?'resv':always?'open':(has('hours')||has('open'))?'hours':'';
+  var os=ONSITE[id];
+  if(os&&os[1]&&tm==='resv')tm=(has('hours')||has('open'))?'hours':'';
   var out='';
   if(fee)out+='<span class="fpair"><span class="fk">'+u('fk_fee')+'</span><span class="fb fb-'+fee+'">'+u(fee==='some'?'fb_some':'fb_'+fee)+'</span></span>';
   if(tm)out+='<span class="fpair"><span class="fk">'+u('fk_time')+'</span><span class="fb fb-'+tm+'">'+u('fb_'+tm)+'</span></span>';
-  if(!hub&&tm&&tm!=='resv'&&has('resv'))out+='<span class="fpair"><span class="fb fb-resv">'+u('fb_resv')+'</span></span>';
+  if(os)out+='<span class="fpair"><span class="fk">'+u('fk_buy')+'</span><span class="fb fb-free">'+u('fb_os_'+os[0])+'</span></span>';
+  if(!hub&&!(os&&os[1])&&tm&&tm!=='resv'&&has('resv'))out+='<span class="fpair"><span class="fb fb-resv">'+u('fb_resv')+'</span></span>';
   return out;
 }
 function fmtMin(m){var h=Math.floor(m/60),r=Math.round(m%60);return h?(h+u('tH')+(r?' '+r+u('tM'):'')):(r+u('tM'));}
