@@ -582,10 +582,13 @@ var UI={
   bookSub:["이 지역의 투어, 입장권, 공항 이동을 예약할 수 있어요.", "Book tours, tickets and airport transfers for this area.", "このエリアのツアー・チケット・空港送迎を予約できます。", "Réservez visites, billets et transferts aéroport pour cette zone.", "可预订该地区的游览、门票和机场接送。", "Reserva tours, entradas y traslados al aeropuerto de esta zona."],
   bookT2:["예약하기 · 이동과 통신", "Book transport & connectivity", "移動・通信の予約", "Réserver transport et connexion", "预订交通与通信", "Reservar transporte y conexión"],
   bookSub2:["택시, 공항 이동, eSIM을 미리 예약할 수 있어요.", "Book taxis, airport transfers and eSIM in advance.", "タクシー、空港送迎、eSIMを事前に予約できます。", "Réservez à l’avance taxi, transferts aéroport et eSIM.", "可提前预订出租车、机场接送和eSIM。", "Reserva con antelación taxi, traslados al aeropuerto y eSIM."],
-  bookToursK:["투어·가이드 (클룩)","Tours & guides (Klook)","ツアー・ガイド（Klook）","Visites et guides (Klook)","旅游团与导游（Klook）","Tours y guías (Klook)"],
-  bookSub3:["입장권은 장소별 '공식 사이트' 버튼에서, 투어·가이드는 여기 클룩에서 찾아보세요.","Find tickets via each spot's Official site button, and tours and guides here on Klook.","入場券は各スポットの「公式サイト」から、ツアー・ガイドはこちらのKlookで探せます。","Pour les billets, utilisez le bouton Site officiel de chaque lieu ; pour les visites et guides, voyez Klook ici.","门票请通过各景点的官方网站按钮购买，旅游团和导游可在此处的 Klook 查找。","Las entradas se compran con el botón Sitio oficial de cada lugar; los tours y guías, aquí en Klook."],
+  bookToursK:["투어·가이드 (Klook)","Tours & guides (Klook)","ツアー・ガイド（Klook）","Visites et guides (Klook)","旅游团与导游（Klook）","Tours y guías (Klook)"],
+  bookSub3:["입장권은 장소별 '공식 사이트' 버튼에서, 투어·가이드는 여기 Klook에서 찾아보세요.","Find tickets via each spot's Official site button, and tours and guides here on Klook.","入場券は各スポットの「公式サイト」から、ツアー・ガイドはこちらのKlookで探せます。","Pour les billets, utilisez le bouton Site officiel de chaque lieu ; pour les visites et guides, voyez Klook ici.","门票请通过各景点的官方网站按钮购买，旅游团和导游可在此处的 Klook 查找。","Las entradas se compran con el botón Sitio oficial de cada lugar; los tours y guías, aquí en Klook."],
+  kkPh:["다른 지역 검색 (예: Miryang)","Other place (e.g. Miryang)","他の地域を検索（例：Miryang）","Autre lieu (ex. Miryang)","搜索其他地区（如 Miryang）","Otro lugar (p. ej. Miryang)"],
+  klGo:["클룩에서 검색","Search on Klook","Klookで検索","Chercher sur Klook","在 Klook 搜索","Buscar en Klook"],
+  kkGo:["KKday에서 검색","Search on KKday","KKdayで検索","Chercher sur KKday","在 KKday 搜索","Buscar en KKday"],
   bookKK:["투어·액티비티 (KKday)","Tours & activities (KKday)","ツアー・アクティビティ（KKday）","Visites et activités (KKday)","旅游团与活动（KKday）","Tours y actividades (KKday)"],
-  bookTours:["투어·입장권","Tours & tickets","ツアー・チケット","Visites et billets","游览与门票","Tours y entradas"],
+  bookTours:["투어·입장권 (Klook)","Tours & tickets (Klook)","ツアー・チケット (Klook)","Visites et billets (Klook)","游览与门票 (Klook)","Tours y entradas (Klook)"],
   pkAddS:["담기","Add","追加","Ajouter","加入","Añadir"],
   pkInS:["담김","Added","追加済","Ajouté","已加入","Añadido"],
   mapS:["지도","Map","地図","Carte","地图","Mapa"],
@@ -1056,7 +1059,11 @@ function bookLink(q,label,cls){return '<a class="btn'+(cls?' '+cls:'')+'" href="
 var LR_BASE='https://localrent.tpx.gr/yguaQVQ5?u=';
 var KT_BASE='https://kiwitaxi.tpx.gr/F98ixA6k?u=';
 var KK_URL='https://kkday.tpx.gr/9UKZSsQp';
-function kkLink(){return '<a class="btn" href="'+KK_URL+'" target="_blank" rel="sponsored noopener"><span>'+u('bookKK')+'</span><span>↗</span></a>';}
+function kkBox(){return '<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><input id="kkq" class="phin" type="text" autocomplete="off" autocapitalize="words" placeholder="'+u('kkPh').replace(/"/g,'&quot;')+'" style="flex:1 1 180px;min-width:0"><button class="btn" data-action="kks" style="flex:0 0 auto">'+u('kkGo')+' ↗</button><button class="btn" data-action="kls" style="flex:0 0 auto">'+u('klGo')+' ↗</button></div>';}
+var BIGT={seoul:1,busan:1,jeju:1,dmz:1,gyeongju:1};
+var KKC={busan:'kr-busan',gyeongju:'kr-gyeongju',seoul:'kr-seoul',jeju:'kr-jeju',ulsan:'kr-ulsan'};
+var KKQ={dmz:'DMZ',geoje:'Geoje',ulleung:'Ulleungdo',udo:'Udo Jeju',gongju:'Gongju',danyang:'Danyang'};
+function kkLink(id){var d=KKC[id];var dest;if(d)dest='https://www.kkday.com/en/destination/'+d;else{var c=CITIES[id];var q=KKQ[id]||(c?bkName(c.n[1]):'');dest=q?'https://www.kkday.com/en/product/productlist?keyword='+encodeURIComponent(q):'';}var h=dest?KK_URL+'?u='+encodeURIComponent(dest):KK_URL;return '<a class="btn" href="'+h+'" target="_blank" rel="sponsored noopener"><span>'+u('bookKK')+'</span><span>↗</span></a>';}
 function taxiLink(){return '<a class="btn" href="'+KT_BASE+encodeURIComponent('https://kiwitaxi.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookTaxi')+'</span><span>↗</span></a>';}
 var YS_BASE='https://yesim.tpx.gr/LhWtrwcR?u=';
 function esimLink(){return '<a class="btn" href="'+YS_BASE+encodeURIComponent('https://yesim.app/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookEsim')+'</span><span>↗</span></a>';}
@@ -1064,7 +1071,7 @@ var WP_BASE='https://tpx.gr/CpMLxhch?u=';
 function pickupLink(id){if(id!=='seoul'&&id!=='incheon')return '';return '<a class="btn" href="'+WP_BASE+encodeURIComponent('https://www.welcomepickups.com/seoul/airport-transfer/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookPickup')+'</span><span>↗</span></a>';}
 function rentLink(){return '';/* Localrent paused (Jeju only) */var _x='<a class="btn" href="'+LR_BASE+encodeURIComponent('https://localrent.com/')+'" target="_blank" rel="sponsored noopener"><span>'+u('bookCar')+'</span><span>↗</span></a>';}
 function bookCard(id){var c=CITIES[id];if(!c)return '';var nm=cityQ(id);
-  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+(KL_BIG[id]?u('bookT'):u('bookT2'))+'</h2><p class="note" style="margin:0 0 10px">'+(KL_BIG[id]?u('bookSub'):(KLCITY[id]?u('bookSub3'):u('bookSub2')))+'</p><div class="links">'+(KL_BIG[id]?bookLink(nm,u('bookTours')):klookCity(id))+kkLink()+taxiLink()+pickupLink(id)+esimLink()+'</div>'+((KL_BIG[id]||KLCITY[id])?'':'<p class="note" style="margin:10px 0 0;font-size:12.5px">'+u('bookSmall')+'</p>')+'<p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
+  return '<section class="mcard bookc"><h2 style="margin:0 0 6px;font-size:16px">'+(BIGT[id]?u('bookT'):u('bookT2'))+'</h2><p class="note" style="margin:0 0 10px">'+(!BIGT[id]?u('bookSub2'):(KL_BIG[id]?u('bookSub'):(KLCITY[id]?u('bookSub3'):u('bookSub2'))))+'</p><div class="links">'+(!BIGT[id]?'':(KL_BIG[id]?bookLink(nm,u('bookTours')):klookCity(id))+kkLink(id))+taxiLink()+pickupLink(id)+esimLink()+'</div>'+kkBox()+((BIGT[id])?'':'<p class="note" style="margin:10px 0 0;font-size:12.5px">'+u('bookSmall')+'</p>')+'<p class="note" style="margin:10px 0 0;font-size:12px;opacity:.8">'+u('affNote')+'</p></section>';}
 function bookBtn(id,s){var k=bookKind(id,s);
   if(k==='klook')return '<a class="btn ib bk" href="'+spotKlook(id,s)+'" target="_blank" rel="sponsored noopener">'+svg('ticket')+'<span>'+u('bookS')+'</span></a>';
   if(k==='official')return '<a class="btn ib bk" href="'+OFFU[id]+'" target="_blank" rel="noopener">'+svg('ticket')+'<span>'+u('bookOff')+'</span></a>';
@@ -2065,6 +2072,8 @@ function act(el){
     }
     ids.forEach(function(id){var s=SPOTS[id];texts.push(s.n[state.li]);sentences((s.l&&s.l[state.li])?s.l[state.li]:s.d[state.li]).forEach(function(x){texts.push(x);});});
     try{speak(texts,key);}catch(err){state.speaking=null;refreshSpeakUI();toast('Voice error: '+(err&&err.message||err),7000);}
+  }else if(a==='kks'){var q=document.getElementById('kkq');var v=q?q.value.trim():'';if(v){try{window.open(KK_URL+'?u='+encodeURIComponent('https://www.kkday.com/en/product/productlist?keyword='+encodeURIComponent(v)),'_blank','noopener');}catch(e){}}else if(q){q.focus();}
+  }else if(a==='kls'){var q2=document.getElementById('kkq');var v2=q2?q2.value.trim():'';if(v2){try{window.open(klookUrl(v2),'_blank','noopener');}catch(e){}}else if(q2){q2.focus();}
   }else if(a==='bgm'){bgm.lv=bgm.on?0:2;bgm.on=bgm.lv>0;bgm.vol=BGMV[bgm.lv];try{localStorage.setItem('hok.bgmon',bgm.on?'1':'0');}catch(e){}bgmApply();if(bgm.on){bgm.failed=false;bgmPlay();}else bgmPause();bgmRefreshUI();bgmToast();}
   else if(a==='info'){state.infoId=el.getAttribute('data-id');openSheet('info');}
   else if(a==='asksend'){askSend();}
