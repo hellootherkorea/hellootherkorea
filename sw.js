@@ -1,5 +1,5 @@
 /* Offline support. Bump VERSION on every release so old caches are dropped. */
-var VERSION='hok-v312';
+var VERSION='hok-v313';
 var CORE=['./','index.html','placesData.js','phrases.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png','share-card.png','cover.jpg'];
 var IMAGES=["andong.jpg", "busan.jpg", "cover.jpg", "daegu.jpg", "daejeon.jpg", "danyang.jpg", "dmz.jpg", "gangneung.jpg", "geoje.jpg", "gongju.jpg", "gyeongju.jpg", "incheon.jpg", "jecheon.jpg", "jeju.jpg", "jeonju.jpg", "jinju.jpg", "mokpo.jpg", "pohang.jpg", "seoul.jpg", "suwon.jpg", "udo.jpg", "ulleung.jpg", "ulsan.jpg", "yeongwol.jpg", "yeosu.jpg"];
 var TILE_MAX=400;
@@ -18,9 +18,11 @@ self.addEventListener('fetch',function(e){
   if(url.origin===self.location.origin){
     // same-origin app files: serve the cached copy at once, refresh it in the background
     e.respondWith(caches.open(VERSION).then(function(c){
-      var key=req.mode==='navigate'?'index.html':req;
+      var p=url.pathname;
+      var isApp=req.mode==='navigate'&&(p.slice(-1)==='/'||p==='/index.html');
+      var key=isApp?'index.html':req;
       return c.match(key,{ignoreSearch:true}).then(function(hit){
-        var net=fetch(req.url,{cache:'no-cache'}).then(function(r){if(r&&r.ok)c.put(key,r.clone());return r;}).catch(function(){return null;});
+        var net=fetch(req.url,{cache:'no-cache'}).then(function(r){var ct=(r&&r.headers.get('content-type'))||'';if(r&&r.ok&&(key!=='index.html'||ct.indexOf('text/html')===0))c.put(key,r.clone());return r;}).catch(function(){return null;});
         return hit||net.then(function(r){return r||new Response('',{status:504});});
       });
     }));
