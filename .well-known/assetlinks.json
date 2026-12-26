@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.hellootherkorea.app",
+    "sha256_cert_fingerprints": ["FE:15:E9:E8:D6:0B:9B:D7:9B:96:85:98:5C:7B:BA:74:F4:C6:94:0A:14:97:A7:5C:93:5C:38:27:F2:89:7B:D5"]
+  }
+}]
